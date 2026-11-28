@@ -7,223 +7,233 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0712">
-<meta name="description" content="UMX Technology by The Urban Matrix Lab LLC. Explore MX Continuity for websites, customer inquiry systems, and ongoing care.">
+<meta name="theme-color" content="#09060d">
+<meta name="description" content="UMX Technology by The Urban Matrix Lab LLC. Explore MX Continuity, MX Visibility, and featured artist Jeremy Emmons.">
+<link rel="canonical" href="https://theurbanmatrixlab.com/">
 <title>UMX Technology | The Urban Matrix Lab</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0610;--bg2:#160b1f;--gold:#f0cb83;--gold-deep:#b98a48;--purple:#9d61c9;--white:#f7f1f9;--muted:#c5b7cc;--line:rgba(227,184,108,.32)}
+:root{color-scheme:dark;--night:#08060d;--panel:#0d0a10;--gold:#f1c96d;--gold-bright:#ffd94b;--purple:#34203f;--text:#fffaf2;--muted:#e4dce4;--line:rgba(255,211,92,.76)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 70% 12%,rgba(89,38,117,.23),transparent 35%),linear-gradient(180deg,#090610,#13091c 60%,#08060c);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.62}
+body{margin:0;background:var(--night);color:var(--text);font:400 16px/1.55 Inter,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
-.wrap{width:min(1200px,calc(100% - 36px));margin:auto}
-.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#111;padding:10px;z-index:99}.skip:focus{left:10px}
-.site-header{position:sticky;top:0;z-index:30;background:rgba(9,5,15,.96);border-bottom:1px solid rgba(240,203,131,.24);backdrop-filter:blur(18px)}
-.header-row{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font:600 clamp(.9rem,1.8vw,1.23rem)/1.2 Cinzel,Georgia,serif;letter-spacing:.04em;white-space:nowrap}
-.brand strong{color:var(--gold);font-weight:700}.brand small{display:block;color:#c3aec9;font:500 .58rem/1.5 Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin-top:4px}
-.nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px);font-size:.79rem;font-weight:600}
-.nav>a:not(.staff){color:#ded4e2}.nav>a:hover{color:var(--gold)}
-.nav .staff{border:1px solid #ad8652;color:var(--gold);padding:10px 14px;border-radius:4px;font-size:.72rem;white-space:nowrap}
-.nav .active{color:var(--gold)!important;border-bottom:1px solid var(--gold);padding:8px 0}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#111;padding:12px;z-index:99}.skip:focus{left:10px}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(8,6,9,.97);border-bottom:1px solid rgba(255,207,76,.76);box-shadow:0 3px 22px #0008}
+.header-row{min-height:82px;width:min(1500px,calc(100% - 36px));margin:auto;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:15px;min-width:max-content}
+.brand img{width:56px;height:56px;object-fit:contain}
+.brand-divider{height:40px;width:1px;background:rgba(255,238,218,.86)}
+.brand-copy{font:500 clamp(.78rem,1.25vw,1.04rem)/1.35 Cinzel,Georgia,serif;letter-spacing:.13em}
+.brand-copy small{display:block;color:var(--gold-bright);font:700 .58rem/1.6 Inter,Arial,sans-serif;letter-spacing:.44em;margin-top:2px}
+.nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2.2vw,34px);margin-left:auto;font:500 clamp(.77rem,1.05vw,.96rem) Cinzel,Georgia,serif;white-space:nowrap}
+.nav a{padding:12px 0;border-bottom:2px solid transparent;color:#f8f0e9}
+.nav a:hover,.nav a:focus-visible{color:var(--gold-bright);border-color:var(--gold-bright)}
+.nav a.active{color:#fff;border-color:var(--gold-bright)}
+.nav .owner-link{border:1px solid var(--gold-bright);border-radius:6px;padding:10px 16px;font:700 .68rem Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 .mobile-menu{display:none}
 main{overflow:hidden}
-.frame{position:relative;margin:28px auto 0;min-height:720px;border:1px solid #ae8052;background:radial-gradient(ellipse at 70% 36%,rgba(119,61,165,.3),transparent 39%),linear-gradient(125deg,#10091a,#180e22 52%,#08070e);box-shadow:0 0 0 6px rgba(55,24,67,.42),inset 0 0 90px rgba(13,5,18,.7),0 28px 75px rgba(0,0,0,.43);isolation:isolate}
-.frame:before,.frame:after{position:absolute;content:"";z-index:-1;width:92px;height:94%;top:3%;border:1px solid rgba(202,154,94,.21);background:linear-gradient(90deg,rgba(213,166,102,.09),transparent 65%);pointer-events:none}
-.frame:before{left:17px;border-right:0;border-radius:110px 0 0 0}.frame:after{right:17px;transform:scaleX(-1);border-right:0;border-radius:110px 0 0 0}
-.frame-inner{position:relative;z-index:1;padding:72px clamp(24px,7vw,92px) 70px}
-.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.29em;color:var(--gold);text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:10px;align-items:center}
-.hero h1{margin:16px 0 8px;font:600 clamp(3rem,5.1vw,5.6rem)/1.05 Cinzel,Georgia,serif;letter-spacing:-.045em}
-.hero h1 span{display:block;color:var(--gold);white-space:nowrap}
-.tagline{margin:0;color:#ead0a4;letter-spacing:.32em;font-size:clamp(.69rem,1.1vw,.85rem);font-weight:700}
-.hero p.intro{font-size:clamp(.95rem,1.25vw,1.13rem);max-width:500px;color:#e0d1e4;margin:25px 0 0}
-.hero p.intro strong{color:#fff;font-weight:600}
-.art{min-height:360px;display:grid;place-items:center;position:relative}
-.art svg{width:min(100%,490px);height:auto;overflow:visible;filter:drop-shadow(0 0 26px rgba(144,58,190,.18))}
-.art-label{position:absolute;bottom:2%;left:0;right:0;text-align:center;font:500 .7rem Cinzel,Georgia,serif;letter-spacing:.3em;color:#ddb881}
-.separator{display:flex;gap:22px;align-items:center;justify-content:center;color:#cdb093;letter-spacing:.25em;font-size:.67rem;margin:8px 0 23px;text-transform:uppercase;text-align:center}
-.separator:before,.separator:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(233,187,112,.5))}
-.separator:after{transform:scaleX(-1)}
-.brands{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:20px}
-.business{position:relative;border:1px solid #bd925b;background:linear-gradient(155deg,rgba(39,19,49,.96),rgba(15,9,23,.96));padding:29px 27px 28px;min-height:272px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.2)}
-.business:after{content:"";position:absolute;right:-65px;bottom:-105px;width:220px;height:220px;border:1px solid rgba(180,106,218,.17);border-radius:50%;pointer-events:none}
-.business-top{display:flex;align-items:start;gap:20px}.business-top svg{width:50px;height:50px;flex:none;stroke:var(--gold);stroke-width:1.7;fill:none}
-.business h2{font:500 clamp(1.3rem,2vw,1.8rem)/1.25 Cinzel,Georgia,serif;color:var(--gold);margin:0 0 9px}
-.business p{margin:0 0 23px;color:#d9cadd;font-size:.88rem;max-width:370px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;background:linear-gradient(135deg,#f8df9f,#c59453);color:#1c1114;padding:11px 21px;border-radius:5px;font-size:.77rem;font-weight:800;border:1px solid #f6de9a;transition:transform .18s,filter .18s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.business .btn{margin-left:70px}
-.path{display:block;margin:10px 0 0 70px;font-size:.69rem;color:#a997b2;letter-spacing:.06em}
-.next{padding:90px 0 78px;display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
-.next h2{font:500 clamp(2rem,3.5vw,3.6rem)/1.2 Cinzel,Georgia,serif;color:var(--gold);margin:11px 0}
-.next p{color:var(--muted);max-width:540px;margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.step{border-top:2px solid #7f588e;background:rgba(53,28,66,.32);padding:21px 18px;min-height:155px}
-.step b{font:600 1.6rem Cinzel,Georgia,serif;color:#ddb67f}.step span{display:block;font-weight:700;margin:9px 0 5px}.step small{font-size:.78rem;color:var(--muted)}
-.final{background:rgba(39,18,53,.45);border-top:1px solid rgba(227,184,108,.18);border-bottom:1px solid rgba(227,184,108,.18);padding:62px 20px;text-align:center}
-.final h2{font:500 clamp(1.8rem,3.8vw,3.5rem)/1.2 Cinzel,Georgia,serif;color:var(--gold);margin:6px auto 15px}
-.final p{color:#d3c6d6;margin:0 auto 26px;max-width:650px}
-.final .btn{min-width:190px}
-footer{padding:28px 0 33px;font-size:.76rem;color:#a99bae}
-.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot a{text-decoration:underline;text-decoration-color:#78627d;text-underline-offset:4px}
-@media(max-width:900px){.nav{gap:12px;font-size:.72rem}.brand{font-size:.86rem}.nav .staff{font-size:.64rem;padding:9px 10px}.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(2.9rem,9vw,5rem)}.art{min-height:270px}.art svg{max-width:420px}.frame-inner{padding:52px 38px}.business{padding:23px}.business-top{gap:12px}.business .btn,.path{margin-left:0}.next{grid-template-columns:1fr;gap:30px}}
-@media(max-width:640px){.header-row{min-height:68px}.brand{font-size:.8rem;white-space:normal;max-width:205px;line-height:1.25}.brand small{font-size:.52rem;letter-spacing:.13em}.nav{display:none}.mobile-menu{display:block;position:relative;margin-left:auto}.mobile-menu summary{list-style:none;border:1px solid #8e6a48;border-radius:4px;padding:9px 12px;font-size:.77rem;color:var(--gold);cursor:pointer}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu[open] nav{display:grid;gap:0;position:absolute;right:0;top:48px;width:min(270px,calc(100vw - 40px));background:#21132d;border:1px solid #b18a54;padding:10px 16px;box-shadow:0 20px 45px #0009}.mobile-menu nav a{padding:12px 0;border-bottom:1px solid #48324e;font-size:.84rem}.frame{margin-top:18px;min-height:auto}.frame:before,.frame:after{width:27px}.frame-inner{padding:42px 22px 44px}.hero h1{font-size:clamp(1.95rem,8.6vw,3.7rem)}.hero h1 span{white-space:normal}.tagline{font-size:.65rem;letter-spacing:.16em}.intro{font-size:.94rem}.art{min-height:230px}.art svg{width:min(100%,340px)}.art-label{font-size:.52rem;letter-spacing:.16em}.brands{grid-template-columns:1fr;gap:14px}.business{min-height:0}.business-top svg{width:39px;height:39px}.business p{font-size:.84rem}.separator{font-size:.6rem;letter-spacing:.1em}.next{padding:65px 0}.steps{grid-template-columns:1fr}.step{min-height:0}.final{padding:55px 20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-
-/* UMX Technology light division palette — color changes only */
-:root{color-scheme:light;--bg:#f8fbff;--bg2:#eaf3fb;--gold:#245e93;--gold-deep:#215378;--purple:#4b8abc;--white:#1b3245;--muted:#4d6575;--line:rgba(42,98,139,.25)}
-body{background:radial-gradient(ellipse at 70% 12%,rgba(126,183,220,.18),transparent 38%),linear-gradient(180deg,#fafdff,#ecf4fa 60%,#f6fafe);color:var(--white)}
-.site-header{background:rgba(250,253,255,.96);border-bottom-color:rgba(68,121,154,.28)}
-.brand small{color:#4f7089}
-.nav>a:not(.staff){color:#2e4b63}
-.nav .staff{border-color:#8eafc4;color:#205b86}
-.frame{border-color:#abc6d7;background:radial-gradient(ellipse at 70% 36%,rgba(142,191,226,.32),transparent 40%),linear-gradient(125deg,#f8fcff,#e6f2fb 52%,#f9fcff);box-shadow:0 0 0 6px rgba(180,214,235,.28),inset 0 0 90px rgba(255,255,255,.45),0 28px 75px rgba(55,97,123,.12)}
-.frame:before,.frame:after{border-color:rgba(70,124,163,.21);background:linear-gradient(90deg,rgba(128,183,219,.13),transparent 65%)}
-.eyebrow{color:#286593}
-.hero h1 span{color:#1a659a}
-.tagline{color:#3e7192}
-.hero p.intro{color:#425e70}
-.hero p.intro strong{color:#1b3b53}
-.art-label{color:#4c7391}
-.separator{color:#577991}
-.separator:before,.separator:after{background:linear-gradient(90deg,transparent,rgba(76,126,166,.45))}
-.business{border-color:#a7c4d8;background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(232,244,251,.98));box-shadow:0 14px 36px rgba(49,88,115,.09)}
-.business:after{border-color:rgba(86,148,189,.20)}
-.business-top svg{stroke:#2a6f9e}
-.business h2{color:#1b5f91}
-.business p{color:#455f71}
-.btn{background:linear-gradient(135deg,#e0f2fd,#b2d8ef);color:#204760;border-color:#96cbe9}
-.path{color:#637b8e}
-.next h2{color:#255e87}
-.next p{color:#4c6373}
-.step{border-top-color:#5d98bf;background:rgba(216,236,248,.65)}
-.step b{color:#2c719e}
-.step small{color:#516979}
-.final{background:rgba(217,235,247,.68);border-top-color:#bed5e3;border-bottom-color:#bed5e3}
-.final h2{color:#245f8e}
-.final p{color:#506a7e}
-footer{color:#647d90}
-.foot a{text-decoration-color:#9bb8cd}
-@media(max-width:640px){.mobile-menu summary{border-color:#9bb7c9;color:#245e87}.mobile-menu[open] nav{background:#f8fcff;border-color:#bed4e1;box-shadow:0 20px 45px rgba(57,97,122,.18)}.mobile-menu nav a{border-bottom-color:#dce8f0;color:#244e69}}
-
-
-
-
-/* Business cards: branded background artwork */
-body{background:radial-gradient(ellipse at 70% 12%,rgba(90,138,187,.24),transparent 39%),linear-gradient(180deg,#dfeaf3 0%,#bed2e3 60%,#d7e5f0 100%)}
-.site-header{background:rgba(227,236,245,.97)}
-.frame{background:radial-gradient(ellipse at 70% 36%,rgba(99,148,197,.22),transparent 41%),linear-gradient(125deg,#e6f0f7 0%,#c8dbea 52%,#e3edf6 100%);box-shadow:0 0 0 6px rgba(111,154,188,.20),inset 0 0 70px rgba(255,255,255,.24),0 28px 75px rgba(34,71,104,.15)}
-.business{isolation:isolate;border-color:#7599b8;background:linear-gradient(120deg,#1e3651 0%,#2d4d6a 65%,#344f6f 100%);box-shadow:0 16px 38px rgba(27,52,78,.24)}
-.business::before{content:"";position:absolute;z-index:0;right:0;top:0;bottom:0;width:55%;background:url('/mx-continuity/assets/mx-logo-stacked.svg') center 45% / contain no-repeat;opacity:.25;pointer-events:none}
-.business::after{z-index:0;border-color:rgba(206,227,244,.15)}
-.business-top,.business>.btn,.business>.path{position:relative;z-index:1}
-.business-top svg{stroke:#e0c98c}
-.business h2{color:#f1d99e}
-.business p{color:#e4edf6}
-.business .path{color:#c8d9e8}
-.business .btn{background:linear-gradient(135deg,#f6e8bb,#d5b575);border-color:#f8e7b9;color:#203d54}
-@media(max-width:640px){.business::before{width:62%;opacity:.18}.business:nth-child(2)::before{opacity:.33}}
-
-
-
-
-
-
-/* UMX planet opening: existing artwork shown without alteration. */
-.planet-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:#030108;animation:planet-intro-exit 4.8s ease-in-out forwards}
-.planet-intro img{display:block;width:min(100vw,1800px);height:auto;max-height:100svh;object-fit:contain}
-.planet-intro button{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));padding:10px 16px;border:1px solid rgba(232,187,115,.5);border-radius:4px;background:#090610;color:#f9d9a0;font:600 12px Inter,Arial,sans-serif;cursor:pointer}
-.planet-intro button:focus-visible{outline:3px solid #f9d9a0;outline-offset:4px}
-.planet-intro.is-dismissed{animation:none;opacity:0;visibility:hidden;transition:opacity 260ms ease,visibility 260ms ease}
-@keyframes planet-intro-exit{0%,68%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.planet-intro{animation-duration:2.4s}}
+.stage{position:relative;isolation:isolate;min-height:calc(100svh - 82px);padding:38px 0 34px;background:radial-gradient(ellipse at 51% 43%,rgba(240,173,99,.28),transparent 17%),radial-gradient(ellipse at 49% 35%,rgba(140,83,139,.58),transparent 42%),linear-gradient(180deg,#18101e 0%,#372139 38%,#3c2440 62%,#110b16 100%);overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(5,4,8,.1),rgba(7,5,9,.42) 68%,rgba(5,4,8,.78))}
+.cityscape{position:absolute;z-index:-1;left:0;right:0;bottom:0;width:100%;height:74%;opacity:.88}
+.pillar{position:absolute;z-index:0;top:0;bottom:0;width:clamp(42px,7.4vw,118px);opacity:.77;pointer-events:none;background:linear-gradient(90deg,#6d4b3e 0%,#c18a5a 23%,#edc08b 46%,#95684d 73%,#503631 100%);border-left:3px solid #e5b27b;border-right:3px solid #51352d;box-shadow:inset 0 0 22px #10090b88,0 0 30px #07040a66}
+.pillar.left{left:0}.pillar.right{right:0;transform:scaleX(-1)}
+.pillar:before,.pillar:after{content:"";position:absolute;left:-9px;right:-9px;height:39px;border:2px solid #e3b278;background:linear-gradient(180deg,#e2b579,#80583f 48%,#c58a58)}
+.pillar:before{top:0;box-shadow:0 5px 9px #08050888}.pillar:after{bottom:0;height:31px}
+.pillar-mark{position:absolute;left:13%;right:13%;height:42%;top:29%;border-top:1px solid rgba(255,223,172,.3);border-bottom:1px solid rgba(255,223,172,.3);display:grid;place-items:center}
+.pillar-mark svg{width:76%;height:84%;fill:none;stroke:rgba(250,218,170,.36);stroke-width:2}
+.scene-wrap{position:relative;z-index:1;width:min(1450px,calc(100% - 80px));margin:auto}
+.showcase{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(32px,5.4vw,86px);align-items:center;min-height:690px}
+.cards{display:grid;gap:21px}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.74fr);align-items:center;gap:14px;min-height:166px;padding:18px 21px 17px 28px;overflow:hidden;border:1.5px solid var(--gold-bright);border-radius:18px;background:linear-gradient(118deg,rgba(8,7,9,.97),rgba(17,12,20,.95));box-shadow:0 0 0 2px rgba(255,197,47,.16),0 0 22px rgba(255,127,21,.2),0 14px 28px #0006}
+.card:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,221,142,.18);border-radius:12px;pointer-events:none}
+.card-copy,.card-visual{position:relative;z-index:1}
+.card h2{margin:0 0 7px;color:#ffcf42;font:600 clamp(1.36rem,2.35vw,2.12rem)/1.16 Cinzel,Georgia,serif}
+.card-kicker{margin:0 0 15px;color:#fff6e9;font-size:.9rem;line-height:1.5}
+.card-kicker b{color:var(--gold-bright);font-weight:700}
+.card .btn{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:10px 18px;border:1px solid #ffdc4f;border-radius:10px;background:linear-gradient(135deg,#ffe64d,#f29b00);color:#1b1205;font-size:.86rem;font-weight:800;box-shadow:0 4px 12px #d78a0066}
+.card .btn:hover,.cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.card-visual{display:flex;align-items:center;justify-content:center;min-height:126px}
+.card-visual img{display:block;width:100%;max-height:143px;object-fit:cover;border-radius:8px;filter:drop-shadow(0 6px 10px #0009)}
+.card-visual .laptop{object-fit:contain}
+.artist-card{min-height:224px;grid-template-columns:minmax(0,1fr) minmax(180px,.88fr)}
+.artist-card .card-copy{padding-left:8px;border-left:3px solid #ffce39}
+.artist-card h2{color:#fff7e8;font-size:clamp(1.3rem,2.15vw,1.9rem);margin-left:14px}
+.artist-card .card-kicker{margin-left:14px;max-width:300px}
+.artist-card .btn{margin-left:14px}
+.artist-card .card-visual img{max-height:190px;min-height:170px;object-fit:cover}
+.brand-summary{padding:12px 0}
+.eyebrow{margin:0 0 8px;color:#fff9ed;text-align:center;font:600 .78rem Cinzel,Georgia,serif;letter-spacing:.38em}
+.motto{margin:0 0 3px;color:#fff9ed;text-align:center;font:italic 600 .81rem Cinzel,Georgia,serif;letter-spacing:.24em}
+.brand-summary h1{margin:0;text-align:center;font:700 clamp(4.2rem,8vw,7.3rem)/1.04 Cinzel,Georgia,serif;letter-spacing:.02em;background:linear-gradient(180deg,#fff2ca 8%,#ffc93f 54%,#bd751a 96%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 18px #b9702d66}
+.legal-name{margin:0 0 24px;text-align:center;color:#fff5e7;font:500 .8rem Cinzel,Georgia,serif;letter-spacing:.31em}
+.founder-line{margin:0 0 19px;text-align:center;color:#ffd52d;font:italic 600 clamp(1.03rem,1.6vw,1.42rem) Cinzel,Georgia,serif}
+.intro{max-width:670px;margin:0 auto 18px;text-align:center;color:#fffaf3;font:600 clamp(1.05rem,1.65vw,1.38rem)/1.3 Cinzel,Georgia,serif;text-wrap:balance}
+.capabilities{display:grid;gap:5px;margin:0 auto 20px;padding:0;max-width:640px;list-style:none}
+.capabilities li{display:flex;gap:11px;align-items:flex-start;color:#fffaf3;font-size:clamp(.82rem,1vw,.97rem);line-height:1.5}
+.check{flex:0 0 20px;width:20px;height:20px;margin-top:1px;border:1.6px solid #ffce30;border-radius:50%;color:#ffe04a;text-align:center;font-size:.76rem;font-weight:800;line-height:18px}
+.capabilities strong{color:#ffdc71}
+.cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:11px 22px;border:1px solid #ffd339;border-radius:11px;background:linear-gradient(135deg,#ffe24b,#ed9900);color:#171007;font-size:.8rem;font-weight:800;letter-spacing:.04em;transition:transform .16s,filter .16s}
+.cta.secondary{background:rgba(5,5,8,.6);color:#fffaf2}
+.process{margin:25px 0 0;padding:14px 22px 17px;border:1px solid #f0b723;border-radius:16px;background:rgba(8,7,10,.88);box-shadow:0 12px 28px #0005}
+.process h2{margin:0 0 10px;text-align:center;color:#fff9f0;font:500 clamp(.84rem,1.28vw,1.12rem) Cinzel,Georgia,serif;letter-spacing:.16em}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.process-step{padding:4px 14px}
+.process-step+.process-step{border-left:1px solid #f4cf42}
+.process-step h3{margin:0 0 2px;color:#ffe02f;font:700 1rem Cinzel,Georgia,serif}
+.process-step p{margin:0;color:#fff7ec;font-size:.82rem;line-height:1.4}
+.footer-strip{min-height:58px;display:flex;align-items:center;justify-content:center;gap:25px;padding:14px 20px;background:#080609;border-top:1px solid rgba(255,204,57,.8);color:#eee5dc;text-align:center;font:500 .75rem Cinzel,Georgia,serif;letter-spacing:.24em}
+.footer-strip span+span{color:#ffd447}
+footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
+.foot{width:min(1400px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.foot a{text-decoration:underline;text-decoration-color:#947b59;text-underline-offset:4px}
+@media(max-width:1100px){.header-row{gap:13px}.brand{gap:10px}.brand img{width:49px;height:49px}.nav{gap:13px}.showcase{gap:32px}.scene-wrap{width:calc(100% - 70px)}.card{grid-template-columns:minmax(0,1fr) minmax(120px,.68fr);padding-left:20px}.artist-card{grid-template-columns:minmax(0,1fr) minmax(150px,.7fr)}}
+@media(max-width:860px){.header-row{min-height:74px}.brand-copy{font-size:.78rem}.brand-copy small{font-size:.53rem}.nav{display:none}.mobile-menu{display:block;position:relative;margin-left:auto}.mobile-menu summary{list-style:none;border:1px solid var(--gold-bright);border-radius:6px;padding:11px 15px;color:#ffe071;cursor:pointer;font-size:.8rem;font-weight:700}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu[open] nav{position:absolute;right:0;top:48px;display:grid;gap:0;width:min(300px,calc(100vw - 36px));padding:8px 17px;background:#100c12;border:1px solid var(--gold-bright);box-shadow:0 18px 34px #000b}.mobile-menu nav a{padding:13px 2px;border-bottom:1px solid #463749;font:500 .9rem Cinzel,Georgia,serif}.mobile-menu nav a:last-child{border:0}.showcase{grid-template-columns:1fr;gap:30px;min-height:0}.brand-summary{order:-1;max-width:720px;margin:auto}.cards{max-width:720px;width:100%;margin:0 auto}.scene-wrap{width:calc(100% - 74px)}.stage{padding:40px 0}.pillar{width:37px;opacity:.53}.pillar:before,.pillar:after{left:-4px;right:-4px;height:28px}.pillar:after{height:24px}.pillar-mark{left:4%;right:4%}.brand-summary h1{font-size:clamp(4.5rem,13vw,7rem)}.intro{font-size:clamp(1.1rem,3vw,1.4rem)}}
+@media(max-width:560px){.header-row{width:calc(100% - 24px);min-height:68px}.brand img{width:43px;height:43px}.brand-divider{height:34px}.brand-copy{font-size:.65rem;letter-spacing:.07em}.brand-copy small{font-size:.45rem;letter-spacing:.25em}.mobile-menu summary{padding:10px 12px;font-size:.73rem}.stage{padding:29px 0 24px}.scene-wrap{width:calc(100% - 42px)}.showcase{gap:24px}.brand-summary{padding:4px 0}.eyebrow{font-size:.65rem;letter-spacing:.22em}.motto{font-size:.72rem;letter-spacing:.14em}.brand-summary h1{font-size:clamp(3.5rem,17vw,5.8rem)}.legal-name{font-size:.63rem;letter-spacing:.18em;margin-bottom:18px}.founder-line{font-size:1rem;line-height:1.4}.intro{font-size:1.05rem}.capabilities{gap:7px}.capabilities li{font-size:.83rem}.process{padding:13px 10px 15px;margin-top:20px}.process h2{font-size:.82rem;letter-spacing:.08em}.process-step{padding:4px 8px}.process-step h3{font-size:.85rem}.process-step p{font-size:.72rem}.cards{gap:14px}.card,.artist-card{grid-template-columns:minmax(0,1fr) 118px;gap:8px;min-height:156px;padding:16px 12px 15px 16px;border-radius:14px}.card h2{font-size:1.23rem}.card-kicker{font-size:.75rem;margin-bottom:11px}.card .btn{min-height:42px;padding:9px 13px;font-size:.76rem}.card-visual{min-height:100px}.card-visual img{max-height:112px}.artist-card .card-visual img{min-height:130px;max-height:150px}.artist-card h2{font-size:1.11rem;margin-left:10px}.artist-card .card-kicker{font-size:.72rem;margin-left:10px}.artist-card .btn{margin-left:10px}.footer-strip{gap:10px;padding:13px 8px;font-size:.59rem;letter-spacing:.11em}.foot{justify-content:center;text-align:center}.pillar{width:21px;opacity:.3}.pillar:before,.pillar:after{left:-3px;right:-3px;height:18px}.pillar:after{height:16px}.pillar-mark{display:none}}
+@media(max-width:380px){.brand-copy{max-width:136px;white-space:normal}.card,.artist-card{grid-template-columns:minmax(0,1fr) 90px;padding-left:12px;padding-right:9px}.card h2{font-size:1.08rem}.artist-card h2{font-size:1rem}.card-kicker{font-size:.7rem}.card .btn{font-size:.7rem;padding-inline:10px}.process-step{padding-inline:5px}.process-step h3{font-size:.78rem}.process-step p{font-size:.66rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="planet-intro" id="umx-planet-intro" role="region" aria-label="UMX Technology opening image">
-  <img src="/assets/umx-technology-cosmic-emblem.png" alt="UMX Technology emblem over a purple planet in space" width="1672" height="941" fetchpriority="high">
-  <button type="button" aria-label="Skip UMX planet introduction">Skip intro</button>
-</div>
-
-<header class="site-header"><div class="wrap header-row">
-<a class="brand" href="/" aria-label="UMX Technology home"><strong>UMX</strong> · THE URBAN MATRIX LAB<small>Technology · Digital Business Services</small></a>
-<nav class="nav" aria-label="Main navigation">
-<a class="active" href="/" aria-current="page">Home</a>
-<a href="/mx-continuity/">MX Continuity</a>
-
-
-<a href="/about.html">About Founder</a>
-<a href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry">Contact</a>
-<a class="staff" href="/login.html">Master Access</a>
-</nav>
-<details class="mobile-menu"><summary>Menu &#9776;</summary><nav aria-label="Mobile navigation">
-<a href="/">Home</a><a href="/mx-continuity/">MX Continuity</a><a href="/about.html">About Founder</a><a href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry">Contact</a><a href="/login.html">Master Access</a>
-</nav></details>
-</div></header>
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="/" aria-label="UMX Technology home">
+      <img src="/umx-technology-mark.svg" alt="" width="56" height="56">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-copy">THE URBAN MATRIX LAB LLC<small>UMX TECHNOLOGY</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="/" aria-current="page">Home</a>
+      <a href="/about.html">About the Founder</a>
+      <a href="/mx-continuity/">MX Continuity</a>
+      <a href="/mx-visibility/">MX Visibility</a>
+      <a href="/JeremyEmmons/">Jeremy Emmons</a>
+      <a class="owner-link" href="/login.html">Owner Login</a>
+    </nav>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About the Founder</a>
+        <a href="/mx-continuity/">MX Continuity</a>
+        <a href="/mx-visibility/">MX Visibility</a>
+        <a href="/JeremyEmmons/">Jeremy Emmons</a>
+        <a href="/login.html">Owner Login</a>
+      </nav>
+    </details>
+  </div>
+</header>
 <main id="main">
-<section class="frame wrap" aria-labelledby="hero-title"><div class="frame-inner">
-<div class="hero"><div>
-<div class="eyebrow">The Urban Matrix Lab LLC</div>
-<h1 id="hero-title">UMX <span>TECHNOLOGY</span></h1>
-<p class="tagline">BUILD &nbsp;·&nbsp; OPERATE &nbsp;·&nbsp; GROW</p>
-<p class="intro">A practical digital foundation for independent professionals and small businesses. <strong>MX Continuity</strong> builds websites, supports customer inquiries, and provides ongoing care.</p>
-</div>
-<div class="art" aria-hidden="true">
-<svg viewBox="0 0 580 530" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<radialGradient id="sphere" cx="34%" cy="26%" r="78%"><stop stop-color="#be77e6" offset="0"/><stop stop-color="#512b79" offset=".36"/><stop stop-color="#130b24" offset=".85"/><stop stop-color="#07050b" offset="1"/></radialGradient>
-<linearGradient id="goldline" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc9a"/><stop offset=".48" stop-color="#d88bd7"/><stop offset="1" stop-color="#cb904c"/></linearGradient>
-<radialGradient id="flare"><stop offset="0" stop-color="#fff9d7"/><stop offset=".2" stop-color="#ffd780" stop-opacity=".9"/><stop offset="1" stop-color="#ffcb72" stop-opacity="0"/></radialGradient>
-<clipPath id="core-clip"><circle cx="290" cy="245" r="158"/></clipPath>
-<filter id="softglow"><feGaussianBlur stdDeviation="5"/></filter>
-</defs>
-<circle cx="290" cy="245" r="188" fill="#622b91" opacity=".17" filter="url(#softglow)"/>
-<circle cx="290" cy="245" r="158" fill="url(#sphere)" stroke="#be87e6" stroke-width="2"/>
-<g clip-path="url(#core-clip)" fill="none" stroke-width="1.1" opacity=".8">
-<ellipse cx="290" cy="245" rx="39" ry="158" stroke="#d5a4f0"/>
-<ellipse cx="290" cy="245" rx="100" ry="158" stroke="#9760c4"/>
-<ellipse cx="290" cy="245" rx="148" ry="65" stroke="#c799d9"/>
-<ellipse cx="290" cy="245" rx="158" ry="126" stroke="#8f5fba"/>
-<path d="M135 206 Q290 310 445 206M135 284 Q290 175 445 284M155 156 Q285 355 424 166M154 337 Q282 145 426 338" stroke="#e3ad84" opacity=".72"/>
-<path d="M185 118L365 359M370 125L217 351M144 236L443 263" stroke="#9d6cc9" opacity=".55"/>
-</g>
-<ellipse cx="290" cy="245" rx="242" ry="83" transform="rotate(-26 290 245)" fill="none" stroke="url(#goldline)" stroke-width="2.7" opacity=".92"/>
-<ellipse cx="290" cy="245" rx="228" ry="95" transform="rotate(27 290 245)" fill="none" stroke="#995cbd" stroke-width="1.5" opacity=".58"/>
-<g fill="#ffdfa2" stroke="#fff5ca" stroke-width=".6">
-<circle cx="176" cy="126" r="4.7"/><circle cx="367" cy="111" r="4"/><circle cx="413" cy="213" r="4.1"/><circle cx="240" cy="293" r="4.2"/><circle cx="350" cy="330" r="3.9"/><circle cx="441" cy="308" r="3.3"/><circle cx="177" cy="319" r="3.8"/><circle cx="290" cy="89" r="3.7"/>
-</g>
-<g stroke="#f5d58d" opacity=".9"><path d="M289 40V80M289 410V451M75 242H120M461 242H510" stroke-width="1"/></g>
-<circle cx="355" cy="215" r="65" fill="url(#flare)" opacity=".8"/>
-<circle cx="290" cy="401" r="70" fill="url(#flare)" opacity=".8"/>
-<ellipse cx="290" cy="438" rx="159" ry="20" fill="none" stroke="#cb8d5f" opacity=".25"/>
-</svg>
-<div class="art-label">The Matrix · Connected by Design</div>
-</div></div>
-<div class="separator">Explore MX Continuity</div>
-<div class="brands" id="businesses">
-<article class="business"><div class="business-top">
-<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="11" width="50" height="34" rx="2"/><path d="M25 46v7m14-7v7M17 54h30"/></svg>
-<div><h2>MX Continuity</h2><p>Website development, customer inquiry systems, ongoing website management, and support.</p></div></div>
-<a class="btn" href="/mx-continuity/">Explore MX Continuity <span aria-hidden="true">→</span></a><span class="path">/mx-continuity/</span></article>
-
-</div>
-</div></section>
-<section id="about" class="wrap next" aria-labelledby="about-title">
-<div><div class="eyebrow">Digital support for small businesses</div><h2 id="about-title">Clear work. Dependable care.</h2><p>Start with a professional website and an inquiry path customers can use. Define the scope, timeline, and price in writing, then choose ongoing care only if it fits.</p><p style="margin-top:18px"><a href="/about.html" style="color:#f0cb83;text-decoration:underline;text-underline-offset:4px;font-weight:700">Meet the Founder</a></p></div>
-<div class="steps"><div class="step"><b>01</b><span>Build</span><small>Create a clear, mobile-friendly website.</small></div><div class="step"><b>02</b><span>Maintain</span><small>Keep content and core links current.</small></div><div class="step"><b>03</b><span>Improve</span><small>Support customer inquiries and steady growth.</small></div></div>
-</section>
-<section class="final" aria-labelledby="final-title"><div class="eyebrow">MX Continuity</div><h2 id="final-title">Start with a stronger online foundation.</h2><p>Review website packages, service details, and the project process before deciding what fits.</p><a class="btn" href="/mx-continuity/">Explore MX Continuity <span aria-hidden="true">→</span></a></section>
+  <section class="stage" aria-label="UMX Technology overview">
+    <svg class="cityscape" viewBox="0 0 1600 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20142c"/><stop offset=".55" stop-color="#8e536d"/><stop offset=".78" stop-color="#f0a052"/><stop offset="1" stop-color="#291a32"/></linearGradient>
+        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#271b34"/><stop offset="1" stop-color="#110d1a"/></linearGradient>
+        <radialGradient id="sun"><stop stop-color="#fff0b4"/><stop offset=".4" stop-color="#ffc878"/><stop offset="1" stop-color="#f7a553" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1600" height="850" fill="url(#sky)"/>
+      <circle cx="820" cy="385" r="145" fill="url(#sun)"/><circle cx="820" cy="385" r="28" fill="#ffe69c"/>
+      <path d="M0 465 185 348l138 77 193-166 147 161 118-104 125 126 174-183 173 141 146-126 201 133v294H0z" fill="#33223a" opacity=".76"/>
+      <path d="M0 540 192 451l156 67 171-93 171 118 158-107 130 78 171-103 147 73 128-72 176 113v325H0z" fill="url(#dusk)"/>
+      <g fill="#1a1420" opacity=".97">
+        <path d="M0 603h130v247H0zm116-45h75v292h-75zm189 58h110v229H305zm136-82h91v311h-91zm205 66h108v245H646zm254-49h86v294h-86zm116 36h119v258h-119zm197-70h94v328h-94zm146 48h126v280h-126z"/>
+        <path d="M448 516h65v-40l-32-27-33 27zm468-28h72v-47l-36-29-36 29zm349-26h73v-41l-36-28-37 28z"/>
+      </g>
+      <g fill="#ffc76a" opacity=".45">
+        <path d="M140 650h9v13h-9zm30 0h9v13h-9zm146 9h9v13h-9zm37 0h9v13h-9zm205-8h9v13h-9zm35 0h9v13h-9zm218 21h9v13h-9zm38 0h9v13h-9zm113-27h9v13h-9zm33 0h9v13h-9zm200-43h9v13h-9zm33 0h9v13h-9zm164 27h9v13h-9zm34 0h9v13h-9z"/>
+      </g>
+      <path d="M0 733q200-42 405 0t415 0 400 0 380 0v117H0z" fill="#17111c"/>
+      <g fill="none" stroke="#c99b68" stroke-opacity=".32" stroke-width="4">
+        <path d="M645 732v-75h350v75M680 657v-53h280v53M735 604v-27h170v27"/>
+        <path d="M645 678h350M680 633h280M720 732v-54m65 54v-54m70 54v-54m72 54v-54"/>
+      </g>
+    </svg>
+    <div class="pillar left" aria-hidden="true"><span class="pillar-mark"><svg viewBox="0 0 64 100"><path d="M32 8 40 28 32 42 24 28 32 8Zm0 34v45M12 45h40M17 45l-8 20h16l-8-20Zm30 0-8 20h16l-8-20ZM12 88h40"/></svg></span></div>
+    <div class="pillar right" aria-hidden="true"><span class="pillar-mark"><svg viewBox="0 0 64 100"><path d="M11 83h42M17 83V53h30v30M23 53V39h18v14M29 39V24h6v15M8 92h48M16 16h32M23 16V8h18v8M14 33h36"/></svg></span></div>
+    <div class="scene-wrap">
+      <div class="showcase">
+        <div class="cards" id="businesses" aria-label="Explore UMX businesses and featured artist">
+          <article class="card">
+            <div class="card-copy">
+              <h2>MX Continuity</h2>
+              <p class="card-kicker">Website design <b>·</b> Maintenance <b>·</b> Automation</p>
+              <a class="btn" href="/mx-continuity/">Explore MX Continuity</a>
+            </div>
+            <div class="card-visual"><img class="laptop" src="/mx-continuity/assets/mx-hero-laptop.webp" alt="MX Continuity website shown on a laptop" width="520" height="340" fetchpriority="high"></div>
+          </article>
+          <article class="card">
+            <div class="card-copy">
+              <h2>MX Visibility</h2>
+              <p class="card-kicker">Search visibility <b>·</b> SEO <b>·</b> Growth</p>
+              <a class="btn" href="/mx-visibility/">Explore MX Visibility</a>
+            </div>
+            <div class="card-visual" aria-hidden="true">
+              <svg viewBox="0 0 260 140" width="100%" height="138" role="img">
+                <defs><linearGradient id="chartline" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#a84cff"/><stop offset="1" stop-color="#ffcf43"/></linearGradient></defs>
+                <rect x="5" y="13" width="128" height="110" rx="9" fill="#181223" stroke="#8864a8"/>
+                <rect x="20" y="29" width="90" height="8" rx="4" fill="#9b55c7"/>
+                <rect x="20" y="47" width="72" height="6" rx="3" fill="#d6c8e0"/>
+                <rect x="20" y="59" width="96" height="6" rx="3" fill="#76617e"/>
+                <rect x="20" y="79" width="60" height="8" rx="4" fill="#efc14a"/>
+                <rect x="20" y="96" width="98" height="6" rx="3" fill="#bca8c8"/>
+                <path d="M142 111 166 91l23 6 23-39 26-13" fill="none" stroke="url(#chartline)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M142 119h112M142 119V22" stroke="#a991bd" stroke-opacity=".5"/>
+                <circle cx="212" cy="58" r="4" fill="#ffdb53"/><circle cx="238" cy="45" r="4" fill="#ff9652"/>
+              </svg>
+            </div>
+          </article>
+          <article class="card artist-card">
+            <div class="card-copy">
+              <h2>Jeremy Emmons</h2>
+              <p class="card-kicker"><b>Featured Artist</b><br>Original paintings with bold color, depth, and light. Ask about framed or unframed options.</p>
+              <a class="btn" href="/JeremyEmmons/">Explore the Gallery</a>
+            </div>
+            <div class="card-visual"><img src="/JeremyEmmons/assets/art-01.jpg" alt="Original painting from Jeremy Emmons’ collection" width="480" height="360" loading="lazy"></div>
+          </article>
+        </div>
+        <div class="brand-summary">
+          <p class="eyebrow">People &nbsp;·&nbsp; Places &nbsp;·&nbsp; Purpose</p>
+          <p class="motto">Knowledge endures.</p>
+          <h1>UMX</h1>
+          <p class="legal-name">THE URBAN MATRIX LAB LLC</p>
+          <p class="founder-line">I answer to what my mind shows me.</p>
+          <p class="intro">Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
+          <ul class="capabilities">
+            <li><span class="check" aria-hidden="true">✓</span><span><strong>Website Creation</strong> — Custom, effective websites that fit your goals.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span><strong>Ongoing Maintenance</strong> — Keep your site secure, updated, and reliable.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span><strong>Automation</strong> — Save time and keep key work moving in the background.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span><strong>Search Visibility</strong> — Improve findability and reach the right audience.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span><strong>Clear Communication &amp; Support</strong> — Practical solutions and ongoing support you can count on.</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="cta" href="#businesses">Explore UMX Technology</a>
+            <a class="cta secondary" href="/about.html">Our Story</a>
+          </div>
+          <section class="process" aria-labelledby="process-title">
+            <h2 id="process-title">How the Work Moves Forward</h2>
+            <div class="process-grid">
+              <div class="process-step"><h3>Observe</h3><p>Understand the real need.</p></div>
+              <div class="process-step"><h3>Build</h3><p>Create a practical website, workflow, or visibility solution.</p></div>
+              <div class="process-step"><h3>Verify</h3><p>Test, refine, and follow through with care.</p></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="footer-strip" aria-label="UMX guiding words"><span>PEOPLE + PLACES + PURPOSE</span><span>TRUTH LIVES ON</span></div>
 </main>
-<footer><div class="wrap foot"><span>© 2026 The Urban Matrix Lab LLC · Missoula, Montana</span><span><a href="/mx-continuity/">MX Continuity</a> &nbsp;·&nbsp; <a href="/about.html">Founder</a> &nbsp;·&nbsp; <a href="/login.html">Master Access</a></span></div></footer>
-<script>
-(()=>{const intro=document.getElementById("umx-planet-intro");intro?.querySelector("button")?.addEventListener("click",()=>intro.classList.add("is-dismissed"));})();
-</script>
+<footer>
+  <div class="foot">
+    <span>© 2026 The Urban Matrix Lab LLC · Missoula, Montana</span>
+    <span><a href="/about.html">About the Founder</a> &nbsp;·&nbsp; <a href="/mx-continuity/">MX Continuity</a> &nbsp;·&nbsp; <a href="/mx-visibility/">MX Visibility</a> &nbsp;·&nbsp; <a href="/JeremyEmmons/">Jeremy Emmons</a></span>
+  </div>
+</footer>
 </body>
 </html>
