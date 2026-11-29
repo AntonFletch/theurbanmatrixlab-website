@@ -24,9 +24,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffe36b;outline-offset:3
 .desktop-mockup img{display:block;width:100%;height:auto}
 .hotspot{position:absolute;z-index:2;display:block;background:transparent;border:0;line-height:normal}
 .hotspot:hover,.hotspot:focus-visible{outline:3px solid #ffe36b;outline-offset:1px;border-radius:8px;background:#ffe36b18}
-.business-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:10px 18px;border:1px solid #ffd447;border-radius:8px;background:linear-gradient(110deg,#ffdf35 0%,#ffbd16 55%,#f28f00 100%);color:#130d05;font:700 1rem/1 Cinzel,Georgia,serif;letter-spacing:.02em;text-align:center;text-decoration:none;white-space:nowrap;box-shadow:0 5px 14px rgba(242,143,0,.2)}
-.hotspot.business-cta{height:100%;min-height:0;padding:0}
-.hotspot.business-cta:hover,.hotspot.business-cta:focus-visible{background:linear-gradient(110deg,#ffdf35 0%,#ffbd16 55%,#f28f00 100%);filter:brightness(1.06);outline-offset:2px}
+
 .hotspot.logo{left:4.7%;top:1%;width:26%;height:6.7%}
 .hotspot.home{left:36.2%;top:2.5%;width:5.8%;height:4%}
 .hotspot.founder{left:42.3%;top:2.4%;width:10.3%;height:4.2%}
@@ -34,9 +32,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffe36b;outline-offset:3
 .hotspot.visibility-nav{left:64.5%;top:2.4%;width:8.5%;height:4.2%}
 .hotspot.artist-nav{left:73.2%;top:2.4%;width:9.1%;height:4.2%}
 .hotspot.owner{left:87.5%;top:1.8%;width:10%;height:4.5%}
-.hotspot.continuity-card{left:11.45%;top:29.3%;width:14.7%;height:4.3%}
-.hotspot.visibility-card{left:11.45%;top:49.6%;width:14.7%;height:4.3%}
-.hotspot.artist-card{left:11.45%;top:79.8%;width:19.8%;height:4.3%}
+.hotspot.continuity-card{left:11%;top:29%;width:15.5%;height:5.5%}
+.hotspot.visibility-card{left:11%;top:49.7%;width:15.5%;height:5.2%}
+.hotspot.artist-card{left:11%;top:79.5%;width:20%;height:5.2%}
 .hotspot.explore{left:58.4%;top:60.4%;width:21.7%;height:4.8%}
 .hotspot.story{left:81%;top:60.4%;width:11.5%;height:4.8%}
 .mobile-home{display:none}
@@ -70,7 +68,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffe36b;outline-offset:3
  .mcard{display:grid;grid-template-columns:minmax(0,1fr) 122px;gap:11px;align-items:center;margin:12px 0;padding:14px;border:1px solid var(--gold);border-radius:13px;background:linear-gradient(120deg,#09070b,#16101a);box-shadow:0 5px 20px #0007}
  .mcard h2{margin:0 0 5px;color:#ffd447;font:600 1.2rem Cinzel,Georgia,serif}
  .mcard p{margin:0 0 9px;font-size:.76rem;line-height:1.35;color:#fff8ef}
- .mcard a.business-cta{width:100%;min-height:46px;padding:9px 10px;font-size:.84rem;line-height:1.1}
+ .mcard a.business-cta{display:flex;width:100%;min-height:46px;align-items:center;justify-content:center;gap:.45em;padding:9px 10px;border:0;border-radius:7px;background:linear-gradient(110deg,#ffdf35 0%,#ffbd16 55%,#f28f00 100%);color:#130d05;font:700 .875rem/1 Cinzel,Georgia,serif;letter-spacing:.02em;text-align:center;text-decoration:none;white-space:nowrap;box-shadow:none}
  .mcard img{display:block;width:100%;height:100px;object-fit:cover;border-radius:7px}
  .mcard .chart{width:100%;height:94px}
  .artist-card{grid-template-columns:minmax(0,1fr) 125px}
@@ -97,9 +95,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffe36b;outline-offset:3
   <a class="hotspot visibility-nav" href="/mx-visibility/" aria-label="MX Visibility"></a>
   <a class="hotspot artist-nav" href="/JeremyEmmons/" aria-label="Jeremy Emmons featured artist"></a>
   <a class="hotspot owner" href="/login.html" aria-label="Owner Login"></a>
-  <a class="hotspot business-cta continuity-card" href="/mx-continuity/" aria-label="Explore MX Continuity"><span>EXPLORE</span><span aria-hidden="true">→</span></a>
-  <a class="hotspot business-cta visibility-card" href="/mx-visibility/" aria-label="Explore MX Visibility"><span>EXPLORE</span><span aria-hidden="true">→</span></a>
-  <a class="hotspot business-cta artist-card" href="/JeremyEmmons/" aria-label="Explore Jeremy Emmons gallery"><span>EXPLORE GALLERY</span><span aria-hidden="true">→</span></a>
+  <a class="hotspot continuity-card" href="/mx-continuity/" aria-label="Explore MX Continuity"></a>
+  <a class="hotspot visibility-card" href="/mx-visibility/" aria-label="Explore MX Visibility"></a>
+  <a class="hotspot artist-card" href="/JeremyEmmons/" aria-label="Explore Jeremy Emmons gallery"></a>
   <a class="hotspot explore" href="#businesses" aria-label="Explore UMX Technology"></a>
   <a class="hotspot story" href="/about.html" aria-label="Our Story"></a>
 </div>
