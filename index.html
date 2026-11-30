@@ -69,7 +69,7 @@ main{overflow:hidden}
 .brand-summary{padding:12px 0}
 .eyebrow{margin:0 0 8px;color:#fff9ed;text-align:center;font:600 .78rem Cinzel,Georgia,serif;letter-spacing:.38em}
 .motto{margin:0 0 3px;color:#fff9ed;text-align:center;font:italic 600 .81rem Cinzel,Georgia,serif;letter-spacing:.24em}
-.brand-summary h1.hero-intro{margin:0 auto 10px;text-align:center;line-height:0}.brand-summary h1.hero-intro img{display:block;width:min(100%,520px);height:auto;margin:0 auto;object-fit:contain}
+.brand-summary h1{position:relative;isolation:isolate;margin:0;text-align:center;font:700 clamp(4.2rem,8vw,7.3rem)/1.04 Cinzel,Georgia,serif;letter-spacing:.02em;background:linear-gradient(180deg,#fff2ca 8%,#ffc93f 54%,#bd751a 96%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 18px #b9702d66}.brand-summary h1:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(100%,420px);height:clamp(220px,28vw,350px);transform:translate(-50%,-50%);background:url('/assets/umx-emblem-transparent.png') center/contain no-repeat;opacity:.24;pointer-events:none}
 .legal-name{margin:0 0 24px;text-align:center;color:#fff5e7;font:500 .8rem Cinzel,Georgia,serif;letter-spacing:.31em}
 .founder-line{margin:0 0 19px;text-align:center;color:#ffd52d;font:italic 600 clamp(1.03rem,1.6vw,1.42rem) Cinzel,Georgia,serif}
 .intro{max-width:670px;margin:0 auto 18px;text-align:center;color:#fffaf3;font:600 clamp(1.05rem,1.65vw,1.38rem)/1.3 Cinzel,Georgia,serif;text-wrap:balance}
@@ -155,9 +155,11 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
  .future-card{grid-template-columns:48px minmax(0,1fr);gap:9px;min-height:42px;padding:6px 9px}
 }
 
+.firmament-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#08060d;opacity:1;animation:firmament-to-home 1.2s ease 1.6s forwards;pointer-events:none}.firmament-splash img{display:block;width:100%;height:100%;object-fit:contain}@keyframes firmament-to-home{to{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){.firmament-splash{animation-duration:.35s;animation-delay:1s}}
 </style>
 </head>
 <body>
+<div class="firmament-splash" aria-hidden="true"><img src="/assets/umx-firmament-intro.webp" alt="" width="1024" height="703" fetchpriority="high"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-row">
@@ -258,7 +260,7 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
         <div class="brand-summary">
           <p class="eyebrow">People &nbsp;·&nbsp; Places &nbsp;·&nbsp; Purpose</p>
           <p class="motto">Knowledge endures.</p>
-          <h1 class="hero-intro"><img src="/assets/umx-firmament-intro.webp" alt="UMX Technology logo with a golden half-globe firmament" width="1024" height="703" fetchpriority="high"></h1>
+          <h1>UMX</h1>
           <p class="legal-name">THE URBAN MATRIX LAB LLC</p>
           <p class="founder-line">I answer to what my mind shows me.</p>
           <p class="intro">Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
