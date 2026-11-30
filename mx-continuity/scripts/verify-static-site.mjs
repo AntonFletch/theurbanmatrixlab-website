@@ -59,7 +59,7 @@ for(const token of ["prelaunch:true","checkoutEnabled:false","contactEnabled:tru
 }
 check(intake.includes("enabled:false"),"backend intake activated unintentionally");
 check(ticket.includes("enabled:true"),"secure support ticketing unexpectedly disabled");
-check(ticket.includes('turnstileSiteKey:""'),"support Turnstile key placeholder missing");
+check(/turnstileSiteKey:"0x4[A-Za-z0-9_-]{20,}"/.test(ticket),"support Turnstile site key missing or invalid");
 check(supportJs.includes("matrix_support")&&supportJs.includes("turnstileToken"),"support Turnstile token/action not integrated");
 check(site.includes('smithChatAccount="61dbafef-826c-45bc-a7a3-055fe772f8b0"') && site.includes("https://app.smith.ai/chat/widget-latest.js"),"Smith.ai chat widget not configured on MX Continuity");
 check(["basic","business","continuity"].every(p=>home.includes('id="'+p+'"')) && home.includes('<div class="cards">') && !home.includes('id="website-setup"'),"Original Basic/Business/Continuity layout missing");
