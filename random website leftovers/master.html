@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+/* Keep displayed UMX addresses free of third-party campaign query tags. */
+(()=>{const u=new URL(location.href);let changed=false;for(const key of [...u.searchParams.keys()]){if(/^utm_/i.test(key)){u.searchParams.delete(key);changed=true;}}if(changed)history.replaceState(history.state,"",u.pathname+u.search+u.hash);})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#100b18">
+<meta name="description" content="Private UMX Master Command Center">
+<title>UMX Master Command Center · Private</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/master.css?v=inquiry-20261114-a">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
+<script defer src="/master.js?v=system-audit-20261115"></script>
+</head>
+<body>
+<div id="gate" class="gate" role="status" aria-live="polite"><img class="gate-symbol" src="/umx-technology-mark.svg" alt="UMX Technology"><h1>Master Command Center</h1><p id="gate-message">Verifying private owner access…</p><a id="gate-login" href="/login.html" class="button" hidden>Go to UMX Access</a></div>
+<div id="app" class="app" hidden>
+<header class="topbar"><a class="topbrand" href="/" aria-label="UMX public website"><img class="brand-symbol" src="/umx-technology-mark.svg" alt=""><span class="brand-copy"><strong>UMX TECHNOLOGY</strong><small>Master Command Center · The Urban Matrix Lab LLC</small></span></a><div class="top-actions"><span class="secure"><span class="dot"></span> OWNER-ONLY</span><button id="refresh" class="button subtle" type="button">↻ Refresh</button><button id="signout" class="button subtle" type="button">Sign out</button></div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-group"><div class="nav-cap">COMMAND</div>
+<button class="nav active" data-tab="overview" type="button">◈ <span>Overview</span></button>
+<button class="nav" data-tab="businesses" type="button">▦ <span>All Businesses</span></button>
+<button class="nav" data-tab="alerts" type="button">◉ <span>Alerts</span> <small id="alert-counter"></small></button>
+<button class="nav" data-tab="automation" type="button">⟳ <span>Automations</span></button>
+<button class="nav" data-tab="monitoring" type="button">⌁ <span>Website Monitoring</span></button></div>
+<div class="sidebar-group"><div class="nav-cap">OPERATIONS</div>
+<button class="nav" data-tab="customers" type="button">♙ <span>Clients &amp; Support</span></button>
+<button class="nav" data-tab="finance" type="button">$ <span>Finance &amp; Billing</span></button>
+<button class="nav" data-tab="activity" type="button">≡ <span>System Activity</span></button>
+<button class="nav" data-tab="access" type="button">◇ <span>Access &amp; Integrations</span></button></div>
+<div class="sidebar-group nav-bottom"><a href="/mx-continuity/app/">↗ <span>MX Continuity Workspace</span></a><a href="/mx-visibility/">↗ <span>MX Visibility Website</span></a><a href="/">↗ <span>UMX Technology Home</span></a></div>
+</aside>
+<main id="main" class="main" tabindex="-1">
+<div class="mobile-bar"><button id="mobile-nav" type="button" class="button subtle" aria-controls="sidebar" aria-expanded="false">☰ Sections</button><span>PRIVATE OWNER WORKSPACE</span></div>
+<div id="sync-banner" class="sync-banner" role="status" aria-live="polite"><span id="sync-text">Loading connected operating records…</span><span id="last-refresh"></span></div>
+<section data-section="overview">
+<div class="page-head"><div><div class="eyebrow">UMX TECHNOLOGY / OWNER OVERSIGHT</div><h1>Master <em>Command</em></h1><p>Customer support, website inspections, system activity, billing records, and alerts for the current businesses.</p></div><div class="head-date" id="today"></div></div>
+<div class="metric-grid">
+<button class="metric metric-action" type="button" data-tab="alerts"><small>ALERTS TO REVIEW</small><strong id="metric-alerts">—</strong><span>Open alert records ↗</span></button>
+<button class="metric metric-action" type="button" data-tab="customers"><small>MX SUPPORT TICKETS</small><strong id="metric-tickets">—</strong><span>View open tickets ↗</span></button>
+<button class="metric metric-action" type="button" data-tab="customers"><small>MX PROJECT INQUIRIES</small><strong id="metric-inquiries">—</strong><span>Open inquiry records ↗</span></button>
+<button class="metric metric-action" type="button" data-tab="monitoring"><small>WEBSITE INSPECTIONS</small><strong id="metric-inspections">—</strong><span>View inspection history ↗</span></button>
+<button class="metric metric-action" type="button" data-tab="finance"><small>MX RECORDED PAYMENTS</small><strong id="metric-paid">—</strong><span>Review invoice records ↗</span></button>
+<button class="metric metric-action" type="button" data-tab="automation"><small>SCHEDULER RUNS</small><strong id="metric-runs">—</strong><span>Open run history ↗</span></button>
+<button class="metric metric-action" type="button" data-tab="access"><small>LOGIN PROFILES</small><strong id="metric-profiles">—</strong><span>View accounts ↗</span></button>
+</div>
+<div class="section-label"><h2>Technology Businesses</h2><button class="link-button" data-tab="businesses">See all ↗</button></div><div id="overview-businesses" class="business-grid"></div>
+<div class="two-col"><div class="panel"><div class="panel-header"><h2>Priority alerts</h2><button class="link-button" data-tab="alerts">Open alerts ↗</button></div><div id="overview-alerts"></div></div><div class="panel"><div class="panel-header"><h2>Latest system activity</h2><button class="link-button" data-tab="activity">View history ↗</button></div><div id="overview-activity"></div></div></div>
+</section>
+<section data-section="businesses" hidden>
+<div class="page-head"><div><div class="eyebrow">PORTFOLIO CONTROL</div><h1>Business <em>Directory</em></h1><p>MX Continuity and MX Visibility maintain separate business services, records, and operations.</p></div></div><div id="businesses-grid" class="business-grid"></div>
+<div class="panel"><div class="panel-header"><h2>Open workspaces</h2></div><div class="link-grid">
+<a class="jump" href="/mx-continuity/app/"><strong>MX Continuity workspace</strong><small>Client support · checkups · inquiries</small></a>
+<a class="jump" href="/mx-visibility/"><strong>MX Visibility website</strong><small>Independent website experience</small></a>
+</div></div>
+</section>
+<section data-section="alerts" hidden>
+<div class="page-head"><div><div class="eyebrow">CENTRAL ALERT DESK</div><h1>Alerts <em>&amp; Exceptions</em></h1><p>Actionable findings from connected records. No hidden assumption that external systems are reporting here.</p></div></div><div class="panel"><div class="panel-header"><h2>Needs attention</h2><span id="alert-summary" class="mini-status">—</span></div><div id="alerts-list"></div></div><div class="panel"><div class="panel-header"><h2>Coverage / limitations</h2></div><p class="panel-copy">Support tickets, inspections, recorded MX billing, and system-health records are checked. An external email or scheduled-task alert is not confirmed delivered merely because a task is configured; delivery tracking needs a secure server-side integration.</p><div id="alert-coverage" class="coverage"></div></div>
+</section>
+<section data-section="automation" hidden>
+<div class="page-head"><div><div class="eyebrow">AUTOMATION CONTROL ROOM</div><h1>Automated <em>Systems</em></h1><p>Inspect last runs, scheduled website checks, output, and gaps. A recorded run is not proof that a schedule will continue running.</p></div></div>
+<div class="automation-grid" id="automation-cards"></div>
+<div class="panel"><div class="panel-header"><h2>Scheduler run history</h2><span class="mini-status">From UMX OS database</span></div><div id="scheduler-list"></div></div>
+<div class="panel"><div class="panel-header"><h2>External alert systems</h2></div><div class="coverage"><div><strong>MX Continuity Support Outlook Alerts</strong><small>External scheduled workflow — execution and delivery are not yet synchronized into this dashboard</small></div></div></div>
+</section>
+<section data-section="monitoring" hidden>
+<div class="page-head"><div><div class="eyebrow">WEBSITE &amp; SYSTEM CHECKS</div><h1>Monitoring <em>Station</em></h1><p>Tracked websites, inspections, manual QA, and component health. Dates and results are taken from database records.</p></div></div>
+<div class="panel"><div class="panel-header"><h2>Public website checks</h2><span class="mini-status">Checked on dashboard refresh · Not a full functionality test</span></div><div id="public-sites-list">Checking websites…</div></div>
+<div class="two-col"><div class="panel"><div class="panel-header"><h2>Client monitoring</h2><span class="mini-status">Care authorization required</span></div><div id="targets-list"></div></div><div class="panel"><div class="panel-header"><h2>System health</h2></div><div id="health-list"></div></div></div>
+<div class="panel"><div class="panel-header"><h2>Private recovery tests</h2><span class="mini-status">Same-database · not off-site backup</span></div><div id="recovery-list"></div></div>
+<div class="panel"><div class="panel-header"><h2>Inspection history</h2><span class="mini-status">Automated + manual evidence</span></div><div id="inspections-list"></div></div>
+<div class="panel"><div class="panel-header"><h2>MX Continuity launch checklist</h2></div><div id="launch-list"></div></div>
+</section>
+<section data-section="customers" hidden>
+<div class="page-head"><div><div class="eyebrow">CUSTOMERS &amp; SERVICE DESK</div><h1>Clients <em>&amp; Support</em></h1><p>MX Continuity leads, projects, tickets, and website inquiries.</p></div></div>
+<div class="two-col"><div class="panel"><div class="panel-header"><h2>MX Continuity Support Tickets</h2></div><div id="tickets-list"></div></div><div class="panel"><div class="panel-header"><h2>MX Continuity Clients &amp; Projects</h2></div><div id="mx-clients-list"></div></div></div>
+<div class="panel"><div class="panel-header"><h2>MX Continuity Project Inquiries</h2><span class="mini-status">Website submissions · click to inspect</span></div><div id="leads-list"></div></div>
+<div class="panel"><div class="panel-header"><h2>Client Website Inquiries</h2><span class="mini-status">Separate client-owned website submissions</span></div><div id="client-inquiries-list"></div></div>
+</section>
+<section data-section="finance" hidden>
+<div class="page-head"><div><div class="eyebrow">FINANCIAL VISIBILITY</div><h1>Finance <em>&amp; Billing</em></h1><p>MX Continuity invoice records only. Not live Stripe, bank, or cash-account balances.</p></div></div>
+<div class="metric-grid finance-grid"><div class="metric"><small>MX CONTINUITY INVOICE RECORDS</small><strong id="finance-mx">—</strong></div><div class="metric"><small>RECORDED AS PAID</small><strong id="finance-paid">—</strong></div></div>
+<div class="panel"><div class="panel-header"><h2>MX Continuity Invoices</h2></div><div id="mx-invoices-list"></div></div>
+<div class="notice">Stripe live payment synchronization and bank balances are not wired to this screen. Use the Stripe dashboard for authoritative live payment status until a secure integration is enabled.</div>
+</section>
+<section data-section="activity" hidden>
+<div class="page-head"><div><div class="eyebrow">AUDIT &amp; OPERATING HISTORY</div><h1>System <em>Activity</em></h1><p>Recent recorded actions in the connected UMX OS tables, newest first.</p></div></div><div class="panel"><div class="panel-header"><h2>Activity timeline</h2></div><div id="activity-list"></div></div>
+</section>
+<section data-section="access" hidden>
+<div class="page-head"><div><div class="eyebrow">PRIVATE OWNER ACCESS</div><h1>Access <em>&amp; Connections</em></h1><p>The master view requires both UMX administration and the originating MX system role. Data permissions remain enforced by Supabase RLS.</p></div></div>
+<div class="panel"><div class="panel-header"><h2>Signed-in owner</h2></div><div class="identity"><strong id="identity-name">—</strong><span id="identity-email">—</span><span id="identity-role" class="mini-status">Verified</span></div></div>
+<div class="panel"><div class="panel-header"><h2>Login profiles <span id="access-profile-count" class="mini-status"></span></h2></div><div id="profiles-list"></div></div><div class="panel"><div class="panel-header"><h2>Connected sources</h2></div><div id="sources-list" class="coverage"></div></div>
+<div class="notice">Security: this is a private read-only oversight center. It does not expose service-role secrets, create new staff access, or execute payments. Employee and customer access stays in the existing restricted workspaces.</div>
+</section>
+<footer>UMX OS · Master Command Center · Owner access only · The Urban Matrix Lab LLC</footer>
+</main></div></div></body></html>
