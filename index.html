@@ -97,6 +97,63 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
 @media(max-width:560px){.header-row{width:calc(100% - 24px);min-height:68px}.brand img{width:43px;height:43px}.brand-divider{height:34px}.brand-copy{font-size:.65rem;letter-spacing:.07em}.brand-copy small{font-size:.45rem;letter-spacing:.25em}.mobile-menu summary{padding:10px 12px;font-size:.73rem}.stage{padding:29px 0 24px}.scene-wrap{width:calc(100% - 42px)}.showcase{gap:24px}.brand-summary{padding:4px 0}.eyebrow{font-size:.65rem;letter-spacing:.22em}.motto{font-size:.72rem;letter-spacing:.14em}.brand-summary h1{font-size:clamp(3.5rem,17vw,5.8rem)}.legal-name{font-size:.63rem;letter-spacing:.18em;margin-bottom:18px}.founder-line{font-size:1rem;line-height:1.4}.intro{font-size:1.05rem}.capabilities{gap:7px}.capabilities li{font-size:.83rem}.process{padding:13px 10px 15px;margin-top:20px}.process h2{font-size:.82rem;letter-spacing:.08em}.process-step{padding:4px 8px}.process-step h3{font-size:.85rem}.process-step p{font-size:.72rem}.cards{gap:14px}.card,.artist-card{grid-template-columns:minmax(0,1fr) 118px;gap:8px;min-height:156px;padding:16px 12px 15px 16px;border-radius:14px}.card h2{font-size:1.23rem}.card-kicker{font-size:.75rem;margin-bottom:11px}.card .btn{min-height:42px;padding:9px 13px;font-size:.76rem}.card-visual{min-height:100px}.card-visual img{max-height:112px}.artist-card .card-visual img{min-height:130px;max-height:150px}.artist-card h2{font-size:1.11rem;margin-left:10px}.artist-card .card-kicker{font-size:.72rem;margin-left:10px}.artist-card .btn{margin-left:10px}.footer-strip{gap:10px;padding:13px 8px;font-size:.59rem;letter-spacing:.11em}.foot{justify-content:center;text-align:center}.pillar{width:21px;opacity:.3}.pillar:before,.pillar:after{left:-3px;right:-3px;height:18px}.pillar:after{height:16px}.pillar-mark{display:none}}
 @media(max-width:380px){.brand-copy{max-width:136px;white-space:normal}.card,.artist-card{grid-template-columns:minmax(0,1fr) 90px;padding-left:12px;padding-right:9px}.card h2{font-size:1.08rem}.artist-card h2{font-size:1rem}.card-kicker{font-size:.7rem}.card .btn{font-size:.7rem;padding-inline:10px}.process-step{padding-inline:5px}.process-step h3{font-size:.78rem}.process-step p{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Mobile homepage: preserve the approved composition and keep all destinations real links. */
+.future-businesses{display:none}
+@media(max-width:860px){
+ .stage{min-height:0;padding:28px 0 24px;background:url('/assets/anthony-missoula-overlook-mobile.jpg') center top/100% auto no-repeat,linear-gradient(180deg,#28172c 0%,#100b16 52%,#08060d 100%)}
+ .stage:before{inset:0 0 auto;height:clamp(650px,205vw,900px);z-index:0;background:linear-gradient(180deg,rgba(5,4,8,.08),rgba(8,5,12,.26) 42%,rgba(8,5,12,.62) 72%,#08060d 100%)}
+ .cityscape{display:none}
+ .showcase{display:flex;flex-direction:column;gap:0;min-height:0}
+ .brand-summary{display:contents}
+ .cards{order:1;max-width:none;width:100%;margin:0 auto}
+ .process{order:2}
+ .cta-row{margin:17px 0 20px}
+ .pillar{width:21px;opacity:.62}
+ .pillar:before,.pillar:after{left:-3px;right:-3px;height:18px}
+ .pillar:after{height:16px}
+ .pillar-mark{display:grid;left:4%;right:4%;opacity:.68}
+ .scene-wrap{position:relative;z-index:1}
+ .future-businesses{display:block;margin:27px 0 5px}
+ .future-divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 17px;color:#efc07d;text-align:center;text-transform:uppercase;letter-spacing:.18em;font-size:.83rem;font-weight:800;white-space:nowrap}
+ .future-divider:before,.future-divider:after{content:"";flex:1;height:2px;max-width:120px;background:linear-gradient(90deg,transparent,#bf3cc7 45%,#e7b36c);box-shadow:0 0 11px rgba(175,43,197,.55)}
+ .future-divider:after{transform:scaleX(-1)}
+ .future-list{display:grid;gap:6px}
+ .future-card{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:11px;min-height:42px;padding:7px 10px;border:1px solid rgba(239,181,102,.83);border-radius:7px;background:linear-gradient(110deg,rgba(43,20,52,.92),rgba(16,9,23,.98))}
+ .future-icon{width:39px;height:39px;color:#e6b268}
+ .future-copy{min-width:0;border-left:1px solid rgba(234,179,109,.72);padding-left:11px;filter:blur(4px);user-select:none}
+ .future-copy strong{display:block;font:700 .78rem/1.2 Georgia,serif;color:#f9ebec}
+ .future-copy span{display:block;font:400 .65rem/1.25 Inter,Arial,sans-serif;color:#f4e8ef}
+}
+@media(max-width:560px){
+ .stage{padding-top:25px}
+ .scene-wrap{width:calc(100% - 42px)}
+ .showcase{gap:0}
+ .brand-summary{padding:4px 0}
+ .cta-row{gap:9px;margin:16px 0 20px}
+ .cta{min-height:44px;padding:10px 15px;font-size:.74rem}
+ .cards{gap:14px}
+ .card,.artist-card{grid-template-columns:minmax(0,1fr) 118px;gap:8px;min-height:156px;padding:16px 12px 15px 16px;border-radius:14px}
+ .card h2{font-size:1.23rem}
+ .card-kicker{font-size:.75rem;margin-bottom:11px}
+ .card .btn{min-height:42px;padding:9px 13px;font-size:.76rem}
+ .card-visual{min-height:100px}
+ .card-visual img{max-height:112px}
+ .artist-card .card-visual img{min-height:130px;max-height:150px}
+ .artist-card h2{font-size:1.11rem;margin-left:10px}
+ .artist-card .card-kicker{font-size:.72rem;margin-left:10px}
+ .artist-card .btn{margin-left:10px}
+ .process{padding:13px 10px 15px;margin-top:0}
+ .process h2{font-size:.82rem;letter-spacing:.08em}
+ .process-step{padding:4px 8px}
+ .process-step h3{font-size:.85rem}
+ .process-step p{font-size:.72rem}
+ .footer-strip{gap:10px;padding:13px 8px;font-size:.59rem;letter-spacing:.11em}
+ .pillar-mark{display:grid}
+ .future-businesses{margin-top:24px}
+ .future-card{grid-template-columns:48px minmax(0,1fr);gap:9px;min-height:42px;padding:6px 9px}
+}
+
 </style>
 </head>
 <body>
@@ -225,6 +282,39 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
           </section>
         </div>
       </div>
+      <section class="future-businesses" aria-label="Blurred previews of proposed future businesses">
+        <h2 class="future-divider">Future Businesses</h2>
+        <div class="future-list">
+      <article class="future-card" aria-label="Future business preview">
+        <svg class="future-icon" viewBox="0 0 70 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 60h56M13 60V25l23-10 22 10v35M10 25h53M36 15V7M24 60V44h24v16M24 33h10v8H24zM40 33h10v8H40z"/></svg>
+        <div class="future-copy" aria-hidden="true"><strong>Future Business One</strong><span>Building, renovation, and development</span></div>
+      </article>
+      <article class="future-card" aria-label="Future business preview">
+        <svg class="future-icon" viewBox="0 0 70 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M35 61V36M35 39C18 39 11 28 11 12c16 0 27 8 27 24M35 47c17 0 24-11 24-27-16 0-27 7-27 25M21 22l14 15m18-10L35 45"/></svg>
+        <div class="future-copy" aria-hidden="true"><strong>Future Business Two</strong><span>Care, growth, and ongoing upkeep</span></div>
+      </article>
+      <article class="future-card" aria-label="Future business preview">
+        <svg class="future-icon" viewBox="0 0 70 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="23" r="6"/><circle cx="35" cy="19" r="6"/><circle cx="51" cy="23" r="6"/><path d="M9 53c3-11 12-16 26-16s23 5 26 16M5 59c12-11 23-15 30-15s18 4 30 15"/></svg>
+        <div class="future-copy" aria-hidden="true"><strong>Future Business Three</strong><span>Housing, resources, and community support</span></div>
+      </article>
+      <article class="future-card" aria-label="Future business preview">
+        <svg class="future-icon" viewBox="0 0 70 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 59 25 29l10 14 10-23 19 39H6Zm12 0 10-16 7 9 9-10 13 17"/></svg>
+        <div class="future-copy" aria-hidden="true"><strong>Future Business Four</strong><span>Property and long-term stability</span></div>
+      </article>
+      <article class="future-card" aria-label="Future business preview">
+        <svg class="future-icon" viewBox="0 0 70 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 26 30-16 30 16-30 17L5 26Zm0 12 30 17 30-17M5 50l30 17 30-17"/></svg>
+        <div class="future-copy" aria-hidden="true"><strong>Future Business Five</strong><span>Transportation and operational support</span></div>
+      </article>
+      <article class="future-card" aria-label="Future business preview">
+        <svg class="future-icon" viewBox="0 0 70 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="35" r="13"/><path d="M35 5v9m0 42v9M5 35h9m42 0h9M14 14l7 7m28 28 7 7m0-42-7 7m-28 28-7 7M25 5l3 9m17 42 3 9M5 25l9 3m42 17 9 3"/></svg>
+        <div class="future-copy" aria-hidden="true"><strong>Future Business Six</strong><span>Skills, employment, and workforce development</span></div>
+      </article>
+      <article class="future-card" aria-label="Future business preview">
+        <svg class="future-icon" viewBox="0 0 70 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="22" height="22" rx="2"/><rect x="40" y="8" width="22" height="22" rx="2"/><rect x="8" y="40" width="22" height="22" rx="2"/><rect x="40" y="40" width="22" height="22" rx="2"/></svg>
+        <div class="future-copy" aria-hidden="true"><strong>Future Business Seven</strong><span>Environmental services and restoration</span></div>
+      </article>
+        </div>
+      </section>
     </div>
   </section>
   <div class="footer-strip" aria-label="UMX guiding words"><span>PEOPLE + PLACES + PURPOSE</span><span>TRUTH LIVES ON</span></div>
