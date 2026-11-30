@@ -43,7 +43,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffe36b;outline-offset:3
  .mobile-home{display:block;min-height:100svh;background:radial-gradient(ellipse at 50% 28%,rgba(134,74,130,.58),transparent 40%),linear-gradient(180deg,#0a080d,#211522 48%,#09070b);position:relative;overflow:hidden}
  .mobile-home:before,.mobile-home:after{content:"";position:absolute;z-index:0;top:0;bottom:0;width:16px;opacity:.36;background:repeating-linear-gradient(180deg,#a66e4c 0 18px,#dfb17c 19px 24px,#5e4037 25px 80px);border-inline:1px solid #e4bb80}
  .mobile-home:before{left:0}.mobile-home:after{right:0}
- .mheader{position:relative;z-index:1;min-height:68px;padding:7px 20px;display:flex;align-items:center;gap:9px;background:#09070b;border-bottom:1px solid var(--gold)}
+ .mheader{position:relative;z-index:3;min-height:68px;padding:7px 20px;display:flex;align-items:center;gap:9px;background:#09070b;border-bottom:1px solid var(--gold)}
  .mbrand{font:500 .74rem/1.3 Cinzel,Georgia,serif;letter-spacing:.06em}
  .mbrand small{display:block;color:var(--gold);font:700 .53rem/1.5 Inter,Arial,sans-serif;letter-spacing:.28em}
  .menubox{margin-left:auto;position:relative}
@@ -67,7 +67,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffe36b;outline-offset:3
  .mcard{display:grid;grid-template-columns:minmax(0,1fr) 122px;gap:11px;align-items:center;margin:12px 0;padding:14px;border:1px solid var(--gold);border-radius:13px;background:linear-gradient(120deg,#09070b,#16101a);box-shadow:0 5px 20px #0007}
  .mcard h2{margin:0 0 5px;color:#ffd447;font:600 1.2rem Cinzel,Georgia,serif}
  .mcard p{margin:0 0 9px;font-size:.76rem;line-height:1.35;color:#fff8ef}
- .mcard a{display:flex;width:100%;min-height:46px;align-items:center;justify-content:center;padding:9px 10px;border:1px solid #ffd447;border-radius:8px;background:linear-gradient(110deg,#ffdf35 0%,#ffbd16 55%,#f28f00 100%);color:#130d05;font:700 .84rem/1.1 Cinzel,Georgia,serif;letter-spacing:.02em;text-align:center;white-space:nowrap;box-shadow:0 5px 14px rgba(242,143,0,.2)}
+ .mcard a.business-cta{display:flex;width:67%;min-width:min(132px,100%);max-width:100%;min-height:44px;align-items:center;justify-content:center;gap:.45em;padding:9px 14px;border:0;border-radius:7px;background:linear-gradient(110deg,#ffdf35 0%,#ffbd16 55%,#f28f00 100%);color:#130d05;font:700 .875rem/1 Cinzel,Georgia,serif;letter-spacing:.02em;text-align:center;text-decoration:none;white-space:nowrap;box-shadow:none}
+ .mcard.artist-card a.business-cta{width:91%;min-width:min(176px,100%)}
  .mcard img{display:block;width:100%;height:100px;object-fit:cover;border-radius:7px}
  .mcard .chart{width:100%;height:94px}
  .artist-card{grid-template-columns:minmax(0,1fr) 125px}
@@ -116,11 +117,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffe36b;outline-offset:3
     <p class="intro">Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
     <section id="businesses" aria-label="Explore UMX businesses and featured artist">
       <article class="mcard">
-        <div><h2>MX Continuity</h2><p>Website design · Maintenance · Automation</p><a href="/mx-continuity/" aria-label="Explore MX Continuity">EXPLORE <span aria-hidden="true">→</span></a></div>
+        <div><h2>MX Continuity</h2><p>Website design · Maintenance · Automation</p><a class="business-cta" href="/mx-continuity/" aria-label="Explore MX Continuity">EXPLORE <span aria-hidden="true">→</span></a></div>
         <img src="/mx-continuity/assets/mx-hero-laptop.webp" alt="MX Continuity website shown on a laptop" width="260" height="180">
       </article>
       <article class="mcard">
-        <div><h2>MX Visibility</h2><p>Search visibility · SEO · Growth</p><a href="/mx-visibility/" aria-label="Explore MX Visibility">EXPLORE <span aria-hidden="true">→</span></a></div>
+        <div><h2>MX Visibility</h2><p>Search visibility · SEO · Growth</p><a class="business-cta" href="/mx-visibility/" aria-label="Explore MX Visibility">EXPLORE <span aria-hidden="true">→</span></a></div>
         <svg class="chart" viewBox="0 0 240 130" role="img" aria-label="Search visibility growth chart">
           <rect x="4" y="10" width="112" height="104" rx="8" fill="#181223" stroke="#8864a8"/>
           <rect x="18" y="26" width="78" height="7" rx="4" fill="#9b55c7"/><rect x="18" y="43" width="60" height="5" rx="3" fill="#d6c8e0"/><rect x="18" y="55" width="88" height="5" rx="3" fill="#76617e"/><rect x="18" y="73" width="54" height="7" rx="4" fill="#efc14a"/><rect x="18" y="91" width="88" height="5" rx="3" fill="#bca8c8"/>
@@ -128,7 +129,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffe36b;outline-offset:3
         </svg>
       </article>
       <article class="mcard artist-card">
-        <div><h2>Jeremy Emmons</h2><p><strong>Featured Artist</strong><br>Original paintings with bold color, depth, and light. Ask about framed or unframed options.</p><a href="/JeremyEmmons/" aria-label="Explore Jeremy Emmons gallery">EXPLORE GALLERY <span aria-hidden="true">→</span></a></div>
+        <div><h2>Jeremy Emmons</h2><p><strong>Featured Artist</strong><br>Original paintings with bold color, depth, and light. Ask about framed or unframed options.</p><a class="business-cta" href="/JeremyEmmons/" aria-label="Explore Jeremy Emmons gallery">EXPLORE GALLERY <span aria-hidden="true">→</span></a></div>
         <img class="artist-image" src="/JeremyEmmons/assets/art-01.jpg" alt="Original painting from Jeremy Emmons’ collection" width="250" height="270" loading="lazy">
       </article>
     </section>
