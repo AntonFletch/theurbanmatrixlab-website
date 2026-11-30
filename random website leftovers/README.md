@@ -1,7 +1,7 @@
-# Random website leftovers archive
+# Random website leftovers
 
-This branch preserves source files outside the current approved UMX Technology, MX Continuity, MX Visibility, and Jeremy Emmons website scope.
+Confirmed detached property/sector files, the separate publication preview, and their related audit scripts are preserved here with their original Git blobs.
 
-The files were moved byte-for-byte by reusing their existing Git blobs from source commit 71eb0606707a3fd6e603c8f1815eeee8cbbbb67e. They are under `random website leftovers/` in this archive branch. They were removed from the root paths only in this branch. The live `main` branch and deployed website were not changed.
+Working owner, employee, and customer routes remain at their original active paths. Required Master access files and the retired support stub also remain active because release checks depend on them.
 
-Review this archive as a record of prior material. Do not merge it into the public site without explicit owner approval.
+This folder is part of a non-deployed cleanup review branch. It is not linked from the public site and has not been deployed.
