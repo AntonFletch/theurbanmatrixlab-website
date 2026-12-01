@@ -151,7 +151,7 @@ for(const file of htmls){
   const rel=url.split(/[?#]/)[0];
   if(!rel)continue;
   const resolved=path.resolve(root,path.dirname(file),rel);
-  check(resolved.startsWith(root+path.sep),"reference outside project: "+file+" "+rel);
+  check(resolved===root||resolved.startsWith(root+path.sep),"reference outside project: "+file+" "+rel);
   check(fs.existsSync(resolved),"broken local reference: "+file+" -> "+rel);
   references++;
  }
