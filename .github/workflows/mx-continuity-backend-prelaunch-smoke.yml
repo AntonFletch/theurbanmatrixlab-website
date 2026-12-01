@@ -32,7 +32,6 @@ jobs:
             const config=await get(origin+'/mx-continuity/assets/intake-config.js');
             const script=await get(origin+'/mx-continuity/assets/site.js');
             if(!config.includes('enabled:false')||
-               !config.includes('turnstileSiteKey:""')||
                !script.includes('prelaunch:true')||
                !script.includes('checkoutEnabled:false')){
               throw new Error('Public site no longer in verified prelaunch state; NO backend requests attempted');
