@@ -143,10 +143,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
  .why-head{grid-template-columns:1fr;gap:24px}
  .why h2{font-size:clamp(2.1rem,8vw,3.2rem)}
  .why-copy{padding-left:20px;font-size:.97rem}
- .pillars{grid-template-columns:1fr;gap:15px;margin-top:35px}
- .pillar{min-height:0;padding:24px 21px}
- .pillar-icon{height:52px}
- .pillar h3{font-size:1.45rem}
+ .pillars{grid-template-columns:1fr;gap:9px;margin-top:35px}
+ .pillars .pillar{min-height:0;padding:10px 9px;display:grid;grid-template-columns:clamp(24px,7vw,38px) auto minmax(0,1fr);align-items:center;gap:8px;text-align:left;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+ .pillars .pillar-icon{width:100%;height:auto;max-height:34px;margin:0}
+ .pillars .pillar h3{font-size:clamp(.75rem,2.75vw,1rem);line-height:1.25;letter-spacing:0;white-space:nowrap;margin:0;padding-left:7px;border-left:1px solid var(--edge)}
+ .pillars .pillar hr{display:none}
+ .pillars .pillar p{min-width:0;max-width:none;margin:0;padding-left:8px;border-left:1px solid var(--edge);font-size:clamp(.78rem,2.9vw,.9rem);line-height:1.35;overflow-wrap:anywhere}
  .quote-section{padding:43px 0 35px}
  .quote-section blockquote{font-size:1.42rem}
  .build{padding-bottom:50px}
