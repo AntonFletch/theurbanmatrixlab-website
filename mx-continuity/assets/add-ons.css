@@ -1,0 +1,57 @@
+/* MX Continuity Add-ons — November 25 approved visual reference; standalone, responsive. */
+body.mx-addons{background:#050505;color:#f7f4f0;font:16px/1.45 Arial,Helvetica,sans-serif;min-width:0}
+.mx-addons .container{width:min(1120px,calc(100% - 56px));margin-inline:auto}
+.mx-addons .site-header{position:relative;background:#050505;border:0;backdrop-filter:none}
+.mx-addons .header-inner{height:64px;gap:16px}
+.mx-addons .brand{flex:0 1 240px;min-width:0}
+.mx-addons .brand img{width:100%;max-width:240px;height:auto;display:block}
+.mx-addons .main-nav{font-size:12px;gap:clamp(16px,3vw,36px);text-transform:uppercase}
+.mx-addons .main-nav a[aria-current]{border-bottom:2px solid #f5df25;padding-block:8px}
+.mx-addons .nav-cta{color:#ffed45;border:1px solid #e3cc25;border-radius:24px;padding:7px 16px}
+.mx-addons .menu-toggle{min-height:44px}
+.addon-main{position:relative;isolation:isolate;overflow:hidden}
+.addon-hero,.addon-custom{position:relative;isolation:isolate;text-align:center}
+.addon-hero:before,.addon-hero:after,.addon-custom:before,.addon-custom:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:52%;height:142px;top:-40px;left:-18%;background:linear-gradient(24deg,transparent 41%,#32114b 43%,#6d228c 47%,#bb64dc 48%,#ffc75b 48.7%,transparent 49.3%);transform:skewY(-3deg);opacity:.9}
+.addon-hero:after{left:auto;right:-18%;transform:scaleX(-1) skewY(-3deg);background:linear-gradient(24deg,transparent 41%,#3b250d 43%,#785022 47%,#d29d4b 48%,#fff0ac 48.7%,transparent 49.3%)}
+.addon-hero{padding:52px 0 16px}
+.addon-hero h1,.addon-rule,.addon-strip h2,.addon-custom h2{font:600 clamp(1.85rem,4.1vw,3.25rem)/1.13 Georgia,'Times New Roman',serif;color:#f8db9a;margin:0;letter-spacing:.005em}
+.addon-hero p{max-width:850px;margin:7px auto 0;font-size:clamp(.94rem,1.6vw,1.1rem);color:#f7f4f0}
+.addon-hero .note{font-size:.9rem;font-style:italic;color:#e6dce9;line-height:1.45}
+.addon-section{padding:11px 0 26px}
+.addon-rule{display:flex;align-items:center;justify-content:center;gap:18px;font-size:clamp(1.5rem,3vw,2.4rem);text-align:center;margin:0 0 11px;line-height:1.12}
+.addon-rule:before,.addon-rule:after,.addon-note:before,.addon-note:after{content:"";flex:1;min-width:12px;height:2px;background:linear-gradient(90deg,#b69928,#fff22c 35%,#fff8cb 55%,#e7b633)}
+.addon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 15px;align-items:stretch}
+.addon-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:13px 18px 10px;border:1px solid #363138;border-radius:11px;background:linear-gradient(145deg,#161518,#0b0b0c 75%);box-shadow:inset 0 0 20px #ffffff05}
+.addon-card h3{font:700 clamp(1.1rem,1.85vw,1.45rem)/1.16 Georgia,'Times New Roman',serif;color:#fff;margin:0 29px 4px 0;overflow-wrap:break-word}
+.addon-price{color:#ffed36;font:700 clamp(1.16rem,2vw,1.52rem)/1.15 Georgia,serif;letter-spacing:.02em;overflow-wrap:normal}
+.addon-price small{font:italic 700 .78rem/1.2 Arial,sans-serif;color:#ffed78;white-space:nowrap}
+.addon-card p{color:#f3edf5;font-size:.91rem;line-height:1.35;margin:5px 0 10px}
+.addon-help{position:absolute;top:10px;right:10px;width:27px;height:27px;display:grid;place-items:center;background:#111014;color:#ffe9a2;border:1px solid #e5ce88;border-radius:5px;font:bold 17px/1 Arial,sans-serif;cursor:pointer;padding:0;z-index:2}
+.addon-help:before{content:"";position:absolute;inset:-8.5px}
+.addon-help:hover{background:#382541}.addon-help:focus-visible{outline:3px solid #ffe9a2;outline-offset:4px}
+.addon-preview{margin:auto 0 0;width:100%;aspect-ratio: 320/120;display:block;overflow:visible}
+.addon-preview svg{display:block;width:100%;height:100%;overflow:visible}
+.addon-bundles .addon-card{border-color:#77717b}
+.addon-strip{position:relative;overflow:hidden;isolation:isolate;text-align:center;margin:18px 0 32px;padding:19px 35px 15px;border:2px solid #f5df28;border-radius:19px;background:radial-gradient(ellipse at bottom,#271435 0%,#0a090b 52%,#111 100%)}
+.addon-strip:after{content:"";position:absolute;z-index:-1;inset:auto -6% 0;height:30px;background:linear-gradient(5deg,transparent 40%,#9d37d5 46%,#ffc76b 48%,transparent 49%);pointer-events:none}
+.addon-strip h2{color:#ffeb3d;font-size:clamp(1.45rem,3vw,2.25rem);padding:0 25px}
+.addon-strip p{margin:7px auto;max-width:960px;font-size:1rem;line-height:1.4}
+.addon-strip .checkin{border-top:1px solid #b6a03d;padding-top:10px;margin-top:12px;font-size:.92rem}
+.addon-strip strong{color:#ffea36}
+.addon-note{display:flex;gap:16px;align-items:center;text-align:center;color:#eee5f0;font-style:italic;font-size:.88rem;margin:12px 0 26px}
+.addon-custom{border-top:2px solid #b8a23a;margin:0;padding:22px 20px 36px}
+.addon-custom:before,.addon-custom:after{top:auto;bottom:0;left:-16%;height:130px;transform:scaleY(-1)}
+.addon-custom:after{left:auto;right:-16%;transform:scale(-1)}
+.addon-custom h2{padding:0 25px;font-size:clamp(1.65rem,4vw,3.05rem)}
+.addon-custom p{max-width:750px;margin:10px auto 16px;font-size:1rem}
+.addon-custom .button{background:linear-gradient(115deg,#d99b32,#ffe18a 50%,#d99b32);border:1px solid #ffdf48;border-radius:30px;text-transform:uppercase;color:#100a0a!important;min-height:44px;padding:8px 25px;font-weight:800}
+.addon-footer{text-align:center;padding:0 15px 36px;font-size:.88rem;color:#f7f4f0}
+.addon-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(560px,calc(100% - 28px));max-height:85dvh;overflow:auto;padding:26px 22px;color:#fff;background:#0b0a0e;border:1px solid #b9a88a;border-radius:8px;box-shadow:0 15px 60px #000c}
+.addon-dialog::backdrop{background:#000b}.addon-dialog h2{font:700 1.3rem/1.3 Georgia,serif;margin:0 43px 12px 0;color:#f8db9a}.addon-dialog p{margin:0;font-size:1rem;line-height:1.55}.addon-dialog button{position:absolute;right:7px;top:7px;width:44px;height:44px;background:#141217;color:white;border:1px solid #a99a83;border-radius:5px;font-size:1.4rem;cursor:pointer}
+.mx-addons [id]{scroll-margin-top:24px}
+.art-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+@media(min-width:801px){.addon-hero + .addon-section .addon-grid{grid-template-columns:repeat(15,minmax(0,1fr))}.addon-hero + .addon-section .addon-card{grid-column:span 5}.addon-hero + .addon-section .addon-card:nth-child(n+4){grid-column:span 6}}
+@media(max-width:800px){.mx-addons .container{width:calc(100% - 32px)}.mx-addons .header-inner{height:64px;gap:10px}.mx-addons .brand{flex:0 1 215px}.mx-addons .menu-toggle{display:flex}.mx-addons .main-nav{display:none;position:absolute;top:64px;left:0;right:0;background:#0a090b;border-bottom:1px solid #6b5231;padding:10px 16px;flex-direction:column;align-items:stretch;gap:5px;z-index:40;box-shadow:0 15px 35px #0009}.mx-addons .main-nav.open{display:flex}.mx-addons .main-nav a{display:flex;align-items:center;min-height:44px;font-size:.9rem}.mx-addons .main-nav .nav-cta{justify-content:center}.addon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.addon-hero{padding:36px 0 16px}.addon-hero:before,.addon-hero:after{height:95px;top:-22px}.addon-rule{gap:9px;margin-bottom:12px}.addon-section{padding:12px 0 22px}.addon-card{padding:13px 12px 10px}.addon-card h3{font-size:1.12rem;line-height:1.2}.addon-card p{font-size:.91rem;line-height:1.42}.addon-price{font-size:1.3rem}.addon-strip{padding:19px 14px 15px}.addon-strip p{font-size:.95rem}.addon-strip .checkin{font-size:.9rem}.addon-note{gap:9px}.addon-custom{padding:20px 6px 34px}}
+@media(max-width:480px){.mx-addons .container{width:calc(100% - 24px)}.mx-addons .brand{flex:0 1 185px}.addon-grid{gap:9px}.addon-card{padding:12px 9px 10px}.addon-card h3{font-size:1.04rem;margin-right:25px}.addon-price{font-size:1.19rem}.addon-price small{display:block;font-size:.74rem;margin-top:3px}.addon-card p{font-size:.9rem}.addon-help{right:7px;top:8px;width:25px;height:25px}.addon-help:before{inset:-9.5px}.addon-strip h2,.addon-custom h2{padding-right:24px;padding-left:24px}.addon-hero h1{font-size:clamp(1.7rem,7vw,2.2rem)}.addon-rule{font-size:clamp(1.2rem,5.1vw,1.6rem)}.addon-note:before,.addon-note:after{flex:0 0 12px}.addon-hero .note{font-size:.88rem}}
+@media(max-width:350px){.addon-grid{grid-template-columns:1fr}.addon-card h3{font-size:1.15rem}.addon-price small{display:inline}.addon-card .addon-preview{max-height:115px}.mx-addons .brand{flex-basis:165px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
