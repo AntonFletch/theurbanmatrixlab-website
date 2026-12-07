@@ -1,6 +1,6 @@
 import { withSupabase } from "npm:@supabase/server@1.9.2";
 
-const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const APPROVED_ORIGIN="https://theurbanmatrixlab.com";
 const CORS={"Cache-Control":"no-store","Vary":"Origin","Access-Control-Allow-Origin":APPROVED_ORIGIN,"Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 function clean(v:unknown,n:number){return typeof v==="string"?v.trim().slice(0,n):""}
