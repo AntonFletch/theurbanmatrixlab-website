@@ -1,17 +1,18 @@
 {
   "scope": "UMX owner Master Command Center and approved login routing",
   "approved_date": "2026-12-07",
-  "approved_dashboard_revision": "b66e94c599c753a532bc3283d9a677a9b69c1fe7",
+  "approved_dashboard_revision": "39c066482bcb8743076458402f587c7de61cf0f1",
   "canonical_domain": "https://theurbanmatrixlab.com",
   "owner_entry": "/master.html",
   "customer_and_team_workspace": "/mx-continuity/app/",
   "files": {
-    "master.html": "b9193c86e9bb603b83ddd0cbf24b5c36ccd0b21d",
+    "master.html": "e8d0f97c950ee2cb2648f6e8b1af8f426451e92b",
     "master.css": "5618adb1a0b5abed356fafafc66bc46e63f6d8cf",
-    "master.js": "f8d6a26a412d8844b2971f737bfd03549932f5c1",
+    "master.js": "b12e3282302d0328fce64c9b22b3777444b9837f",
     "login.html": "6b1e375c1d8f19c346e912ecdd2c1764e01db9b4",
     "assets/umx-header-logo.png": "d19f50b4b0e6c4922e81c79139d140d5f44f30bf",
     "favicon.svg": "244a405da3af1e0922d8b28a4eee0515ab5074f3"
   },
-  "rule": "Only these approved files define the active owner design. Mobile and desktop use the same responsive source. Do not restore obsolete designs or routes. Changes require explicit owner approval and a reviewed lock update. Historical records are retained for recovery only."
+  "rule": "Only these approved files define the active owner design. Mobile and desktop use the same responsive source. Do not restore obsolete designs or routes. Changes require explicit owner approval and a reviewed lock update. Historical records are retained for recovery only.",
+  "latest_authorized_change": "Owner-requested ticket status confirmation button and saved confirmation view only; all other layouts preserved."
 }
