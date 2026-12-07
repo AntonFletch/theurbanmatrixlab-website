@@ -1,7 +1,8 @@
 import { withSupabase } from "npm:@supabase/server@1.9.2";
 
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const CORS={"Cache-Control":"no-store","Vary":"Origin","Access-Control-Allow-Origin":Deno.env.get("MATRIX_ALLOWED_ORIGIN")||"https://invalid.example","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
+const APPROVED_ORIGIN="https://theurbanmatrixlab.com";
+const CORS={"Cache-Control":"no-store","Vary":"Origin","Access-Control-Allow-Origin":APPROVED_ORIGIN,"Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 function clean(v:unknown,n:number){return typeof v==="string"?v.trim().slice(0,n):""}
 function reply(body:unknown,status=200){return Response.json(body,{status,headers:CORS})}
 async function digest(v:string){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,"0")).join("")}
@@ -11,7 +12,7 @@ async function verifyTurnstile(token:string,ip?:string|null){
   const b=new URLSearchParams({secret,response:token});if(ip)b.set("remoteip",ip);
   const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:b});
   const x=await r.json().catch(()=>({}));
-  const host=new URL(Deno.env.get("MATRIX_ALLOWED_ORIGIN")||"https://invalid.example").hostname;const ok=x?.success===true && x?.hostname===host && x?.action==="matrix_support";return{ok,reason:ok?null:"bot_check_failed"};
+  const host=new URL(APPROVED_ORIGIN).hostname;const ok=x?.success===true && x?.hostname===host && x?.action==="matrix_support";return{ok,reason:ok?null:"bot_check_failed"};
 }
 Deno.serve(withSupabase({auth:"user"},async(req,ctx)=>{
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:CORS});
@@ -26,7 +27,7 @@ Deno.serve(withSupabase({auth:"user"},async(req,ctx)=>{
   const qaClient="d28e886d-8367-4127-8e63-936f1affe316";
   const {data:membership,error:membershipError}=await ctx.supabaseAdmin.from("veil_client_users").select("client_id").eq("user_id",user.id).eq("client_id",qaClient).eq("active",true).maybeSingle();
   if(membershipError||!membership){console.warn("qa_support: membership rejected");return reply({error:"qa_membership_rejected"},403);}
-  const origin=Deno.env.get("MATRIX_ALLOWED_ORIGIN");
+  const origin=APPROVED_ORIGIN;
   if(!origin?.startsWith("https://")||req.headers.get("origin")!==origin){console.warn("qa_support: origin rejected");return reply({error:"origin_not_allowed"},403);}
   const ip=(req.headers.get("cf-connecting-ip")||req.headers.get("x-forwarded-for")?.split(",")[0]||"unknown").trim();
   const{data:allowed,error:limitError}=await ctx.supabaseAdmin.rpc("veil_rate_limit_take",{p_route:"public_support",p_key_hash:await digest(ip),p_max_hits:12});
