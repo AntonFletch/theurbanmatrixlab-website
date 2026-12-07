@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/master.css?v=inquiry-20261114-a">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
-<script defer src="/master.js?v=owner-ticket-routing-20261207"></script>
+<script defer src="/master.js?v=ticket-confirmation-20261207"></script>
 </head>
 <body>
 <div id="gate" class="gate" role="status" aria-live="polite"><img class="gate-symbol" src="/assets/umx-header-logo.png" alt="UMX Technology"><h1>Master Command Center</h1><p id="gate-message">Verifying private owner access…</p><a id="gate-login" href="/login.html" class="button" hidden>Go to UMX Access</a></div>
@@ -82,6 +82,14 @@
 <div class="panel"><div class="panel-header"><h2>MX Continuity Project Inquiries</h2><span class="mini-status">Website submissions · click to inspect</span></div><div id="leads-list"></div></div>
 <div class="panel"><div class="panel-header"><h2>Client Website Inquiries</h2><span class="mini-status">Separate client-owned website submissions</span></div><div id="client-inquiries-list"></div></div>
 </section>
+<section data-section="ticket-confirmation" hidden>
+<div class="page-head"><div><div class="eyebrow">CUSTOMERS &amp; SERVICE DESK</div><h1>Confirmation</h1></div></div>
+<div class="panel" style="max-width:42rem;margin:2rem auto;text-align:center;padding:clamp(1.5rem,5vw,3rem)">
+<h2 id="ticket-confirmation-heading" tabindex="-1" style="color:var(--green);font-size:clamp(1.4rem,4vw,2rem)">Ticket status updated</h2>
+<p id="ticket-confirmation-reference"></p><p id="ticket-confirmation-detail"></p>
+<p>The status change has been recorded securely.</p>
+<button id="ticket-confirmation-return" class="button" type="button">Return to support tickets</button>
+</div></section>
 <section data-section="finance" hidden>
 <div class="page-head"><div><div class="eyebrow">FINANCIAL VISIBILITY</div><h1>Finance <em>&amp; Billing</em></h1><p>MX Continuity invoice records only. Not live Stripe, bank, or cash-account balances.</p></div></div>
 <div class="metric-grid finance-grid"><div class="metric"><small>MX CONTINUITY INVOICE RECORDS</small><strong id="finance-mx">—</strong></div><div class="metric"><small>RECORDED AS PAID</small><strong id="finance-paid">—</strong></div></div>
