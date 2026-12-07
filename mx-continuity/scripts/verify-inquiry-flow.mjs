@@ -39,7 +39,7 @@ function createHarness({ valid=true, consent=true, failFirst=false, intake=valid
     disabled:false,textContent:"Submit project inquiry",
     addEventListener:(event,fn)=>{buttonCallbacks[event]=fn;}
   };
-  const requests = [];
+  const requests = []; const stored={};
   let ids = 0;
   const location = { search:"?package=basic",origin:"https://theurbanmatrixlab.com",href:"https://theurbanmatrixlab.com/mx-continuity/contact.html" };
   const mock = {
@@ -47,7 +47,7 @@ function createHarness({ valid=true, consent=true, failFirst=false, intake=valid
     document:{head:{appendChild(script){script.onload?.();}},createElement:()=>({setAttribute(){}}),getElementById(id){
       return {"inquiry-form":form,"email-inquiry-btn":button,"form-status":status}[id]||null;
     }},
-    URL,URLSearchParams,location,
+    URL,URLSearchParams,location,sessionStorage:{setItem:(k,v)=>stored[k]=v},
     crypto:{randomUUID:()=> `aaaaaaaa-aaaa-4aaa-8aaa-${String(++ids).padStart(12,"0")}`},
     fetch:async (url,options)=>{
       assert(url==="https://xdaxbueyftyljsrhabpx.supabase.co/functions/v1/mx-project-inquiry","unexpected endpoint");
@@ -59,7 +59,7 @@ function createHarness({ valid=true, consent=true, failFirst=false, intake=valid
     }
   };
   vm.runInNewContext(source,mock,{filename:"assets/contact-email.js"});
-  return {form,button,status,fields,requests,location,
+  return {form,button,status,fields,requests,location,stored,
     debug:mock.window.__packageDebug,click:()=>buttonCallbacks.click?.(),
     edit:()=>callbacks.input?.()
   };
@@ -95,7 +95,8 @@ assert(success.status.textContent.includes("Inquiry received and saved securely"
 assert(success.status.textContent.includes("No email app or second send is needed"),"unnecessary second email step");
 assert(success.button.textContent==="Inquiry received","submit button not acknowledged");
 assert(success.button.disabled===false,"submit button left locked");
-assert(success.location.href==="https://theurbanmatrixlab.com/mx-continuity/contact.html","submission navigated away");
+assert(success.location.href==="submission-status.html","confirmed submission did not navigate to confirmation page");
+assert(JSON.parse(success.stored["mx.confirmed-submission"]).kind==="inquiry","confirmed reference missing");
 await success.click();
 assert(success.requests.length===1,"duplicate submission on repeated click");
 success.fields.description.value="A new request";
@@ -107,6 +108,7 @@ assert(success.requests[0].request_id!==success.requests[1].request_id,"new inqu
 const retry=createHarness({failFirst:true});
 await retry.click();
 assert(retry.requests.length===1 && retry.button.textContent==="Submit project inquiry","error incorrectly marked complete");
+assert(!retry.stored["mx.confirmed-submission"],"failed submission produced a confirmation");
 await retry.click();
 assert(retry.requests.length===2,"retry did not resubmit");
 assert(retry.requests[0].request_id===retry.requests[1].request_id,"retry incorrectly changed idempotency key");
