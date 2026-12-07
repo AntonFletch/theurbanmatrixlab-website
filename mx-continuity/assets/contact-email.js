@@ -157,6 +157,10 @@
       notify("Inquiry received and saved securely. Reference: " +
         result.inquiry_id.slice(0, 8) + ". No email app or second send is needed. " +
         "The MX Continuity team will reply to the email you provided.");
+      try {
+        sessionStorage.setItem("mx.confirmed-submission",JSON.stringify({kind:"inquiry",ref:result.inquiry_id,at:Date.now()}));
+        location.href="submission-status.html";
+      } catch { /* Keep the confirmed reference visible if storage is unavailable. */ }
     } catch (error) {
       if (widgetId !== null) window.turnstile?.reset?.(widgetId);
       notify(error.message || "Submission was not confirmed. Try again; we will not create duplicate records for retries.");
