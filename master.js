@@ -14,6 +14,8 @@
   let alerts = [];
   let activities = [];
   let active = "overview";
+  let ticketSavePending=false;
+  let ticketConfirmation=null;
   const currentDay = new Date();
 
   const specs = [
@@ -282,16 +284,30 @@
       const opt=el("option","",value.replaceAll("_"," "));opt.value=value;select.append(opt);
     });
     select.value=x.status;
-    select.addEventListener("change",async ()=>{
-      const old=x.status;select.disabled=true;
-      const {data,error}=await client.from("veil_support_tickets").update({status:select.value}).eq("id",x.id).select("id,status").maybeSingle();
-      select.disabled=false;
-      if(error||!data){select.value=old;window.alert("Ticket status not saved.");return;}
-      x.status=data.status;
-      const tag=summary.querySelector(".pill");
-      if(tag){tag.textContent=data.status.replaceAll("_"," ");tag.className="pill "+statusStyle(data.status);}
+    const confirm=el("button","button","Confirm status change");confirm.type="button";confirm.disabled=true;
+    const feedback=el("p","mini-status","Select a status, then confirm to save.");feedback.setAttribute("role","status");
+    let saving=false;
+    select.addEventListener("change",()=>{
+      confirm.disabled=select.value===x.status;
+      feedback.textContent=confirm.disabled?"No unsaved changes.":"Status selected. Confirm to save.";
     });
-    label.append(select);body.append(label);card.append(body);return card;
+    confirm.addEventListener("click",async ()=>{
+      if(saving||select.value===x.status)return;
+      const old=x.status,desired=select.value;
+      saving=true;ticketSavePending=true;select.disabled=true;confirm.disabled=true;feedback.textContent="Saving status…";
+      try{
+        const {data,error}=await client.from("veil_support_tickets").update({status:desired}).eq("id",x.id).eq("status",old).select("id,status").maybeSingle();
+        if(error||data?.id!==x.id||data.status!==desired)throw new Error("Status was not confirmed. Refresh and try again.");
+        x.status=data.status;
+        const tag=summary.querySelector(".pill");
+        if(tag){tag.textContent=data.status.replaceAll("_"," ");tag.className="pill "+statusStyle(data.status);}
+        feedback.textContent="Status saved.";
+        showTicketConfirmation(x,old);
+      }catch(e){feedback.textContent="Unable to confirm status update. Refresh before retrying.";}
+      finally{saving=false;ticketSavePending=false;select.disabled=false;confirm.disabled=select.value===x.status;}
+    });
+    label.append(select);body.append(label,confirm,feedback);card.append(body);return card;
+
   }
   function renderCustomers() {
     list("tickets-list","mxTickets",rows("mxTickets"),x=>supportTicketRecord(x),40);
@@ -329,7 +345,16 @@
       append("sources-list",node);
     });
   }
+  function showTicketConfirmation(ticket,previous){
+    ticketConfirmation={id:ticket.id,code:ticket.ticket_code,status:ticket.status};
+    text("ticket-confirmation-heading","✓ Ticket status successfully updated");
+    text("ticket-confirmation-reference","Ticket: "+(ticket.ticket_code||"Reference unavailable"));
+    text("ticket-confirmation-detail","Previous status: "+previous.replaceAll("_"," ")+" · New status: "+ticket.status.replaceAll("_"," "));
+    showTab("ticket-confirmation");
+    $("ticket-confirmation-heading").focus();
+  }
   function showTab(name) {
+    if(name==="ticket-confirmation"&&!ticketConfirmation)name="customers";
     if(!document.querySelector('[data-section="'+name+'"]'))name="overview";
     active=name;
     document.querySelectorAll("[data-section]").forEach(s=>s.hidden=s.dataset.section!==name);
@@ -340,6 +365,7 @@
     window.scrollTo({top:0,behavior:"auto"});
   }
   async function loadAll() {
+    if(ticketSavePending||$("refresh").disabled)return;
     const btn=$("refresh");btn.disabled=true;text("sync-text","Refreshing UMX OS records…");
     const response=await Promise.all(specs.map(async spec=>{
       const [key,table,columns,order,limit]=spec;
@@ -392,6 +418,13 @@
       await authorize();
       $("gate").hidden=true;$("app").hidden=false;
       text("today",new Date().toLocaleDateString("en-US",{timeZone:"America/Denver",weekday:"long",month:"long",day:"numeric",year:"numeric"}));
+      $("ticket-confirmation-return").addEventListener("click",()=>{
+        const id=ticketConfirmation?.id;
+        ticketConfirmation=null;
+        showTab("customers");
+        const card=id&&$("ticket-"+id);if(card){card.open=true;card.scrollIntoView({block:"center",behavior:"auto"});}
+        loadAll();
+      });
       document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
         showTab(b.dataset.tab);
         const target=b.querySelector("#metric-tickets")?"tickets-list":b.querySelector("#metric-inquiries")?"leads-list":null;
@@ -410,7 +443,7 @@
       showTab(location.hash.slice(1)||"overview");
       await loadAll();
       // Only refresh while the owner's private workspace is open.
-      setInterval(()=>{if(!document.hidden && owner)loadAll();},120000);
+      setInterval(()=>{if(!document.hidden && owner && active!=="customers" && active!=="ticket-confirmation")loadAll();},120000);
     }catch(err){
       $("gate").hidden=false;$("app").hidden=true;
       text("gate-message",err.message||"Unable to verify owner access.");
