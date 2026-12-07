@@ -16,16 +16,18 @@ async function verifyTurnstile(token:string,ip?:string|null){
 Deno.serve(withSupabase({auth:"user"},async(req,ctx)=>{
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:CORS});
   if(req.method!=="POST")return reply({error:"method_not_allowed"},405);
-  const{data:business}=await ctx.supabaseAdmin.from("veil_businesses").select("status").eq("public_label","MX Continuity").maybeSingle();
-  if(!business||business.status!=="prelaunch")return reply({error:"qa_closed"},403);
-  const {data:auth,error:authError}=await ctx.supabase.auth.getUser();
+  const token=req.headers.get("Authorization")?.match(/^Bearer (\S+)$/i)?.[1];
+  if(!token)return reply({error:"qa_sign_in_required"},401);
+  const {data:auth,error:authError}=await ctx.supabaseAdmin.auth.getUser(token);
   const user=auth?.user;
-  if(authError||user?.id!=="911c5136-591f-4493-b6c5-9a1d37d25a13"||user?.email!=="qa-client-02@example.com")return reply({error:"forbidden"},403);
+  if(authError||user?.id!=="911c5136-591f-4493-b6c5-9a1d37d25a13"||user?.email!=="qa-client-02@example.com"){console.warn("qa_support: identity rejected");return reply({error:"qa_identity_rejected"},403);}
+  const{data:business,error:businessError}=await ctx.supabaseAdmin.from("veil_businesses").select("status").eq("public_label","MX Continuity").maybeSingle();
+  if(businessError||!business||business.status!=="prelaunch"){console.warn("qa_support: business gate rejected");return reply({error:"qa_closed"},403);}
   const qaClient="d28e886d-8367-4127-8e63-936f1affe316";
   const {data:membership,error:membershipError}=await ctx.supabaseAdmin.from("veil_client_users").select("client_id").eq("user_id",user.id).eq("client_id",qaClient).eq("active",true).maybeSingle();
-  if(membershipError||!membership)return reply({error:"forbidden"},403);
+  if(membershipError||!membership){console.warn("qa_support: membership rejected");return reply({error:"qa_membership_rejected"},403);}
   const origin=Deno.env.get("MATRIX_ALLOWED_ORIGIN");
-  if(!origin?.startsWith("https://")||req.headers.get("origin")!==origin)return reply({error:"origin_not_allowed"},403);
+  if(!origin?.startsWith("https://")||req.headers.get("origin")!==origin){console.warn("qa_support: origin rejected");return reply({error:"origin_not_allowed"},403);}
   const ip=(req.headers.get("cf-connecting-ip")||req.headers.get("x-forwarded-for")?.split(",")[0]||"unknown").trim();
   const{data:allowed,error:limitError}=await ctx.supabaseAdmin.rpc("veil_rate_limit_take",{p_route:"public_support",p_key_hash:await digest(ip),p_max_hits:12});
   if(limitError)return reply({error:"rate_limit_check_failed"},503);
@@ -36,7 +38,7 @@ Deno.serve(withSupabase({auth:"user"},async(req,ctx)=>{
   if(!UUID.test(requestId))return reply({error:"invalid_request"},400);
   if(body?.company_website||body?.privacy_ack!==true||body?.requester_email!=="qa-client-02@example.com"||!clean(body?.subject,240).startsWith("QA TEST"))return reply({error:"invalid_qa_request"},400);
   const bot=await verifyTurnstile(clean(body?.turnstileToken,3000),ip);
-  if(!bot.ok)return reply({error:bot.reason},503);
+  if(!bot.ok){console.warn("qa_support: "+bot.reason);return reply({error:bot.reason},503);}
   const priorityRaw=clean(body?.priority,20).toLowerCase();
   const priority=["critical","urgent","normal"].includes(priorityRaw)?priorityRaw:"normal";
   const ticketCode="TKT-"+crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase();
@@ -51,7 +53,7 @@ Deno.serve(withSupabase({auth:"user"},async(req,ctx)=>{
       const{data:prior}=await ctx.supabaseAdmin.from("veil_support_tickets").select("ticket_code").eq("request_id",requestId).eq("client_id",qaClient).maybeSingle();
       if(prior)return reply({ok:true,ticket_code:prior.ticket_code,replayed:true},200);
     }
-    return reply({error:"support_failed"},503);
+    console.warn("qa_support: insert failed",error.code);return reply({error:"support_failed"},503);
   }
   await ctx.supabaseAdmin.from("veil_audit_events").insert({action:"qa_support_ticket_created",object_type:"support_ticket",object_ref:data.id,detail:{priority}});
   return reply({ok:true,ticket_code:data.ticket_code},201);
