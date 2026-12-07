@@ -6,7 +6,26 @@
   if(!form||!button)return;
   const cfg=window.MX_SUPPORT_CONFIG||{};
   const say=value=>{if(status)status.textContent=value;};
-  const endpoint=cfg.supabaseUrl+"/functions/v1/veil-public-support";
+  const qaMode=new URLSearchParams(location.search).get("qa")==="1";
+  const endpoint=cfg.supabaseUrl+"/functions/v1/"+(qaMode?"veil-qa-support":"veil-public-support");
+  async function authorization(){
+    if(!qaMode)return cfg.publishableKey;
+    const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2.118.0");
+    const db=createClient(cfg.supabaseUrl,cfg.publishableKey);
+    const {data,error}=await db.auth.getSession();
+    if(error||!data.session?.access_token)throw new Error("Sign in to the dedicated QA client account first.");
+    return data.session.access_token;
+  }
+  function confirmTicket(code){
+    const panel=document.createElement("section");
+    panel.className="surface";panel.setAttribute("role","status");
+    const heading=document.createElement("h2");heading.tabIndex=-1;heading.textContent="Support request successfully sent";
+    const ref=document.createElement("p");ref.textContent="Tracking reference: "+code;
+    const detail=document.createElement("p");detail.textContent="Your request has been recorded. Keep your tracking reference for follow-up.";
+    const link=document.createElement("a");link.className="button button-gold";link.href="app/";link.textContent="Return to client portal";
+    panel.append(heading,ref,detail,link);form.after(panel);form.hidden=true;
+    heading.focus();heading.scrollIntoView({block:"center",behavior:"auto"});
+  }
   let requestId=null, busy=false, savedCode=null;
   function preparedEmail(){
     const recipient=cfg.fallbackEmail||"TheUrbanMatrixLab@outlook.com";
@@ -67,16 +86,18 @@
     };
     busy=true;button.disabled=true;say("Recording your support request…");
     try{
+      const token=await authorization();
       const response=await fetch(endpoint,{method:"POST",mode:"cors",credentials:"omit",cache:"no-store",
         headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,
-                 "Authorization":"Bearer "+cfg.publishableKey},
+                 "Authorization":"Bearer "+token},
         body:JSON.stringify(payload)});
       const result=await response.json().catch(()=>({}));
       if(!response.ok||result.ok!==true||!/^TKT-[A-Z0-9]{10}$/.test(result.ticket_code||""))
-        throw new Error(response.status===429?"Too many requests. Try again later.":"The ticket could not be confirmed.");
+        throw new Error(response.status===429?"Too many requests. Try again later.":result.error==="prelaunch"?"Online support is not yet open.":result.error==="bot_check_failed"?"Security verification failed. Please try again.":"The ticket could not be confirmed.");
       savedCode=result.ticket_code;
       button.textContent="Ticket recorded";
       say("Support ticket recorded: "+savedCode+". Keep this reference. The MX Continuity team can view it in the secure owner dashboard.");
+      confirmTicket(savedCode);
     }catch(err){
       if(widgetId!==null)window.turnstile?.reset?.(widgetId);
       say((err.message||"Submission failed")+" No ticket has been confirmed; retry or email "+(cfg.fallbackEmail||"support")+".");
