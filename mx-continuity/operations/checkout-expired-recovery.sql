@@ -184,7 +184,7 @@ begin
  or p_session->>'mode' is distinct from 'payment' or p_session->>'client_reference_id' is distinct from p_id::text
  or p_session->>'currency' is distinct from 'usd' or (p_session->>'amount_total')::bigint is distinct from i.amount_cents::bigint
  or p_session->>'expires_at' is null or (p_session->>'expires_at')::bigint > extract(epoch from now())
- or c.parameters->'line_items'->0->>'price' is distinct from case i.amount_cents when 8900 then 'price_1UXffR2MIL5NQl5ifCTRYHC9' when 19900 then 'price_1UXffV2MIL5NQl5iOOQ3HHNJ' when 40000 then 'price_1UXffY2MIL5NQl5ifWy6YnaF' end
+ or c.parameters->'line_items'->0->>'price' is distinct from (case i.amount_cents when 8900 then 'price_1UXffR2MIL5NQl5ifCTRYHC9' when 19900 then 'price_1UXffV2MIL5NQl5iOOQ3HHNJ' when 40000 then 'price_1UXffY2MIL5NQl5ifWy6YnaF' end)
  or exists(select 1 from public.veil_setup_payment_events where receipt->'object'->>'id'=c.stripe_session_id and (status='review' or receipt->'object'->>'payment_status'='paid'))
  then raise exception using errcode='22023',message='checkout_requires_review'; end if;
  insert into app_private.mx_expired_setup_history(stripe_session_id,checkout_id,expired_at,attempt_token)
