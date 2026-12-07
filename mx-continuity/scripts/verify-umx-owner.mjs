@@ -34,3 +34,25 @@ check(dashboard.includes('critical?"bad":"warn","/master.html?ticket="'),"owner 
 check(dashboard.includes('x=>"/master.html?ticket="'),"owner activity must open exact support ticket");
 check(dashboard.includes('b.querySelector("#metric-tickets")?"tickets-list"'),"mobile ticket card must focus ticket list");
 console.log("UMX owner QA PASS: login module, owner routing, inquiry/ticket drilldown, recovery section");
+
+const ticketSource=dashboard.slice(dashboard.indexOf("  function supportTicketRecord("),dashboard.indexOf("  function renderCustomers("));
+function ticketHarness({fail=false}={}){
+  const nodes=[],updates=[],receipts=[];
+  function el(name,cls="",value=""){const node={name,cls,textContent:value,children:[],handlers:{},disabled:false,append(...xs){this.children.push(...xs)},appendChild(x){this.children.push(x)},addEventListener(k,fn){this.handlers[k]=fn},setAttribute(){},querySelector(){return null}};nodes.push(node);return node}
+  const x={id:"qa-id",ticket_code:"TKT-1234567890",status:"open",requester_email:""};
+  const client={from(){return{update(v){updates.push(v);return this},eq(){return this},select(){return this},async maybeSingle(){return fail?{data:null,error:{message:"test"}}:{data:{id:x.id,status:updates.at(-1).status},error:null}}}}};
+  const ctx={el,document:{createTextNode:x=>x},fmtDate:()=>"",pill:()=>el("span"),client,statusStyle:()=>"",showTicketConfirmation:(...args)=>receipts.push(args),ticketSavePending:false};
+  vm.createContext(ctx);vm.runInContext(ticketSource+"\nthis.make=supportTicketRecord;",ctx);ctx.make(x);
+  return {x,updates,receipts,select:nodes.find(n=>n.name==="select"),confirm:nodes.find(n=>n.name==="button")};
+}
+const h=ticketHarness();
+check(h.confirm.disabled,"confirmation enabled before selection");
+h.select.value="acknowledged";h.select.handlers.change();
+check(h.updates.length===0&&!h.confirm.disabled,"selection must not write to database");
+await h.confirm.handlers.click();
+check(h.updates.length===1&&h.x.status==="acknowledged"&&h.receipts.length===1,"confirmed update must save once then display receipt");
+await h.confirm.handlers.click();check(h.updates.length===1,"duplicate confirmation wrote twice");
+const f=ticketHarness({fail:true});f.select.value="resolved";f.select.handlers.change();await f.confirm.handlers.click();
+check(f.x.status==="open"&&f.receipts.length===0,"failed update must not display success");
+check(master.includes('data-section="ticket-confirmation"'),"dedicated owner confirmation view missing");
+console.log("Owner ticket status confirmation QA PASS");
