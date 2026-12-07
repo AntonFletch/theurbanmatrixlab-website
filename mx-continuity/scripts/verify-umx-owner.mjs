@@ -19,4 +19,7 @@ check(master.includes("id=\"gate-login\""), "master access gate missing");
 check(dashboard.includes("mx_project_inquiries")&&dashboard.includes("supportTicketRecord"),"record views missing");
 check(master.includes("id=\"recovery-list\""),"recovery history missing");
 check(!/sb_secret_|service_role|sk_live_/i.test(dashboard+login),"server credentials in public scripts");
+check(dashboard.includes('critical?"bad":"warn","/master.html?ticket="'),"owner support alerts must open exact owner ticket, not client workspace");
+check(dashboard.includes('x=>"/master.html?ticket="'),"owner activity must open exact support ticket");
+check(dashboard.includes('b.querySelector("#metric-tickets")?"tickets-list"'),"mobile ticket card must focus ticket list");
 console.log("UMX owner QA PASS: login module, owner routing, inquiry/ticket drilldown, recovery section");
