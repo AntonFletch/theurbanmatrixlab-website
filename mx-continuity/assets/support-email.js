@@ -7,7 +7,7 @@
   const cfg=window.MX_SUPPORT_CONFIG||{};
   const say=value=>{if(status)status.textContent=value;};
   const qaMode=new URLSearchParams(location.search).get("qa")==="1";
-  const endpoint=cfg.supabaseUrl+"/functions/v1/"+(qaMode?"veil-qa-support":"veil-public-support");
+  const endpoint=cfg.supabaseUrl+(qaMode?"/functions/v1/veil-qa-support":"/functions/v1/veil-public-support");
   async function authorization(){
     if(!qaMode)return cfg.publishableKey;
     const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2.118.0");
