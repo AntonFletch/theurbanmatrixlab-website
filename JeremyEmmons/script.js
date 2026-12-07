@@ -30,7 +30,7 @@ function buildCards(){
  for(const a of art){
   const card=document.createElement('article');card.className='art-card';
   const button=document.createElement('button');button.type='button';button.className='art-button';
-  button.setAttribute('aria-label',`View ${a.name}, proposed unframed price ${fmt(a.unframed)}, framing estimate from ${fmt(total(a,true,0))}`);
+  button.setAttribute('aria-label',`View ${a.name}, proposed unframed price ${fmt(a.unframed)}, proposed framed total from ${fmt(total(a,true,0))}`);
   const photo=document.createElement('div');photo.className='art-photo';
   const img=document.createElement('img');img.loading='eager';img.src='assets/'+(a.thumbnail||a.src);img.alt=a.alt;
   const count=document.createElement('span');count.className='art-number';count.textContent=a.id;
