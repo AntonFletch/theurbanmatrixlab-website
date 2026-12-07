@@ -11,6 +11,8 @@ export const TEST_BILLING_DEFAULTS = Object.freeze({
 export function checkoutRuntimeConfig(getEnv) {
   return {
     mode:getEnv('MATRIX_BILLING_MODE') || 'disabled',
+    // Off until the database migration and authenticated sandbox acceptance are complete.
+    expiredRecovery:getEnv('MX_STRIPE_EXPIRED_RECOVERY') === 'enabled',
     origin:getEnv('MATRIX_ALLOWED_ORIGIN') || TEST_BILLING_DEFAULTS.origin,
     prices:Object.freeze({
       basic_setup:getEnv('MX_STRIPE_TEST_PRICE_BASIC') || TEST_BILLING_DEFAULTS.prices.basic_setup,
