@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const art=[
- {id:'JE-001',name:'Yellow Orbit',src:'art-01.jpg',unframed:695,desc:'A personally significant original by Jeremy Emmons, with expressive yellow, blue, and red forms.',alt:'Yellow, red and blue abstract painting signed by Jeremy Emmons'},
+ {id:'JE-001',name:'Yellow Orb',src:'art-01.jpg',unframed:695,desc:'A personally significant original by Jeremy Emmons, with expressive yellow, blue, and red forms.',alt:'Yellow, red and blue abstract painting signed by Jeremy Emmons'},
  {id:'JE-002',name:'Riverlight',src:'art-02.jpg',unframed:445,desc:'Cool blues and soft greens create the rhythm of an imagined landscape.',alt:'Blue and green landscape-like original painting'},
  {id:'JE-003',name:'Blue Motion',src:'art-03.jpg',unframed:545,desc:'Sweeping cerulean marks move across a white ground.',alt:'Energetic blue abstract painting with small touches of red'},
  {id:'JE-004',name:'The Archive',src:'art-04.jpg',unframed:445,desc:'Signs, intricate marks and circular forms in lavender and pale blue.',alt:'Purple and pale blue painting with flowers and cryptic symbols'},
@@ -30,14 +30,14 @@ function buildCards(){
  for(const a of art){
   const card=document.createElement('article');card.className='art-card';
   const button=document.createElement('button');button.type='button';button.className='art-button';
-  button.setAttribute('aria-label',`View ${a.name}, unframed ${fmt(a.unframed)}, framed from ${fmt(total(a,true,0))}`);
+  button.setAttribute('aria-label',`View ${a.name}, proposed unframed price ${fmt(a.unframed)}, framing estimate from ${fmt(total(a,true,0))}`);
   const photo=document.createElement('div');photo.className='art-photo';
   const img=document.createElement('img');img.loading='eager';img.src='assets/'+(a.thumbnail||a.src);img.alt=a.alt;
   const count=document.createElement('span');count.className='art-number';count.textContent=a.id;
   const open=document.createElement('span');open.className='art-open';open.textContent='+';open.setAttribute('aria-hidden','true');
   photo.append(img,count,open);
   if(a.existing){const b=document.createElement('span');b.className='already';b.textContent='ALREADY FRAMED';photo.append(b);}
-  const meta=document.createElement('div');meta.className='art-meta';meta.innerHTML=`<div><h3>${a.name}</h3><p>${a.id==='JE-001'?'FEATURED ORIGINAL · ONE OF ONE':'ONE-OF-ONE ORIGINAL'}</p></div><div class="art-pricing"><strong>${fmt(a.unframed)}</strong><small>Frame from +${fmt(finishes[0].upgrade)}</small></div>`;
+  const meta=document.createElement('div');meta.className='art-meta';meta.innerHTML=`<div><h3>${a.name}</h3><p>${a.id==='JE-001'?'FEATURED ORIGINAL · ONE OF ONE':'ONE-OF-ONE ORIGINAL'}</p></div><div class="art-pricing"><strong>${fmt(a.unframed)}</strong><small>Framing estimate from +${fmt(finishes[0].upgrade)}</small></div>`;
   button.append(photo,meta);card.append(button);button.addEventListener('click',()=>openArt(a));gallery.append(card);
  }
 }
