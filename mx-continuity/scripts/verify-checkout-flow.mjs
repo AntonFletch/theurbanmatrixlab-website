@@ -61,4 +61,36 @@ const badHandler=createCheckoutHandler({config,stripe:badStripe,admin,verifiedUs
 const bad=await badHandler(new Request(origin+"/functions/v1/veil-create-checkout",{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify({invoice_id:"cccccccc-cccc-4ccc-8ccc-cccccccccccc",tier:"business_setup"})}));
 assert.equal(bad.status,503,"checkout must refuse a price that does not match its approved package");
 assert.equal(billingConfigured({...config,origin:"https://matrix-continuity-demo.example.invalid"}),false,"checkout must reject unapproved origins");
+// Recovery is off unless explicitly enabled. Test exact old/new generation with a synthetic processor and DB.
+const token="dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+const replacementId="cs_test_replacement123";
+const replacementUrl="https://checkout.stripe.com/g/pay/"+replacementId+"#newFragment";
+const expired=session({amount_total:19900,status:"expired",url:null,payment_intent:null,expires_at:1});
+let recoveryCalls=0,createCalls=0,bindCalls=0,recoverFail=false,expiredOverride={},badGeneration=false;
+const recoveryStripe={...stripe,checkout:{sessions:{
+ retrieve:async()=>({...expired,...expiredOverride}),
+ create:async(params,opts)=>{
+   createCalls++;
+   assert.equal(opts.idempotencyKey,"matrix-setup-v2/"+orderId+"/"+token);
+   assert.equal(params.metadata.mx_attempt,token);
+   return session({id:replacementId,url:replacementUrl,amount_total:19900,metadata:{mx_attempt:badGeneration?"wrong":token}});
+ }
+}}};
+const recoveryAdmin={rpc:async(name,args)=>{
+ if(name==="veil_reserve_setup_checkout")return{data:{id:orderId,parameters:{mode:"payment"},session_url:hosted}};
+ if(name==="veil_recover_expired_setup_checkout"){recoveryCalls++;assert.equal(args.p_id,orderId);assert.equal(args.p_session.id,sessionId);return recoverFail?{error:"conflict"}:{data:{id:orderId,session_url:null,parameters:{mode:"payment",metadata:{mx_attempt:token}}}}}
+ if(name==="veil_bind_setup_checkout"){bindCalls++;return{data:{ok:true,url:replacementUrl}}}
+ throw Error("unexpected RPC");
+}};
+const recoverHandler=createCheckoutHandler({config:{...config,expiredRecovery:true},stripe:recoveryStripe,admin:recoveryAdmin,verifiedUser:async()=>({id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"})});
+const offHandler=createCheckoutHandler({config,stripe:recoveryStripe,admin:recoveryAdmin,verifiedUser:async()=>({id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"})});
+assert.equal((await offHandler(request("business_setup"))).status,409);assert.equal(recoveryCalls,0);
+let recoveredResponse=await recoverHandler(request("business_setup"));assert.equal(recoveredResponse.status,200);assert.equal((await recoveredResponse.json()).url,replacementUrl);
+assert.deepEqual([recoveryCalls,createCalls,bindCalls],[1,1,1]);
+for(const override of [{payment_intent:"pi_pending"},{payment_status:"paid"},{livemode:true},{expires_at:Math.floor(Date.now()/1000)+1000}]){
+ expiredOverride=override;assert.notEqual((await recoverHandler(request("business_setup"))).status,200);
+}
+assert.deepEqual([recoveryCalls,createCalls,bindCalls],[1,1,1]);
+expiredOverride={};recoverFail=true;assert.equal((await recoverHandler(request("business_setup"))).status,409);assert.equal(createCalls,1);
+recoverFail=false;badGeneration=true;assert.equal((await recoverHandler(request("business_setup"))).status,503);assert.equal(bindCalls,1);
 console.log("MX Continuity checkout function: PASS (three approved sandbox package prices, test-only gate, idempotent setup session, verified reuse, expired/paid session rejection, processor mismatch rejection, wrong-price rejection)");
