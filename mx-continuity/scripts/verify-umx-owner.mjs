@@ -1,8 +1,19 @@
 import fs from "node:fs";
 import vm from "node:vm";
+import { createHash } from "node:crypto";
 
 const check = (ok, message) => { if (!ok) throw new Error("UMX owner QA FAIL: " + message); };
+const lock=JSON.parse(fs.readFileSync(".github/locks/umx-owner-approved.json","utf8"));
+const required=["master.html","master.css","master.js","login.html","assets/umx-header-logo.png","favicon.svg"];
+check(lock.owner_entry==="/master.html"&&lock.canonical_domain==="https://theurbanmatrixlab.com","approved owner destination changed");
+check(required.every(path=>Object.hasOwn(lock.files,path)),"approved lock missing required file");
+for(const [path,expected] of Object.entries(lock.files)){
+  const bytes=fs.readFileSync(path);
+  const actual=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+  check(actual===expected,"approved owner design changed without lock update: "+path);
+}
 const login = fs.readFileSync("login.html", "utf8");
+check(!/return['"](?:owner|employee|customer)\.html['"]/.test(login),"retired login destination restored");
 const dashboard = fs.readFileSync("master.js", "utf8");
 const master = fs.readFileSync("master.html", "utf8");
 const moduleMatch = login.match(/<script type="module">([\s\S]*?)<\/script>/i);
