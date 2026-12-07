@@ -1,0 +1,108 @@
+name: UMX website visual and navigation QA (read-only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '**/*.css'
+      - 'mx-continuity/assets/add-ons.js'
+      - '.github/workflows/umx-website-visual-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: umx-visual-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  visual-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright axe-core
+      - run: npx playwright install --with-deps chromium
+      - name: Render repository pages without external requests or submissions
+        shell: bash
+        run: |
+          mkdir -p qa-screenshots
+          cat > umx-visual.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const root=process.cwd();
+          const origin='https://theurbanmatrixlab.com';
+          const urls=['/','/about.html','/login.html','/master.html','/privacy.html','/terms.html','/404.html','/mx-visibility/','/JeremyEmmons/','/JeremyEmmons/accessibility.html','/JeremyEmmons/privacy.html','/JeremyEmmons/returns.html','/JeremyEmmons/shipping.html','/JeremyEmmons/terms.html','/mx-continuity/','/mx-continuity/about.html','/mx-continuity/add-ons.html','/mx-continuity/contact.html','/mx-continuity/support.html','/mx-continuity/app/','/mx-continuity/live/','/mx-continuity/calendar/','/mx-continuity/billing-return.html','/mx-continuity/404.html','/mx-continuity/terms.html','/mx-continuity/privacy.html','/mx-continuity/refunds.html','/mx-continuity/cancellation.html','/mx-continuity/ownership.html','/mx-continuity/project-order.html','/mx-continuity/monthly-care-authorization.html','/mx-continuity/change-order.html'];
+          const widths=[320,375,390,768,1280];
+          const filename=u=>path.resolve(root,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
+          const exists=u=>{try{const p=filename(u);return p.startsWith(root+path.sep)&&fs.statSync(p).isFile()}catch{return false}};
+          (async()=>{
+            const browser=await chromium.launch();
+            const context=await browser.newContext({reducedMotion:'reduce',serviceWorkers:'block'});
+            const issues=[],checks=[];
+            await context.route('**/*',async route=>{
+              const q=route.request(),u=new URL(q.url());
+              if(q.method()!=='GET'||u.origin!==origin)return route.abort();
+              if(!exists(u))return route.fulfill({status:404,body:'Local file not found'});
+              const headers={};
+              if(u.pathname==='/mx-continuity/add-ons.html')headers['Content-Security-Policy']="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+              return route.fulfill({path:filename(u),headers});
+            });
+            for(const url of urls){
+              const page=await context.newPage();
+              try{
+                const response=await page.goto(origin+url,{waitUntil:'domcontentloaded',timeout:12000});
+                if(!response?.ok())throw Error('HTTP '+response?.status());
+                for(const w of widths){
+                  await page.setViewportSize({width:w,height:900});
+                  await page.waitForTimeout(250);
+                  const state=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth,heading:!!document.querySelector('h1,h2'),title:document.title}));
+                  checks.push({url,w,...state});
+                  if(state.scroll>w+1||!state.title)issues.push({url,w,type:'layout',state});
+                  if(w===390||w===1280)await page.screenshot({path:'qa-screenshots/'+(url==='/'?'home':url.replace(/^\//,'').replace(/\/$/,'').replace(/[^a-z0-9.-]/gi,'_'))+'-'+w+'.png',fullPage:true,animations:'disabled',timeout:12000});
+                }
+                const refs=await page.locator('a[href],img[src],script[src],link[rel="stylesheet"][href]').evaluateAll(es=>es.map(e=>e.getAttribute(e.hasAttribute('href')?'href':'src')).filter(Boolean));
+                for(const ref of new Set(refs)){
+                  if(/^(#|mailto:|tel:|javascript:|data:|blob:)/i.test(ref))continue;
+                  let u;try{u=new URL(ref,origin+url)}catch{continue}
+                  if(u.origin===origin&&!exists(u)&&!['/zoom','/zoom/'].includes(u.pathname))issues.push({url,type:'local reference missing',ref});
+                }
+                if(url==='/mx-continuity/add-ons.html'){
+                  await page.setViewportSize({width:390,height:844});
+                  const buttons=page.locator('[data-help]');
+                  if(await buttons.count()!==19)throw Error('Expected 19 help controls');
+                  for(let i=0;i<19;i++){
+                    const b=buttons.nth(i);
+                    await b.click({timeout:4000});
+                    const d=page.locator('#addon-dialog');
+                    if(!await d.evaluate(el=>el.open)||!(await d.locator('#addon-dialog-text').textContent()).trim())throw Error('Help popup '+i+' failed');
+                    await page.keyboard.press('Escape');
+                    if(await d.evaluate(el=>el.open))throw Error('Help popup '+i+' failed to close');
+                  }
+                  await page.locator('.menu-toggle').click();
+                  if(await page.locator('.menu-toggle').getAttribute('aria-expanded')!=='true')throw Error('Mobile menu did not open');
+                  await page.keyboard.press('Escape');
+                  if(await page.locator('.menu-toggle').getAttribute('aria-expanded')!=='false')throw Error('Mobile menu did not close');
+                  await page.locator('.addon-custom a[href="#request"]').click();
+                  if(!await page.locator('#request').evaluate(e=>e.open))throw Error('Request information dialog did not open');
+                  await page.keyboard.press('Escape');
+                  checks.push({url,helpPopups:19,menu:true,requestDialog:true,submissions:0});
+                }
+              }catch(e){issues.push({url,type:'browser check',error:String(e)})}
+              finally{await page.close()}
+            }
+            fs.writeFileSync('qa-screenshots/audit.json',JSON.stringify({checks,issues,scope:'local repository render; no live traffic or submissions'},null,2));
+            console.log(JSON.stringify({checks:checks.length,issues},null,2));
+            await browser.close();if(issues.length)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node umx-visual.cjs
+      - name: Retain mobile and desktop evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: umx-website-visual-audit
+          path: qa-screenshots/
+          retention-days: 7
