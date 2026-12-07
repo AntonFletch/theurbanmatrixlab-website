@@ -4,6 +4,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import "./verify-inquiry-flow.mjs";
 import "./verify-support-flow.mjs";
+import "./verify-submission-status.mjs";
 import "./verify-checkout-flow.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
