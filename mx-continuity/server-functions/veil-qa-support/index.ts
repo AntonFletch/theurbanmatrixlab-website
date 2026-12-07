@@ -36,14 +36,20 @@ Deno.serve(withSupabase({auth:"user"},async(req,ctx)=>{
   if(Number(req.headers.get("content-length")||0)>18000)return reply({error:"request_too_large"},413);
   const body=await req.json().catch(()=>({}));
   const requestId=clean(body?.request_id,64);
-  if(!UUID.test(requestId))return reply({error:"invalid_request"},400);
-  if(body?.company_website||body?.privacy_ack!==true||body?.requester_email!=="qa-client-02@example.com"||!clean(body?.subject,240).startsWith("QA TEST"))return reply({error:"invalid_qa_request"},400);
+  if(!UUID.test(requestId)){console.warn("qa_support: invalid request reference");return reply({error:"invalid_request"},400);}
+  // This endpoint is accessible only to the verified, allowlisted QA identity and client.
+  // Derive the test email and QA label on the server, not from browser autofill.
+  if(body?.privacy_ack!==true){console.warn("qa_support: privacy acknowledgment missing");return reply({error:"privacy_required"},400);}
+  const subject=clean(body?.subject,220);
+  const description=clean(body?.description,8000);
+  if(!subject||!description){console.warn("qa_support: required text missing");return reply({error:"invalid_request"},400);}
+  const qaSubject=/^QA TEST\b/i.test(subject)?subject:"QA TEST — "+subject;
   const bot=await verifyTurnstile(clean(body?.turnstileToken,3000),ip);
   if(!bot.ok){console.warn("qa_support: "+bot.reason);return reply({error:bot.reason},503);}
   const priorityRaw=clean(body?.priority,20).toLowerCase();
   const priority=["critical","urgent","normal"].includes(priorityRaw)?priorityRaw:"normal";
   const ticketCode="TKT-"+crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase();
-  const payload={client_id:qaClient,request_id:requestId,ticket_code:ticketCode,requester_name:clean(body?.requester_name,160),requester_email:clean(body?.requester_email,254).toLowerCase(),priority,subject:clean(body?.subject,240),description:clean(body?.description,8000),status:"open",source:"public_web",category:"support"};
+  const payload={client_id:qaClient,request_id:requestId,ticket_code:ticketCode,requester_name:clean(body?.requester_name,160)||"MX Continuity QA",requester_email:user.email,priority,subject:qaSubject,description,status:"open",source:"public_web",category:"support"};
   if(!payload.requester_name||!payload.requester_email.includes("@")||!payload.subject||!payload.description)return reply({error:"invalid_request"},400);
   const{data:previous,error:lookupError}=await ctx.supabaseAdmin.from("veil_support_tickets").select("ticket_code").eq("request_id",requestId).eq("client_id",qaClient).maybeSingle();
   if(lookupError)return reply({error:"support_unavailable"},503);
