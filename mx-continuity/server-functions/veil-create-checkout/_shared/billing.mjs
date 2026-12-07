@@ -15,6 +15,27 @@ export function billingConfigured(config) {
   } catch { return false; }
 }
 
+// Hosted URLs are accepted only when they point to the exact test session.
+function hostedSessionId(value) {
+  try {
+    const u = new URL(value);
+    if (u.origin !== 'https://checkout.stripe.com' || u.username || u.password) return null;
+    const match = u.pathname.match(/^\/(?:g|c)\/pay\/(cs_test_[A-Za-z0-9]+)$/);
+    return match?.[1] || null;
+  } catch { return null; }
+}
+function matchesSetupSession(session, orderId, amount, expectedId) {
+  return session?.livemode === false && session.mode === 'payment' &&
+    session.client_reference_id === orderId && session.currency === 'usd' &&
+    session.amount_total === amount && /^cs_test_[A-Za-z0-9]+$/.test(session.id || '') &&
+    (!expectedId || session.id === expectedId);
+}
+function usableSession(session) {
+  return session.status === 'open' && session.payment_status === 'unpaid' &&
+    Number.isSafeInteger(session.expires_at) && session.expires_at > Math.floor(Date.now()/1000) &&
+    hostedSessionId(session.url) === session.id;
+}
+
 // Test-mode setup only. Recurring checkout stays closed until its service-start terms are agreed.
 export function createCheckoutHandler({ config, stripe, admin, verifiedUser }) {
   return async req => {
@@ -50,11 +71,24 @@ export function createCheckoutHandler({ config, stripe, admin, verifiedUser }) {
       p_invoice_id:body.invoice_id,p_user_id:user.id,p_price_id:selectedPrice,p_origin:config.origin
     });
     if (error || !UUID.test(order?.id || '')) return reply({ error:'invoice_not_payable' },409);
-    if (order.session_url) return reply({ url:order.session_url,test_mode:true });
+    if (order.session_url) {
+      const sessionId = hostedSessionId(order.session_url);
+      if (!sessionId) return reply({ error:'checkout_requires_review' },409);
+      let saved;
+      try { saved = await stripe.checkout.sessions.retrieve(sessionId); }
+      catch { return reply({ error:'processor_unavailable' },503); }
+      if (!matchesSetupSession(saved,order.id,expectedAmount,sessionId))
+        return reply({ error:'checkout_confirmation_pending' },503);
+      if (saved.status === 'expired') return reply({ error:'checkout_expired_requires_review' },409);
+      if (!usableSession(saved)) return reply({ error:'checkout_requires_review' },409);
+      return reply({ url:saved.url,test_mode:true });
+    }
     try {
       const session = await stripe.checkout.sessions.create(order.parameters,{ idempotencyKey:`matrix-setup-v1/${order.id}` });
+      if (!matchesSetupSession(session,order.id,expectedAmount) || !usableSession(session))
+        return reply({ error:'checkout_confirmation_pending' },503);
       const { data:bound,error:bindError } = await admin.rpc('veil_bind_setup_checkout',{ p_id:order.id,p_session:session });
-      if (bindError || bound?.ok !== true) return reply({ error:'checkout_confirmation_pending' },503);
+      if (bindError || bound?.ok !== true || hostedSessionId(bound.url) !== session.id) return reply({ error:'checkout_confirmation_pending' },503);
       return reply({ url:bound.url,test_mode:true });
     } catch { return reply({ error:'checkout_confirmation_pending' },503); }
   };
