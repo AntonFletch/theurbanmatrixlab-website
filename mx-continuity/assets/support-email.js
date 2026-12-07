@@ -88,7 +88,7 @@
         body:JSON.stringify(payload)});
       const result=await response.json().catch(()=>({}));
       if(!response.ok||result.ok!==true||!/^TKT-[A-Z0-9]{10}$/.test(result.ticket_code||""))
-        throw new Error(response.status===429?"Too many requests. Try again later.":result.error==="prelaunch"?"Online support is not yet open.":result.error==="bot_check_failed"?"Security verification failed. Please try again.":"The ticket could not be confirmed.");
+        throw new Error(response.status===429?"Too many requests. Try again later.":result.error==="prelaunch"?"Online support is not yet open.":result.error==="bot_check_failed"?"Security verification failed. Please try again.":qaMode&&/^[a-z_]{1,64}$/.test(result.error||"")?"QA submission not confirmed ("+result.error+").":"The ticket could not be confirmed.");
       savedCode=result.ticket_code;
       button.textContent="Ticket recorded";
       say("Support ticket recorded: "+savedCode+". Keep this reference. The MX Continuity team can view it in the secure owner dashboard.");
