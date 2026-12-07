@@ -17,14 +17,9 @@
     return data.session.access_token;
   }
   function confirmTicket(code){
-    const panel=document.createElement("section");
-    panel.className="surface";panel.setAttribute("role","status");
-    const heading=document.createElement("h2");heading.tabIndex=-1;heading.textContent="Support request successfully sent";
-    const ref=document.createElement("p");ref.textContent="Tracking reference: "+code;
-    const detail=document.createElement("p");detail.textContent="Your request has been recorded. Keep your tracking reference for follow-up.";
-    const link=document.createElement("a");link.className="button button-gold";link.href="app/";link.textContent="Return to client portal";
-    panel.append(heading,ref,detail,link);form.after(panel);form.hidden=true;
-    heading.focus();heading.scrollIntoView({block:"center",behavior:"auto"});
+    try { sessionStorage.setItem("mx.confirmed-submission",JSON.stringify({kind:"support",ref:code,at:Date.now()})); }
+    catch { say("Support ticket recorded: "+code+". Save this reference; the confirmation page could not open.");return; }
+    location.href="submission-status.html";
   }
   let requestId=null, busy=false, savedCode=null;
   function preparedEmail(){
