@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Sandbox checkout verification | MX Continuity</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="site-header"><div class="container header-inner"><a class="brand" href="./"><img src="assets/mx-logo-horizontal.svg" width="292" height="56" alt="MX Continuity"></a></div></header><main class="container section"><article class="surface" style="max-width:42rem;margin:2rem auto"><span class="eyebrow">Authorized sandbox test only</span><h1>Test setup payment</h1><p>No real money will be charged. Only the assigned QA account and test invoice may be used here.</p><p id="status" role="status">Checking authorized test account…</p><button id="pay" class="button button-gold" disabled>Open $89 sandbox checkout</button><p><a href="app/">Return to client portal</a></p></article></main><script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2.118.0";
+const base="https://xdaxbueyftyljsrhabpx.supabase.co",key="sb_publishable_eZ5ydFnC0SESdeT9Up_-0A_Mez9ljvZ",invoice="e736a4b8-6422-4ac6-a929-e563cb93212d",db=createClient(base,key);
+const status=document.getElementById("status"),pay=document.getElementById("pay");
+const {data:{user},error}=await db.auth.getUser();
+if(error||user?.id!=="911c5136-591f-4493-b6c5-9a1d37d25a13"){status.textContent="Dedicated QA sign-in required.";}
+else{
+ const {data:row,error:readError}=await db.from("veil_invoices").select("id,invoice_no,amount_cents,currency,status").eq("id",invoice).maybeSingle();
+ if(readError||!row||row.invoice_no!=="QA-MXC-20261207-PORTAL-BASIC"||row.amount_cents!==8900||row.currency!=="usd"){status.textContent="Test invoice could not be verified.";}
+ else if(row.status!=="open"){status.textContent="Test invoice status: "+row.status+". No new checkout will start.";}
+ else{status.textContent="Verified sandbox invoice: $89 USD.";pay.disabled=false;}
+}
+pay.addEventListener("click",async()=>{
+ pay.disabled=true;status.textContent="Opening secure test checkout…";
+ try{
+ const {data:{session}}=await db.auth.getSession();if(!session?.access_token)throw Error("Sign in again.");
+ const response=await fetch(base+"/functions/v1/veil-create-checkout",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:JSON.stringify({invoice_id:invoice,tier:"basic_setup"})});
+ const result=await response.json();if(!response.ok||result.test_mode!==true)throw Error("Sandbox checkout unavailable: "+(result.error||"unconfirmed"));
+ const target=new URL(result.url);if(target.origin!=="https://checkout.stripe.com"||target.username||target.password||!/^\/(?:g|c)\/pay\/cs_test_[A-Za-z0-9]+$/.test(target.pathname))throw Error("Invalid sandbox checkout link.");
+ sessionStorage.setItem("mx.qa-invoice",invoice);location.href=target.href;
+ }catch(e){status.textContent=e.message;pay.disabled=false;}
+});
+</script></body></html>
