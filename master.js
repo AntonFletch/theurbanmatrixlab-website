@@ -58,7 +58,7 @@
     if(status)head.appendChild(pill(status));
     wrap.appendChild(head);
     if(detail)wrap.appendChild(el("p","",String(detail).slice(0,450)));
-    if(link && /^\/[a-z0-9/#?=&._-]*$/i.test(link)){const a=el("a","record-link",link.includes("?lead=")?"View inquiry ↗":"Open workspace ↗");a.href=link;wrap.appendChild(a);}
+    if(link && /^\/[a-z0-9/#?=&._-]*$/i.test(link)){const a=el("a","record-link",link.includes("?lead=")?"View inquiry ↗":link.includes("?ticket=")?"View support ticket ↗":"Open workspace ↗");a.href=link;wrap.appendChild(a);}
     return wrap;
   }
   function list(id,key,collection,mapFn,limit) {
@@ -77,7 +77,7 @@
     });
     if(available("mxTickets"))rows("mxTickets").filter(x=>!["closed","resolved","completed","cancelled"].includes(String(x.status).toLowerCase())).forEach(x=>{
       const critical=["critical","urgent","high"].includes(String(x.priority).toLowerCase());
-      addAlert(x.subject||"Open support ticket","Ticket "+(x.ticket_code||"")+" · "+fmtDate(x.created_at),"MX Continuity Support",critical?"bad":"warn","/mx-continuity/app/");
+      addAlert(x.subject||"Open support ticket","Ticket "+(x.ticket_code||"")+" · "+fmtDate(x.created_at),"MX Continuity Support",critical?"bad":"warn","/master.html?ticket="+encodeURIComponent(x.id)+"#customers");
     });
     if(available("mxHealth"))rows("mxHealth").filter(x=>["failed","error","critical","unhealthy","degraded","warning"].includes(String(x.status).toLowerCase())).forEach(x=>addAlert(x.component||"System health issue",String(x.detail||"Requires review"),"System health","bad"));
     if(available("inspections"))rows("inspections").filter(x=>["failed","error","critical"].includes(String(x.status).toLowerCase()) || ["failed","rejected"].includes(String(x.manual_review_status).toLowerCase())).forEach(x=>addAlert("Website inspection needs review",String(x.inspection_type||"Check")+" · "+fmtDate(x.completed_at||x.created_at),"Monitoring","bad","/mx-continuity/app/"));
@@ -86,10 +86,10 @@
   }
   function buildActivity() {
     const items=[];
-    const add=(key,itemsHere,stamp,title,description,link)=>{if(available(key))(itemsHere||[]).forEach(x=>{const date=x[stamp];if(date)items.push({date,title:title(x),description:description(x),link});});};
+    const add=(key,itemsHere,stamp,title,description,link)=>{if(available(key))(itemsHere||[]).forEach(x=>{const date=x[stamp];if(date)items.push({date,title:title(x),description:description(x),link:typeof link==="function"?link(x):link});});};
     add("scheduler",rows("scheduler"),"executed_at",x=>"MX scheduler: "+x.step,x=>x.detail||"Run recorded","");
     add("inspections",rows("inspections"),"created_at",x=>"Website check: "+(x.inspection_type||"Inspection"),x=>x.status||"Status unrecorded","/mx-continuity/app/");
-    add("mxTickets",rows("mxTickets"),"created_at",x=>"MX Continuity ticket: "+(x.ticket_code||"New ticket"),x=>x.subject||"Support","/mx-continuity/app/");
+    add("mxTickets",rows("mxTickets"),"created_at",x=>"MX Continuity ticket: "+(x.ticket_code||"New ticket"),x=>x.subject||"Support",x=>"/master.html?ticket="+encodeURIComponent(x.id)+"#customers");
     add("mxLeads",rows("mxLeads"),"created_at",x=>"MX Continuity lead",x=>x.business_name||"Lead received","/master.html#customers");
     if(available("mxProjectInquiries"))rows("mxProjectInquiries").forEach(x=>items.push({
       date:x.created_at,
@@ -97,7 +97,7 @@
       description:(x.business_name||"New inquiry")+" · "+(x.package_interest||"Package unspecified"),
       link:"/master.html?lead="+encodeURIComponent(x.id)+"#customers"
     }));
-    add("mxInvoices",rows("mxInvoices"),"created_at",x=>"MX Continuity invoice: "+(x.invoice_no||"New"),x=>x.status||"Status pending","/mx-continuity/app/");
+    add("mxInvoices",rows("mxInvoices"),"created_at",x=>"MX Continuity invoice: "+(x.invoice_no||"New"),x=>x.status||"Status pending","/master.html#finance");
     activities=items.sort((a,b)=>new Date(b.date)-new Date(a.date));
   }
   function paidTotal() {
@@ -392,7 +392,11 @@
       await authorize();
       $("gate").hidden=true;$("app").hidden=false;
       text("today",new Date().toLocaleDateString("en-US",{timeZone:"America/Denver",weekday:"long",month:"long",day:"numeric",year:"numeric"}));
-      document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+      document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+        showTab(b.dataset.tab);
+        const target=b.querySelector("#metric-tickets")?"tickets-list":b.querySelector("#metric-inquiries")?"leads-list":null;
+        if(target){requestAnimationFrame(()=>{const section=document.getElementById(target);if(section){section.scrollIntoView({block:"start",behavior:"auto"});}});}
+      }));
       $("mobile-nav").addEventListener("click",()=>{
         const isOpen=$("sidebar").classList.toggle("open");
         $("mobile-nav").setAttribute("aria-expanded",isOpen?"true":"false");
