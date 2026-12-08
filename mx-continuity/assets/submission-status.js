@@ -13,6 +13,7 @@
   el("detail").textContent="Your request has been received and recorded securely. No second submission is needed.";
   el("reference").textContent="Tracking reference: "+receipt.ref;el("reference").hidden=false;
   el("next").textContent=support?"Keep this reference for follow-up with the MX Continuity team.":"Keep this reference. The MX Continuity team will follow up using the contact information you provided.";
+  if(inquiry&&receipt.qa===true){el("detail").textContent="Your sandbox inquiry has been recorded securely. No real customer order or email was created.";el("next").textContent="QA test only. Keep the reference for owner-side verification.";}
   el("next").hidden=false;
   if(support){el("return").href="app/";el("return").textContent="Return to client portal";}
   el("heading").focus();
