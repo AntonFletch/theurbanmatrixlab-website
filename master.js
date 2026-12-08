@@ -215,6 +215,59 @@
     },70);
     list("launch-list","mxLaunch",rows("mxLaunch"),x=>record(x.label||x.item_code,fmtDate(x.updated_at),x.detail,x.status),70);
   }
+  
+  // Owner-only inquiry estimate. Never creates invoices, changes records, or authorizes payment.
+  function addOwnerQuotePreview(root, inquiry, createElement) {
+    const el=createElement;
+    const button=el("button","button subtle","Review draft quote");
+    button.type="button";
+    const panel=el("div","");panel.hidden=true;
+    const status=el("p","","");status.setAttribute("aria-live","polite");
+    root.appendChild(button);root.appendChild(panel);root.appendChild(status);
+    let initialized=false;
+    button.addEventListener("click",async()=>{
+      if(initialized){panel.hidden=!panel.hidden;button.setAttribute("aria-expanded",String(!panel.hidden));return;}
+      button.disabled=true;status.textContent="Loading quote preview…";
+      try{
+        const {ADDONS,planDraft,inquiryDraftInput}=await import("/mx-continuity/assets/quote-draft.mjs");
+        const initial=inquiryDraftInput(inquiry);
+        if(!initial.packageId){status.textContent="Package not recognized. Review the original inquiry manually.";return;}
+        const intro=el("p","","Draft estimate only — review scope and obtain written approval. No invoice or payment is created.");
+        panel.appendChild(intro);
+        if(initial.unrecognizedCount)panel.appendChild(el("p","","Some add-on text was not recognized. Verify the original request manually."));
+        const selected=new Set(initial.addonIds);
+        const picks=el("div","");
+        for(const item of ADDONS){
+          const label=el("label","inquiry-status"), input=el("input","");
+          input.type="checkbox";input.checked=selected.has(item.id);input.value=item.id;
+          label.appendChild(input);label.appendChild(document.createTextNode(" "+item.title));picks.appendChild(label);
+          input.addEventListener("change",()=>{if(input.checked)selected.add(item.id);else selected.delete(item.id);render();});
+        }
+        panel.appendChild(picks);
+        const careLabel=el("label","inquiry-status"),care=el("input","");
+        care.type="checkbox";careLabel.appendChild(care);careLabel.appendChild(document.createTextNode(" Include optional monthly website care in estimate"));panel.appendChild(careLabel);
+        const countLabel=el("label","inquiry-status","Number of websites for optional add-on check-in ");
+        const count=el("select","");for(let i=1;i<=100;i++){const option=el("option","",String(i));option.value=String(i);count.appendChild(option);}
+        count.value="1";countLabel.appendChild(count);panel.appendChild(countLabel);
+        const totals=el("div","");totals.setAttribute("aria-live","polite");panel.appendChild(totals);
+        const money=c=>c===null?"Manual quote required":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(c/100);
+        const warnings={custom_package_quote:"Custom package requires a written quote.",overlapping_deliverables:"Overlapping deliverables selected. Resolve duplicates before pricing.",scope_and_price_confirmation:"Starting-price or custom scope requires written confirmation.",care_consent_required:"Monthly care requires separate customer authorization.",check_in_consent_required:"Monthly add-on check-in requires separate authorization for each website."};
+        function render(){
+          const draft=planDraft({packageId:initial.packageId,addonIds:[...selected],websiteCount:Number(count.value),careRequested:care.checked});
+          totals.replaceChildren();
+          totals.appendChild(el("p","","Setup estimate: "+(draft.setupIsStarting&&draft.setupEstimateCents!==null?"From ":"")+money(draft.setupEstimateCents)));
+          totals.appendChild(el("p","","Optional monthly estimate: "+money(draft.monthlyEstimateCents)));
+          for(const warning of draft.review)totals.appendChild(el("p","",warnings[warning]||"Manual review required."));
+          totals.appendChild(el("p","","Provider fees excluded. Confirm package scope and included services before approving any add-on. Nothing is authorized or saved."));
+        }
+        care.addEventListener("change",render);count.addEventListener("change",render);
+        render();initialized=true;panel.hidden=false;button.setAttribute("aria-expanded","true");status.textContent="";
+      }catch{panel.replaceChildren();panel.hidden=true;status.textContent="Draft preview unavailable. No changes saved. Retry when ready.";}
+      finally{button.disabled=false;}
+    });
+    button.setAttribute("aria-expanded","false");
+  }
+  
   function projectInquiryRecord(x) {
     const card=el("details","record inquiry-record");
     card.id="lead-"+x.id;
@@ -231,6 +284,7 @@
     item("Email",x.contact_email);
     item("Project details",x.project_details);
     item("Received",fmtDate(x.created_at));
+    addOwnerQuotePreview(body,x,el);
     if(x.is_test)item("Test record","Controlled sandbox inquiry; not a real customer enrollment or paid order.");
     const actions=el("div","record-actions");
     if(x.contact_email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.contact_email)) {

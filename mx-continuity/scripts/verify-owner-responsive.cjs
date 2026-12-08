@@ -11,7 +11,7 @@ const membership={user_id:ownerId,role:'origin',active:true};
 const tables={
  profiles:[profile],
  veil_memberships:[membership],
- mx_project_inquiries:[{id:leadId,is_test:true,business_name:'Synthetic QA',contact_name:'QA',contact_email:'qa@example.invalid',package_interest:'Basic — $89 setup',project_details:'Synthetic only',status:'new',created_at:at}],
+ mx_project_inquiries:[{id:leadId,is_test:true,business_name:'Synthetic QA',contact_name:'QA',contact_email:'qa@example.invalid',package_interest:'Basic — $89 setup',project_details:'Requested add-ons (inquiry only; final quote required):\n• Domain Connection — $39 setup\n• Monthly Add-on Check-In — $15/month per website',status:'new',created_at:at}],
  veil_support_tickets:[{id:ticketId,ticket_code:'TKT-TEST000001',subject:'Synthetic support test',requester_name:'QA',requester_email:'qa@example.invalid',description:'Synthetic only',priority:'normal',source:'client_portal',status:'open',created_at:at}],
  veil_invoices:[{id:'44444444-4444-4444-8444-444444444444',invoice_no:'QA-MXC-FIXTURE',status:'paid',amount_cents:8900,created_at:at}]
 };
@@ -67,6 +67,16 @@ const fixtureSdk='const tables='+JSON.stringify(tables)+'; export function creat
    await ready('/master.html?lead='+leadId+'#customers');
    await layout(w,'customers');
    assert.equal(await page.locator('#lead-'+leadId).evaluate(e=>e.open),true);
+   const inquiry=page.locator('#lead-'+leadId);
+   await inquiry.getByRole('button',{name:'Review draft quote'}).click();
+   await inquiry.getByText('Setup estimate: $128.00',{exact:true}).waitFor();
+   assert.match(await inquiry.textContent(),/Optional monthly estimate: \$15\.00/);
+   await inquiry.getByText(' Include optional monthly website care in estimate',{exact:false}).locator('input').check();
+   assert.match(await inquiry.textContent(),/Optional monthly estimate: \$40\.00/);
+   await inquiry.locator('input[value="business-launch-setup"]').check();
+   assert.match(await inquiry.textContent(),/Overlapping deliverables selected/);
+   assert.match(await inquiry.textContent(),/Setup estimate: Manual quote required/);
+   await layout(w,'customers');
    await ready('/master.html?ticket='+ticketId+'#customers');
    await layout(w,'customers');
    assert.equal(await page.locator('#ticket-'+ticketId).evaluate(e=>e.open),true);

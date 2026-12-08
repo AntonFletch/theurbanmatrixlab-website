@@ -173,7 +173,7 @@ for(const packageKey of Object.keys(tiers)){
 for(const [,id,title] of catalog){const label=title.replaceAll("&","&amp;");assert(addonPage.includes('value="'+id+'" data-addon-title="'+label+'"'),"HTML catalog drift "+id);}
 console.log("Expanded inquiry matrix: PASS "+single+" single, "+pair+" pair, "+additional+" additional, "+catalog.length+" catalog labels");
 
-import {ADDONS,planDraft} from "../server-functions/veil-create-checkout/_shared/quote-draft.mjs";
+import {ADDONS,planDraft,inquiryDraftInput} from "../assets/quote-draft.mjs";
 const approved={basic:[8900,2500],business:[19900,4900],continuity:[40000,8900],custom:[null,null]};
 let quoteCases=0;
 for(const [packageId,[setup,care]] of Object.entries(approved)){
@@ -203,3 +203,15 @@ for(const options of [{packageId:"unknown"},{packageId:"basic",addonIds:["unknow
 }
 assert(ADDONS.every(x=>catalog.some(([,id,title])=>id===x.id&&title===x.title)),"draft catalog drift");
 console.log("Quote draft matrix: PASS "+quoteCases+" cases (no payment, overlaps blocked, recurring separated)");
+
+let parserCases=0;
+for(const [package_interest,packageId] of [["Basic — $89 setup","basic"],["Business — $199 setup","business"],["Continuity — $400 setup","continuity"],["Custom quote","custom"]]){
+ for(const a of ADDONS){
+  const r=inquiryDraftInput({package_interest,project_details:"Requested add-ons (inquiry only; final quote required):\n• "+a.title+"\n\nAdditional project details:\n• "+ADDONS[0].title});
+  assert(r.packageId===packageId&&r.addonIds.length===1&&r.addonIds[0]===a.id,"inquiry draft parsing mismatch");parserCases++;
+ }
+}
+assert(inquiryDraftInput({package_interest:"Basic — $89 setup",project_details:"Ordinary details\n• "+ADDONS[0].title}).addonIds.length===0,"free text promoted to selected add-on");parserCases++;
+assert(inquiryDraftInput({package_interest:"unknown"}).packageId===null,"unknown package accepted");parserCases++;
+assert(inquiryDraftInput({package_interest:"Basic — $89 setup",project_details:"Requested add-ons (inquiry only; final quote required):\n• Fake $1"}).unrecognizedCount===1,"unknown title accepted");parserCases++;
+console.log("Owner inquiry draft parser: PASS "+parserCases+" cases");
