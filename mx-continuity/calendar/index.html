@@ -13,7 +13,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
 <style>
 :root{color-scheme:dark;--bg:#0e0a14;--panel:#171321;--panel2:#211a2c;--gold:#e4bd83;--muted:#b2a8bd;--line:#3b3048;--text:#f7f2fa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% -12%,#382342 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:#0e0a14}body{min-height:100vh;margin:0;background:radial-gradient(circle at 12% -12%,#382342 0,transparent 35%),var(--bg);background-repeat:no-repeat;color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}
 a{color:var(--gold)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #554266;border-radius:10px;padding:11px 16px;color:var(--text);background:#2a2037}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .primary{background:var(--gold);color:#211521;border-color:var(--gold);font-weight:750}.secondary:hover:not(:disabled){background:#3c2e4b}
 .header{display:flex;align-items:center;gap:16px;padding:14px max(18px,calc((100vw - 1170px)/2));border-bottom:1px solid var(--line);background:#100c18;flex-wrap:wrap}
@@ -39,10 +39,11 @@ label{display:grid;gap:6px;font-size:.85rem;color:#e5d9eb}input,select,textarea{
 .editor{margin-top:12px}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.editor .foot{display:flex;gap:9px;flex-wrap:wrap}.empty{padding:20px 0;color:var(--muted)}
 footer{margin:28px 0;color:var(--muted);font-size:.8rem}
 @media(max-width:790px){.main-grid{grid-template-columns:1fr}.header nav{margin-left:0}.title-month{min-width:0}.day{min-height:77px;padding:7px 5px}.day-event{display:none}.weekday{font-size:.65rem}.calendar{padding:10px}.card{padding:16px}.editor-grid{grid-template-columns:1fr}.toolbar{flex-direction:column}.controls{width:100%}}
+@media(max-width:600px){.header{padding:14px 16px;align-items:flex-start}.header .brand img{max-width:190px}.header nav{width:100%;gap:12px;font-size:.9rem}.container{width:calc(100% - 32px);margin:20px auto 40px}.gate{margin:24px auto;padding:20px}.gate h1{font-size:clamp(1.7rem,6vw,2.3rem)}.gate p{font-size:1rem;overflow-wrap:anywhere}.gate button{min-height:44px}}
 </style>
 </head>
 <body>
-<header class="header"><a class="brand" href="../index.html" aria-label="MX Continuity home"><img alt="MX Continuity" src="../assets/mx-logo-horizontal.svg" width="210" height="42"></a><nav aria-label="MX Continuity private navigation"><a href="../live/">Private Rooms</a><a href="../app/">Client Center</a><a href="../index.html">Website</a></nav></header>
+<header class="header"><a class="brand" href="../index.html" aria-label="MX Continuity home"><img alt="MX Continuity" src="../assets/mx-logo-horizontal.svg" width="210" height="42"></a><nav aria-label="MX Continuity private navigation"><a href="../live/">Private Rooms</a><a href="../app/">Client Portal</a><a href="../index.html">Website</a></nav></header>
 <main class="container">
 <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 <section id="gate" class="card gate">

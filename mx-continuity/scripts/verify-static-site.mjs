@@ -23,7 +23,7 @@ const home=read("index.html"),site=read("assets/site.js"),contact=read("contact.
 const portal=read("app/index.html");
 check(home.includes('href="app/"'),"homepage missing client portal route");
 check(home.includes('href="live/"'),"homepage missing private video and group chat link");
-check(portal.includes("Client access temporarily unavailable"),"unapproved client dashboard must remain closed");
+check(portal.includes("Client Portal")&&portal.includes("client-access.mjs"),"client access route missing");
 const livePage=read("live/index.html"),liveScript=read("live/live.js");
 new vm.Script(liveScript,{filename:"live/live.js"});
 for(const group of ['client','employee','guest'])check(livePage.includes('data-audience="'+group+'"'),"missing "+group+" chat selector");
@@ -41,6 +41,8 @@ check(liveScript.includes("getUser()")&&liveScript.includes('isMeetingURL')&&!/s
 check(read("privacy.html").includes("Private appointment video and chat"),"private room privacy disclosure missing");
 
 check(!portal.includes("Client &amp; Checkup Center")&&!portal.includes("portal.js")&&!portal.includes("portal.css"),"retired dashboard must not load");
+const access=read("app/client-access.mjs");check(access.includes("db.auth.getUser()")&&access.includes('eq("user_id",user.id).eq("active",true)')&&access.includes('eq("client_id",client)')&&!/sb_secret_|service_role|sk_live_/.test(access),"client access scope and secret safety");
+check(!/\.insert\(|\.update\(|\.delete\(/.test(access),"client access must remain read-only");
 check(portal.includes("noindex,nofollow,noarchive"),"client portal must stay unindexed");
 check(!fs.existsSync(path.join(root,"app/portal.js"))&&!fs.existsSync(path.join(root,"app/portal.css"))&&!fs.existsSync(path.join(root,"app/README.md")),"retired dashboard source remains in active tree");
 const support=read("support.html"),intake=read("assets/intake-config.js");

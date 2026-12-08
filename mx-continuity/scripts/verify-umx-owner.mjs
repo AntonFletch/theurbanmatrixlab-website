@@ -58,4 +58,4 @@ check(master.includes('data-section="ticket-confirmation"'),"dedicated owner con
 console.log("Owner ticket status confirmation QA PASS");
 
 check(login.includes("if(ownerRequested())throw"),"owner-only link must never redirect customer to a different dashboard");
-check(lock.files["mx-continuity/app/index.html"],"closed client route must be locked until approval");
+check(lock.files["mx-continuity/app/index.html"],"client access route must have a reviewed fingerprint");
