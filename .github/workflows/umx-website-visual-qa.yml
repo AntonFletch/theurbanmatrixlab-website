@@ -5,7 +5,9 @@ on:
     paths:
       - '**/*.html'
       - '**/*.css'
-      - 'mx-continuity/assets/add-ons.js'
+      - '**/*.js'
+      - '**/*.mjs'
+      - '**/*.cjs'
       - '.github/workflows/umx-website-visual-qa.yml'
   workflow_dispatch:
 permissions:
@@ -34,7 +36,7 @@ jobs:
           const path=require('node:path');
           const root=process.cwd();
           const origin='https://theurbanmatrixlab.com';
-          const urls=['/','/about.html','/login.html','/master.html','/privacy.html','/terms.html','/404.html','/mx-visibility/','/JeremyEmmons/','/JeremyEmmons/accessibility.html','/JeremyEmmons/privacy.html','/JeremyEmmons/returns.html','/JeremyEmmons/shipping.html','/JeremyEmmons/terms.html','/mx-continuity/','/mx-continuity/about.html','/mx-continuity/add-ons.html','/mx-continuity/contact.html','/mx-continuity/support.html','/mx-continuity/app/','/mx-continuity/live/','/mx-continuity/calendar/','/mx-continuity/billing-return.html','/mx-continuity/404.html','/mx-continuity/terms.html','/mx-continuity/privacy.html','/mx-continuity/refunds.html','/mx-continuity/cancellation.html','/mx-continuity/ownership.html','/mx-continuity/project-order.html','/mx-continuity/monthly-care-authorization.html','/mx-continuity/change-order.html'];
+          const urls=['/','/about.html','/login.html','/master.html','/privacy.html','/terms.html','/404.html','/mx-visibility/','/JeremyEmmons/','/JeremyEmmons/accessibility.html','/JeremyEmmons/privacy.html','/JeremyEmmons/returns.html','/JeremyEmmons/shipping.html','/JeremyEmmons/terms.html','/mx-continuity/','/mx-continuity/about.html','/mx-continuity/add-ons.html','/mx-continuity/contact.html','/mx-continuity/support.html','/mx-continuity/app/','/mx-continuity/live/','/mx-continuity/calendar/','/mx-continuity/billing-return.html','/mx-continuity/submission-status.html','/mx-continuity/qa-checkout.html','/mx-continuity/404.html','/mx-continuity/terms.html','/mx-continuity/privacy.html','/mx-continuity/refunds.html','/mx-continuity/cancellation.html','/mx-continuity/ownership.html','/mx-continuity/project-order.html','/mx-continuity/monthly-care-authorization.html','/mx-continuity/change-order.html'];
           const widths=[320,375,390,768,1280];
           const filename=u=>path.resolve(root,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
           const exists=u=>{try{const p=filename(u);return p.startsWith(root+path.sep)&&fs.statSync(p).isFile()}catch{return false}};
@@ -99,6 +101,8 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node umx-visual.cjs
+      - name: Verify authenticated owner navigation at mobile and desktop widths (synthetic data only)
+        run: node mx-continuity/scripts/verify-owner-responsive.cjs
       - name: Retain mobile and desktop evidence
         if: always()
         uses: actions/upload-artifact@v4
