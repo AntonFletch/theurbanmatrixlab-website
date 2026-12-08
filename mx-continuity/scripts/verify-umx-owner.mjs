@@ -56,3 +56,6 @@ const f=ticketHarness({fail:true});f.select.value="resolved";f.select.handlers.c
 check(f.x.status==="open"&&f.receipts.length===0,"failed update must not display success");
 check(master.includes('data-section="ticket-confirmation"'),"dedicated owner confirmation view missing");
 console.log("Owner ticket status confirmation QA PASS");
+
+check(login.includes("if(ownerRequested())throw"),"owner-only link must never redirect customer to a different dashboard");
+check(lock.files["mx-continuity/app/index.html"],"closed client route must be locked until approval");

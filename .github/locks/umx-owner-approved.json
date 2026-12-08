@@ -4,15 +4,16 @@
   "approved_dashboard_revision": "39c066482bcb8743076458402f587c7de61cf0f1",
   "canonical_domain": "https://theurbanmatrixlab.com",
   "owner_entry": "/master.html",
-  "customer_and_team_workspace": "/mx-continuity/app/",
+  "customer_and_team_workspace": "/mx-continuity/app/ (closed; no approved client replacement)",
   "files": {
     "master.html": "e8d0f97c950ee2cb2648f6e8b1af8f426451e92b",
     "master.css": "5618adb1a0b5abed356fafafc66bc46e63f6d8cf",
     "master.js": "b12e3282302d0328fce64c9b22b3777444b9837f",
     "login.html": "c0599f55b808f40dfefc53dfa2acf3395f970497",
     "assets/umx-header-logo.png": "d19f50b4b0e6c4922e81c79139d140d5f44f30bf",
-    "favicon.svg": "244a405da3af1e0922d8b28a4eee0515ab5074f3"
+    "favicon.svg": "244a405da3af1e0922d8b28a4eee0515ab5074f3",
+    "mx-continuity/app/index.html": "6967997c8c47353cfcc46d70b3713332b4606d17"
   },
   "rule": "Only these approved files define the active owner design. Mobile and desktop use the same responsive source. Do not restore obsolete designs or routes. Changes require explicit owner approval and a reviewed lock update. Historical records are retained for recovery only.",
-  "latest_authorized_change": "Owner-requested obsolete design/routing cleanup: owner-only deep links cannot redirect existing customer sessions to a different dashboard; approved visual files unchanged."
+  "latest_authorized_change": "Retire unapproved client dashboard from active files; keep neutral closed access notice until explicit approval. Owner-only destination and approved visual files preserved."
 }

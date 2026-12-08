@@ -20,10 +20,10 @@ const required=[
 ];
 for(const file of required)check(fs.existsSync(path.join(root,file)),"missing "+file);
 const home=read("index.html"),site=read("assets/site.js"),contact=read("contact.html");
-const portal=read("app/index.html"),portalJs=read("app/portal.js");
+const portal=read("app/index.html");
 check(home.includes('href="app/"'),"homepage missing client portal route");
 check(home.includes('href="live/"'),"homepage missing private video and group chat link");
-check(portal.includes('href="../live/"'),"client portal missing private room link");
+check(portal.includes("Client access temporarily unavailable"),"unapproved client dashboard must remain closed");
 const livePage=read("live/index.html"),liveScript=read("live/live.js");
 new vm.Script(liveScript,{filename:"live/live.js"});
 for(const group of ['client','employee','guest'])check(livePage.includes('data-audience="'+group+'"'),"missing "+group+" chat selector");
@@ -40,9 +40,9 @@ check(Boolean(liveScriptRef) && liveScriptRef[1]!=="20261117-owner-link",
 check(liveScript.includes("getUser()")&&liveScript.includes('isMeetingURL')&&!/service_role|sb_secret_|sk_live_/i.test(liveScript),"private room frontend login or key safety missing");
 check(read("privacy.html").includes("Private appointment video and chat"),"private room privacy disclosure missing");
 
-check(portal.includes("Client &amp; Checkup Center"),"client portal page missing");
+check(!portal.includes("Client &amp; Checkup Center")&&!portal.includes("portal.js")&&!portal.includes("portal.css"),"retired dashboard must not load");
 check(portal.includes("noindex,nofollow,noarchive"),"client portal must stay unindexed");
-check(!/sb_secret_|service_role|sk_live_/i.test(portalJs),"client portal contains a server-side credential");
+check(!fs.existsSync(path.join(root,"app/portal.js"))&&!fs.existsSync(path.join(root,"app/portal.css"))&&!fs.existsSync(path.join(root,"app/README.md")),"retired dashboard source remains in active tree");
 const support=read("support.html"),intake=read("assets/intake-config.js");
 const ticket=read("assets/support-config.js"),contactJs=read("assets/contact-email.js");
 const supportJs=read("assets/support-email.js");
