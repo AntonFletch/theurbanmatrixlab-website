@@ -1,19 +1,32 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Sandbox checkout verification | MX Continuity</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="site-header"><div class="container header-inner"><a class="brand" href="./"><img src="assets/mx-logo-horizontal.svg" width="292" height="56" alt="MX Continuity"></a></div></header><main class="container section"><article class="surface" style="max-width:42rem;margin:2rem auto"><span class="eyebrow">Authorized sandbox test only</span><h1>Test setup payment</h1><p>No real money will be charged. Only the assigned QA account and test invoice may be used here.</p><p id="status" role="status">Checking authorized test account…</p><button id="pay" class="button button-gold" disabled>Open $89 sandbox checkout</button><p><a href="app/">Return to client portal</a></p></article></main><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Sandbox checkout verification | MX Continuity</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="site-header"><div class="container header-inner"><a class="brand" href="./"><img src="assets/mx-logo-horizontal.svg" width="292" height="56" alt="MX Continuity"></a></div></header><main class="container section"><article class="surface" style="max-width:42rem;margin:2rem auto"><span class="eyebrow">Authorized sandbox test only</span><h1>Test setup payment</h1><p>No real money will be charged. Only the assigned QA account and test invoice may be used here.</p><p id="status" role="status">Checking authorized test account…</p><form id="qa-login" hidden><p>Sign in here using the dedicated test customer account.</p><label for="qa-email">Test email</label><input id="qa-email" type="email" value="qa-client-02@example.com" readonly autocomplete="username" style="width:100%;padding:12px;margin:6px 0 14px"><label for="qa-password">Test password</label><input id="qa-password" type="password" required autocomplete="current-password" style="width:100%;padding:12px;margin:6px 0 14px"><button id="qa-signin" type="submit" class="button button-gold">Sign in to sandbox</button></form><button id="pay" class="button button-gold" disabled hidden>Open $89 sandbox checkout</button><p><a href="app/">Return to client portal</a></p></article></main><script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.118.0";
 const base="https://xdaxbueyftyljsrhabpx.supabase.co",key="sb_publishable_eZ5ydFnC0SESdeT9Up_-0A_Mez9ljvZ",invoice="e736a4b8-6422-4ac6-a929-e563cb93212d",db=createClient(base,key);
 const status=document.getElementById("status"),pay=document.getElementById("pay");
-const {data:{user},error}=await db.auth.getUser();
-if(error||user?.id!=="911c5136-591f-4493-b6c5-9a1d37d25a13"){status.textContent="Dedicated QA sign-in required.";}
-else{
+const form=document.getElementById("qa-login"),password=document.getElementById("qa-password"),signin=document.getElementById("qa-signin");
+const qaId="911c5136-591f-4493-b6c5-9a1d37d25a13";
+async function checkAccount(){
+ pay.hidden=true;pay.disabled=true;form.hidden=true;
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||user?.id!==qaId){status.textContent="Dedicated QA sign-in required.";form.hidden=false;return;}
  const {data:row,error:readError}=await db.from("veil_invoices").select("id,invoice_no,amount_cents,currency,status").eq("id",invoice).maybeSingle();
- if(readError||!row||row.invoice_no!=="QA-MXC-20261207-PORTAL-BASIC"||row.amount_cents!==8900||row.currency!=="usd"){status.textContent="Test invoice could not be verified.";}
- else if(row.status!=="open"){status.textContent="Test invoice status: "+row.status+". No new checkout will start.";}
- else{status.textContent="Verified sandbox invoice: $89 USD.";pay.disabled=false;}
+ if(readError||!row||row.id!==invoice||row.invoice_no!=="QA-MXC-20261207-PORTAL-BASIC"||row.amount_cents!==8900||row.currency!=="usd"){status.textContent="Test invoice could not be verified.";return;}
+ if(row.status!=="open"){status.textContent="Test invoice status: "+row.status+". No new checkout will start.";return;}
+ status.textContent="Verified sandbox invoice: $89 USD.";pay.hidden=false;pay.disabled=false;
 }
+form.addEventListener("submit",async event=>{
+ event.preventDefault();signin.disabled=true;status.textContent="Signing in to sandbox…";
+ try{
+ const {data,error}=await db.auth.signInWithPassword({email:"qa-client-02@example.com",password:password.value});
+ if(error||data?.user?.id!==qaId){status.textContent="Test sign-in failed. Check the test password and try again.";return;}
+ await checkAccount();
+ }catch{status.textContent="Unable to verify sign-in. Try again.";}
+ finally{password.value="";signin.disabled=false;}
+});
+await checkAccount();
 pay.addEventListener("click",async()=>{
  pay.disabled=true;status.textContent="Opening secure test checkout…";
  try{
- const {data:{session}}=await db.auth.getSession();if(!session?.access_token)throw Error("Sign in again.");
+ const {data:{session}}=await db.auth.getSession();if(!session?.access_token||session.user?.id!==qaId){await checkAccount();return;}
  const response=await fetch(base+"/functions/v1/veil-create-checkout",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:JSON.stringify({invoice_id:invoice,tier:"basic_setup"})});
  const result=await response.json();if(!response.ok||result.test_mode!==true)throw Error("Sandbox checkout unavailable: "+(result.error||"unconfirmed"));
  const target=new URL(result.url);if(target.origin!=="https://checkout.stripe.com"||target.username||target.password||!/^\/(?:g|c)\/pay\/cs_test_[A-Za-z0-9]+$/.test(target.pathname))throw Error("Invalid sandbox checkout link.");
