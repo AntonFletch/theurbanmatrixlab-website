@@ -94,3 +94,14 @@ assert.deepEqual([recoveryCalls,createCalls,bindCalls],[1,1,1]);
 expiredOverride={};recoverFail=true;assert.equal((await recoverHandler(request("business_setup"))).status,409);assert.equal(createCalls,1);
 recoverFail=false;badGeneration=true;assert.equal((await recoverHandler(request("business_setup"))).status,503);assert.equal(bindCalls,1);
 console.log("MX Continuity checkout function: PASS (three approved sandbox package prices, test-only gate, idempotent setup session, verified reuse, expired/paid session rejection, processor mismatch rejection, wrong-price rejection)");
+
+const scope={userId:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",invoiceId:"cccccccc-cccc-4ccc-8ccc-cccccccccccc",tier:"basic_setup"};
+const scopedHandler=createCheckoutHandler({config:{...config,qaScope:scope},stripe,admin,verifiedUser:async()=>({id:scope.userId})});
+const beforeScope=calls.length;
+assert.equal((await scopedHandler(request("business_setup"))).status,403);
+assert.equal((await scopedHandler(new Request(origin+"/functions/v1/veil-create-checkout",{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify({invoice_id:"dddddddd-dddd-4ddd-8ddd-dddddddddddd",tier:"basic_setup"})}))).status,403);
+const wrongUserHandler=createCheckoutHandler({config:{...config,qaScope:scope},stripe,admin,verifiedUser:async()=>({id:"dddddddd-dddd-4ddd-8ddd-dddddddddddd"})});
+assert.equal((await wrongUserHandler(request("basic_setup"))).status,403);
+assert.equal(calls.length,beforeScope,"denied QA scopes must never reach Stripe or the database");
+assert.equal((await scopedHandler(request("basic_setup"))).status,200);
+console.log("Exact sandbox client/invoice scope: PASS");
