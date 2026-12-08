@@ -1,4 +1,3 @@
 User-agent: *
-Allow: /publication/
 Disallow: /
 Sitemap: https://theurbanmatrixlab.com/sitemap.xml
