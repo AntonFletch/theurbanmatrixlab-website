@@ -6,6 +6,8 @@ DECLARE
   result jsonb;
   setup_code text;
   care_code text;
+  promo_line jsonb;
+  promo_cents integer;
 BEGIN
   IF auth.uid() IS NULL OR app_private.veil_current_rank() < 6 THEN
     RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='owner_required';
@@ -58,7 +60,14 @@ BEGIN
     'setup_is_starting',f.starting_scope,
     'blockers',to_jsonb(array_remove(ARRAY['written_scope_approval_required','payment_disabled',CASE WHEN p_package='custom' THEN 'custom_package_quote' END,CASE WHEN f.duplicate_scope THEN 'overlapping_deliverables' END,CASE WHEN f.custom_scope OR f.starting_scope THEN 'scope_and_price_confirmation' END,CASE WHEN p_care_requested THEN 'care_consent_required' END,CASE WHEN f.checkin THEN 'check_in_consent_required' END],NULL)))
   INTO result FROM flags f;
-  RETURN result;
+  IF result->>'setup_estimate_cents' IS NULL OR result->>'setup_is_starting'='true' THEN
+    RETURN result||jsonb_build_object('promotion_addon_id',NULL,'promotion_discount_cents',NULL,'setup_after_promotion_cents',NULL,'promotion_pending',true);
+  END IF;
+  SELECT l INTO promo_line FROM jsonb_array_elements(result->'setup_lines') l
+  WHERE l->>'code' LIKE 'mx-addon-%' AND l->>'pricing_kind'='fixed'
+  ORDER BY (l->>'line_total_cents')::integer DESC,(l->>'code') COLLATE "C" ASC LIMIT 1;
+  promo_cents:=coalesce((promo_line->>'line_total_cents')::integer/10,0);
+  RETURN result||jsonb_build_object('promotion_addon_id',substr(promo_line->>'code',10),'promotion_discount_cents',promo_cents,'setup_after_promotion_cents',(result->>'setup_estimate_cents')::integer-promo_cents,'promotion_pending',false);
 END;
 $fn$;
 REVOKE ALL ON FUNCTION public.mx_combined_invoice_draft(text,text[],integer,boolean) FROM PUBLIC,anon,authenticated;

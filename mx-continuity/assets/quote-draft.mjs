@@ -201,7 +201,13 @@ export function planDraft({packageId,addonIds=[],websiteCount=1,careRequested=fa
   const priced=selected.filter(x=>x.kind==="fixed"||x.kind==="starting");
   const setupEstimateCents=setup===null||overlaps.length||selected.some(x=>x.kind==="custom")?null:setup+priced.reduce((sum,x)=>sum+x.cents,0);
   const monthlyEstimateCents=careRequested&&care===null?null:(careRequested?care:0)+(checkIn?1500*websiteCount:0);
-  return {packageId,selected:unique,overlaps,review,setupEstimateCents,monthlyEstimateCents,setupIsStarting:selected.some(x=>x.kind==="starting"),paymentAuthorized:false,quoteRequiresWrittenApproval:true,thirdPartyFeesExcluded:true};
+  const setupIsStarting=selected.some(x=>x.kind==="starting");
+  const promotionPending=setupEstimateCents===null||setupIsStarting;
+  const eligible=selected.filter(x=>x.kind==="fixed").sort((a,b)=>b.cents-a.cents||(a.id<b.id?-1:a.id>b.id?1:0));
+  const promotionAddonId=promotionPending?null:eligible[0]?.id??null;
+  const promotionDiscountCents=promotionPending?null:Math.floor((eligible[0]?.cents??0)/10);
+  const setupAfterPromotionCents=promotionPending?null:setupEstimateCents-promotionDiscountCents;
+  return {packageId,selected:unique,overlaps,review,setupEstimateCents,monthlyEstimateCents,setupIsStarting,promotionPending,promotionAddonId,promotionDiscountCents,setupAfterPromotionCents,paymentAuthorized:false,quoteRequiresWrittenApproval:true,thirdPartyFeesExcluded:true};
 }
 
 const packageLabels=Object.freeze({"Basic — $89 setup":"basic","Business — $199 setup":"business","Continuity — $400 setup":"continuity","Custom quote":"custom"});
@@ -226,7 +232,7 @@ const packageCodes=Object.freeze({basic:["matrix-continuity-setup-89","matrix-co
 export function verifyInvoiceDraft(options,server){
  const local=planDraft(options);
  if(!server||server.status!=="draft_only"||server.currency!=="usd"||server.payment_authorized!==false||server.third_party_fees_excluded!==true||
-    server.setup_estimate_cents!==local.setupEstimateCents||server.monthly_estimate_cents!==local.monthlyEstimateCents||server.setup_is_starting!==local.setupIsStarting||
+    server.setup_estimate_cents!==local.setupEstimateCents||server.monthly_estimate_cents!==local.monthlyEstimateCents||server.setup_is_starting!==local.setupIsStarting||server.promotion_pending!==local.promotionPending||server.promotion_addon_id!==local.promotionAddonId||server.promotion_discount_cents!==local.promotionDiscountCents||server.setup_after_promotion_cents!==local.setupAfterPromotionCents||
     !Array.isArray(server.blockers)||!["written_scope_approval_required","payment_disabled",...local.review].every(x=>server.blockers.includes(x)))return false;
  const setup=[],monthly=[];
  const make=(code,quantity,unit_cents,pricing_kind)=>({code,quantity,unit_cents,pricing_kind,line_total_cents:unit_cents===null?null:unit_cents*quantity});

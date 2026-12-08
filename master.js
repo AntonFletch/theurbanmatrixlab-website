@@ -307,6 +307,7 @@
             if(error||!verifyInvoiceDraft(current,data))throw Error("draft_mismatch");
             verifiedSelection=current;syncSave();
             verified.replaceChildren(el("p","","Server-verified itemized draft — not payable."));
+            verified.appendChild(el("p","",data.promotion_pending?"Promotion pending written scope.":"Verified promotion: "+money(data.promotion_discount_cents)+" · Setup after promotion: "+money(data.setup_after_promotion_cents)));
             for(const [label,lines] of [["One-time setup items",data.setup_lines],["Optional monthly items",data.monthly_lines]]){
               verified.appendChild(el("strong","",label));
               if(!lines.length)verified.appendChild(el("p","","None"));
@@ -320,6 +321,7 @@
           const draft=planDraft(options());
           totals.replaceChildren();
           totals.appendChild(el("p","","Setup estimate: "+(draft.setupIsStarting&&draft.setupEstimateCents!==null?"From ":"")+money(draft.setupEstimateCents)));
+          totals.appendChild(el("p","",draft.promotionPending?"10% promotion: final written quote required.":"10% promotion savings: "+money(draft.promotionDiscountCents)+" · Setup after promotion: "+money(draft.setupAfterPromotionCents)));
           totals.appendChild(el("p","","Optional monthly estimate: "+money(draft.monthlyEstimateCents)));
           for(const warning of draft.review)totals.appendChild(el("p","",warnings[warning]||"Manual review required."));
           totals.appendChild(el("p","","Provider fees excluded. Confirm package scope and included services before approving any add-on. No payment is authorized. Save a private draft only after verification."));

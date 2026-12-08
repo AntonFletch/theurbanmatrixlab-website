@@ -218,7 +218,23 @@ console.log("Owner inquiry draft parser: PASS "+parserCases+" cases");
 
 const manifestOptions={packageId:"basic",addonIds:["domain-connection","monthly-add-on-check-in"],websiteCount:2,careRequested:true};
 const fixtureLine=(code,name,quantity,unit_cents,pricing_kind)=>({code,name,quantity,unit_cents,line_total_cents:quantity*unit_cents,pricing_kind});
-const manifest={status:"draft_only",currency:"usd",payment_authorized:false,third_party_fees_excluded:true,setup_estimate_cents:12800,monthly_estimate_cents:5500,setup_is_starting:false,blockers:["written_scope_approval_required","payment_disabled","care_consent_required","check_in_consent_required"],setup_lines:[fixtureLine("matrix-continuity-setup-89","Basic",1,8900,"fixed"),fixtureLine("mx-addon-domain-connection","Domain",1,3900,"fixed")],monthly_lines:[fixtureLine("matrix-continuity-basic-25","Care",1,2500,"recurring"),fixtureLine("mx-addon-monthly-add-on-check-in","Check-in",2,1500,"recurring")]};
+const manifest={status:"draft_only",currency:"usd",payment_authorized:false,third_party_fees_excluded:true,setup_estimate_cents:12800,promotion_pending:false,promotion_addon_id:"domain-connection",promotion_discount_cents:390,setup_after_promotion_cents:12410,monthly_estimate_cents:5500,setup_is_starting:false,blockers:["written_scope_approval_required","payment_disabled","care_consent_required","check_in_consent_required"],setup_lines:[fixtureLine("matrix-continuity-setup-89","Basic",1,8900,"fixed"),fixtureLine("mx-addon-domain-connection","Domain",1,3900,"fixed")],monthly_lines:[fixtureLine("matrix-continuity-basic-25","Care",1,2500,"recurring"),fixtureLine("mx-addon-monthly-add-on-check-in","Check-in",2,1500,"recurring")]};
 assert(verifyInvoiceDraft(manifestOptions,manifest),"valid itemized manifest rejected");
 for(const tampered of [{...manifest,payment_authorized:true},{...manifest,setup_estimate_cents:1},{...manifest,monthly_estimate_cents:1},{...manifest,blockers:[]},{...manifest,setup_lines:[...manifest.setup_lines,manifest.setup_lines[0]]},{...manifest,monthly_lines:[manifest.monthly_lines[0],{...manifest.monthly_lines[1],quantity:1}]},{...manifest,status:"open"},{...manifest,currency:"eur"}])assert(!verifyInvoiceDraft(manifestOptions,tampered),"unsafe manifest accepted");
 console.log("Itemized invoice response verification: PASS (9 cases)");
+
+let promotionCases=0;
+for(const packageId of ["basic","business","continuity","custom"]){
+ const sets=[[],...ADDONS.map(a=>[a.id]),...ADDONS.flatMap((a,i)=>ADDONS.slice(i+1).map(b=>[a.id,b.id])),ADDONS.map(a=>a.id),["domain-connection","domain-connection"]];
+ for(const addonIds of sets){
+  const draft=planDraft({packageId,addonIds,websiteCount:2,careRequested:true});
+  const candidates=ADDONS.filter(a=>addonIds.includes(a.id)&&a.kind==="fixed").sort((a,b)=>b.cents-a.cents||(a.id<b.id?-1:a.id>b.id?1:0));
+  const manual=packageId==="custom"||draft.overlaps.length>0||ADDONS.some(a=>addonIds.includes(a.id)&&["starting","custom"].includes(a.kind));
+  const discount=manual?null:Math.floor((candidates[0]?.cents??0)/10);
+  assert(draft.promotionPending===manual&&draft.promotionAddonId===(manual?null:candidates[0]?.id??null)&&draft.promotionDiscountCents===discount&&draft.setupAfterPromotionCents===(manual?null:draft.setupEstimateCents-discount),"promotion mismatch");
+  promotionCases++;
+ }
+}
+assert(!verifyInvoiceDraft(manifestOptions,{...manifest,promotion_discount_cents:391}),"tampered promotion accepted");
+assert(!verifyInvoiceDraft(manifestOptions,{...manifest,setup_after_promotion_cents:1}),"tampered discounted total accepted");
+console.log("Highest eligible add-on promotion: PASS "+promotionCases+" combinations and two manifest tamper tests");
