@@ -105,23 +105,19 @@ Deno.serve(withSupabase({ auth: "user" }, async (req, ctx) => {
   // persist the token or expose the secret; retries of saved IDs short-circuit above.
   const token = clean(body.turnstile_token);
   if (token.length < 5 || token.length > 2048) return reply({ error: "bot_check_required" }, 400);
-  const turnstileSecret = Deno.env.get("MX_TURNSTILE_SECRET");
-  if (!turnstileSecret) return reply({ error: "intake_paused" }, 503);
-  let verification: { success?: boolean; hostname?: string; action?: string } | null = null;
+  // Use the same configured widget secret and form encoding that passed live support QA.
+  const turnstileSecret = Deno.env.get("TURNSTILE_SECRET_KEY");
+  if (!turnstileSecret) return reply({ error: "bot_protection_not_configured" }, 503);
+  let verification: { success?: boolean; hostname?: string; action?: string; "error-codes"?: string[] } | null = null;
   try {
-    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST", redirect: "error",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        secret: turnstileSecret,
-        response: token,
-        idempotency_key: requestId
-      }),
-      signal: AbortSignal.timeout(8000)
-    });
-    if (!response.ok) return reply({ error: "bot_check_unavailable" }, 503);
-    verification = await response.json();
-  } catch {
+    const b=new URLSearchParams({secret:turnstileSecret,response:token});
+    if(ip&&ip!=="unknown")b.set("remoteip",ip);
+    const response=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:b});
+    if(!response.ok){console.warn("qa_inquiry: verification HTTP "+response.status);return reply({error:"bot_check_unavailable"},503);}
+    verification=await response.json();
+    if(verification?.success!==true)console.warn("qa_inquiry: verification refused",Array.isArray(verification?.["error-codes"])?verification["error-codes"].filter(x=>/^[a-z-]{1,64}$/.test(x)):[]);
+  } catch(error) {
+    console.warn("qa_inquiry: verification request failed",error instanceof Error?error.name:"unknown");
     return reply({ error: "bot_check_unavailable" }, 503);
   }
   if (verification?.success !== true ||
