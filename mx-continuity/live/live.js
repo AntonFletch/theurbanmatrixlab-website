@@ -3,9 +3,10 @@
   const SUPABASE_URL = "https://xdaxbueyftyljsrhabpx.supabase.co";
   const KEY = "sb_publishable_eZ5ydFnC0SESdeT9Up_-0A_Mez9ljvZ";
   const $ = id => document.getElementById(id);
-  const db = window.supabase?.createClient(SUPABASE_URL, KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  let db;
+  async function initClient(){const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2.118.0");db=createClient(SUPABASE_URL, KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}
   const state={user:null,owner:false,audience:"client",rooms:[],room:null,busy:false};
-  let poll=null,noticeTimeout=null,accessLoad=null,recoveryMode=false;
+  let poll=null,noticeTimeout=null,accessLoad=null,recoveryMode=false,roomLoad=null,accessGeneration=0,loadedUser=null;
   const temporaryError=err=>/abort|network|fetch|timeout|connection/i.test(String(err?.message||err||""));
   async function retrySecureRequest(makeRequest){
     let lastError;
@@ -27,7 +28,7 @@
     const promise=setUser(user);
     const entry={id:user?.id||null,promise};
     accessLoad=entry;
-    promise.finally(()=>{if(accessLoad===entry)accessLoad=null;});
+    const clear=()=>{if(accessLoad===entry)accessLoad=null;};promise.then(clear,clear);
     return promise;
   }
   const label={client:"Client",employee:"Employee",guest:"Guest"};
@@ -101,13 +102,23 @@
     $("join-video").disabled=false;
     $("join-video").textContent="Join video meeting";
   }
-  async function refresh(preserve=true){
-    if(!state.user||state.busy)return;
+  function refresh(preserve=true){
+    if(!state.user)return Promise.resolve(false);
+    const generation=accessGeneration;
+    if(roomLoad?.generation===generation)return roomLoad.promise;
+    const promise=readRooms(preserve,generation);
+    const entry={generation,promise};roomLoad=entry;
+    const clear=()=>{if(roomLoad===entry)roomLoad=null;};promise.then(clear,clear);
+    return promise;
+  }
+  async function readRooms(preserve,generation){
     state.busy=true;
     try{
       const {data}=await retrySecureRequest(()=>db.from("mx_live_rooms").select("id,audience,title,starts_at,ends_at,status,created_at")
         .order("starts_at",{ascending:false}).limit(150));
+      if(generation!==accessGeneration)return false;
       state.rooms=data||[];
+      $("notice").hidden=true;
       const wanted=preserve?state.room?.id:null;
       const previous=state.room;
       state.room=state.rooms.find(r=>r.id===wanted)||roomsForGroup()[0]||null;
@@ -122,10 +133,12 @@
       }
       return true;
     }catch(err){
-      notify("Unable to load private rooms. Tap Refresh to retry: "+(err.message||err));
+      if(generation!==accessGeneration)return false;
+      $("room-count").textContent="Unavailable";
+      notify("Unable to load private rooms. Tap Refresh to retry.");
       $("room-list").replaceChildren(node("p","muted","Connection interrupted. Tap Refresh above to retry."));
       return false;
-    }finally{state.busy=false;}
+    }finally{if(generation===accessGeneration)state.busy=false;}
   }
   async function loadMessages(){
     const r=state.room,root=$("messages");
@@ -265,34 +278,40 @@
   }
   async function setUser(user){
     const previous=state.user?.id;
+    const generation=++accessGeneration;loadedUser=null;roomLoad=null;state.busy=false;
     state.user=user;clearInterval(poll);poll=null;
     setSignInMode(!!user);
-    if(!user){state.owner=false;state.room=null;state.rooms=[];$("owner-tools").hidden=true;return;}
-    if(previous!==user.id){state.owner=false;state.room=null;state.rooms=[];$("owner-tools").hidden=true;}
+    if(!user){state.owner=false;state.room=null;state.rooms=[];$("owner-tools").hidden=true;setGroup("client");return;}
+    if(previous!==user.id){state.owner=false;state.room=null;state.rooms=[];$("owner-tools").hidden=true;setGroup("client");}
+    $("room-count").textContent="Checking…";
+    $("room-list").replaceChildren(node("p","muted","Checking authorized rooms…"));
     try{
       const {data}=await retrySecureRequest(()=>db.from("veil_memberships")
         .select("role,active").eq("user_id",user.id).maybeSingle());
-      if(state.user?.id!==user.id)return;
+      if(generation!==accessGeneration||state.user?.id!==user.id)return;
       state.owner=!!(data?.active&&data.role==="origin");
       $("owner-tools").hidden=!state.owner;
       const loaded=await refresh(false);
       if(!loaded)throw Error("Room list could not be loaded.");
-      if(state.user?.id!==user.id)return;
+      if(generation!==accessGeneration||state.user?.id!==user.id)return;
       // Open the first authorized group for guests rather than leaving them on an empty Client tab.
       if(!state.owner && !state.rooms.some(r=>r.audience===state.audience)){
         const first=state.rooms.find(r=>r.audience==="guest")||state.rooms[0];
         if(first)setGroup(first.audience);
       }
+      loadedUser=user.id;
       poll=setInterval(async()=>{if(state.user&&!state.busy){await refresh();}},12000);
     }catch(err){
-      if(state.user?.id!==user.id)return;
-      $("owner-tools").hidden=true;
+      if(generation!==accessGeneration||state.user?.id!==user.id)return;
+      state.owner=false;$("owner-tools").hidden=true;
+      $("room-count").textContent="Unavailable";
       $("room-list").replaceChildren(node("p","muted","Private rooms did not load. Tap Refresh to try again."));
       notify("Your sign-in worked, but room loading was interrupted. Tap Refresh to retry.");
     }
   }
   async function start(){
-    if(!db){$("signin").querySelector("p").textContent="Secure sign-in could not load. Refresh this page, or try disabling Brave Shields for this website.";return;}
+    window.__mxLiveReady=true;
+    try{await initClient();}catch{$("signin").querySelector("p").textContent="Secure sign-in could not load. Refresh this page and try again.";return;}
     document.querySelectorAll("[data-audience]").forEach(b=>b.addEventListener("click",()=>setGroup(b.dataset.audience)));
     $("reload").addEventListener("click",async()=>{
       const btn=$("reload");if(btn.disabled)return;
@@ -300,10 +319,10 @@
       try{
         if(state.user)await loadAccess(state.user);
         else{
-          const {data}=await db.auth.getSession();
-          await loadAccess(data.session?.user||null);
+          const {data,error}=await db.auth.getUser();
+          if(error)throw error;await loadAccess(data?.user||null);
         }
-      }finally{btn.disabled=false;btn.textContent="Refresh";}
+      }catch{notify("Session verification interrupted. Please sign in again.");}finally{btn.disabled=false;btn.textContent="Refresh";}
     });
     $("join-video").addEventListener("click",joinVideo);
     $("message-form").addEventListener("submit",sendMessage);
@@ -345,6 +364,7 @@
             : "Sign-in failed: "+reason,true);
         }else if(data?.session){
           signFeedback("Signed in. Loading your approved rooms…");
+          await loadAccess(data.user);
         }else{
           signFeedback("Sign-in was not completed. Try Send sign-in link.",true);
         }
@@ -432,9 +452,9 @@
         setSignInMode(true);
         return;
       }
-      if(event==="SIGNED_OUT")recoveryMode=false;
-      if(["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT"].includes(event) && !recoveryMode){
-        setTimeout(()=>loadAccess(session?.user||null),0);
+      if(event==="SIGNED_OUT"){recoveryMode=false;loadAccess(null).catch(()=>{});return;}
+      if(event==="SIGNED_IN"&&!recoveryMode&&session?.user?.id){
+        setTimeout(async()=>{try{const {data,error}=await db.auth.getUser();if(!error&&data?.user?.id===session.user.id&&loadedUser!==data.user.id)await loadAccess(data.user);}catch{}},0);
       }
     });
     // Direct recovery URL uses Supabase TokenHash verification. It does not rely on
@@ -464,11 +484,10 @@
     }
     try{
       const {data,error}=await db.auth.getUser();
-      if(error&&error.name!=="AuthSessionMissingError")notify("Session check interrupted. Tap Refresh if needed.");
+      if(error&&error.name!=="AuthSessionMissingError")throw error;
       await loadAccess(data?.user||null);
     }catch(err){
-      const {data}=await db.auth.getSession();
-      await loadAccess(data?.session?.user||null);
+      await loadAccess(null);notify("Session verification interrupted. Sign in again to retry.");
     }
   }
   start().catch(err=>notify("Private room setup failed: "+err.message));
