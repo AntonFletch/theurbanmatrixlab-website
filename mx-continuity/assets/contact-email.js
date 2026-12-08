@@ -17,8 +17,9 @@
       supabaseBase = parsed.origin;
     }
   } catch {}
+  const qaMode=new URLSearchParams(location.search).get("qa")==="1";
   const intakeReady =
-    config?.enabled === true &&
+    (config?.enabled === true || qaMode) &&
     config.allowedOrigin === location.origin &&
     supabaseBase === expectedSupabaseOrigin &&
     typeof config.publishableKey === "string" &&
@@ -48,8 +49,22 @@
     return;
   }
 
-  const API = supabaseBase + "/functions/v1/mx-project-inquiry";
+  const API = supabaseBase + (qaMode ? "/functions/v1/mx-qa-inquiry" : "/functions/v1/mx-project-inquiry");
   const PUBLIC_KEY = config.publishableKey;
+  if(qaMode){
+    form.elements.contact_name.value="MX Continuity QA";form.elements.contact_name.readOnly=true;
+    form.elements.email.value="qa-client-02@example.com";form.elements.email.readOnly=true;
+    form.elements.business_name.value="SANDBOX QA ONLY — MX Continuity";form.elements.business_name.readOnly=true;
+    form.elements.description.value="Controlled project inquiry test. No real customer order or charge.";
+  }
+  async function authorization(){
+    if(!qaMode)return PUBLIC_KEY;
+    const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2.118.0");
+    const db=createClient(supabaseBase,PUBLIC_KEY);
+    const {data,error}=await db.auth.getSession();
+    if(error||!data.session?.access_token||data.session.user?.id!=="911c5136-591f-4493-b6c5-9a1d37d25a13")throw Error("Sign in to the dedicated QA customer account first, in this same browser.");
+    return data.session.access_token;
+  }
   // The prelaunch-disabled page never loads Turnstile or accepts submissions.
   // Once explicitly activated, require a solved widget and server validation.
   button.disabled = true;
@@ -76,7 +91,7 @@
       });
       button.disabled = false;
       button.textContent = "Submit project inquiry";
-      notify("Complete the security check before submitting your inquiry.");
+      notify(qaMode?"QA TEST ONLY — complete the security check. No real customer order or email will be created.":"Complete the security check before submitting your inquiry.");
     } catch {
       notify("Unable to initialize the security check. Please try again later.");
     }
@@ -134,6 +149,7 @@
     button.disabled = true;
     notify("Saving your project inquiry securely…");
     try {
+      const authToken=await authorization();
       const response = await fetch(API, {
         method: "POST",
         mode: "cors",
@@ -142,14 +158,14 @@
         headers: {
           "Content-Type": "application/json",
           "apikey": PUBLIC_KEY,
-          "Authorization": "Bearer " + PUBLIC_KEY
+          "Authorization": "Bearer " + authToken
         },
         body: JSON.stringify(payload)
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.ok !== true ||
-          !/^[0-9a-f-]{36}$/i.test(result.inquiry_id || "")) {
-        throw new Error(response.status === 429 ? "Too many requests; try again later." :
+          !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result.inquiry_id || "")) {
+        throw new Error(response.status === 429 ? "Too many requests; try again later." : qaMode && /^[a-z_]{1,64}$/.test(result.error||"") ? "QA inquiry not confirmed ("+result.error+")." :
           "The system could not confirm saving your inquiry. Nothing has been marked as received.");
       }
       completed = true;
@@ -158,7 +174,7 @@
         result.inquiry_id.slice(0, 8) + ". No email app or second send is needed. " +
         "The MX Continuity team will reply to the email you provided.");
       try {
-        sessionStorage.setItem("mx.confirmed-submission",JSON.stringify({kind:"inquiry",ref:result.inquiry_id,at:Date.now()}));
+        sessionStorage.setItem("mx.confirmed-submission",JSON.stringify({kind:"inquiry",ref:result.inquiry_id,at:Date.now(),...(qaMode?{qa:true}:{})}));
         location.href="submission-status.html";
       } catch { /* Keep the confirmed reference visible if storage is unavailable. */ }
     } catch (error) {
