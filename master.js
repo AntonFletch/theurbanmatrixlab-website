@@ -256,15 +256,56 @@
         verifyButton.type="button";
         const verified=el("div","");verified.setAttribute("aria-live","polite");
         panel.appendChild(verifyButton);panel.appendChild(verified);
-        let revision=0;
+        const saveButton=el("button","button subtle","Save nonpayable draft");
+        saveButton.type="button";saveButton.disabled=true;
+        const historyButton=el("button","button subtle","Saved drafts");historyButton.type="button";
+        const saveStatus=el("p","","");saveStatus.setAttribute("aria-live","polite");
+        const savedList=el("div","");savedList.setAttribute("aria-live","polite");
+        panel.appendChild(saveButton);panel.appendChild(historyButton);panel.appendChild(saveStatus);panel.appendChild(savedList);
+        let revision=0,verifiedSelection=null,saving=false;
+        const requestIds=new Map(),savedKeys=new Set();
         const options=()=>({packageId:initial.packageId,addonIds:[...selected],websiteCount:Number(count.value),careRequested:care.checked});
+        const keyFor=o=>JSON.stringify({...o,addonIds:[...o.addonIds].sort()});
+        const syncSave=()=>{saveButton.disabled=saving||!verifiedSelection||savedKeys.has(keyFor(verifiedSelection));};
+        const reloadDrafts=async()=>{
+          historyButton.disabled=true;savedList.replaceChildren(el("p","","Loading saved drafts…"));
+          try{
+            const {data,error}=await client.rpc("mx_list_invoice_drafts",{p_inquiry_id:inquiry.id});
+            if(error||!Array.isArray(data))throw Error("read_failed");
+            savedList.replaceChildren();
+            if(!data.length)savedList.appendChild(el("p","","No saved drafts for this inquiry."));
+            for(const row of data){
+              if(row.inquiry_id!==inquiry.id||row.manifest?.status!=="draft_only"||row.manifest?.payment_authorized!==false)throw Error("invalid_draft_record");
+              savedList.appendChild(el("p","",(row.is_test?"TEST · ":"")+fmtDate(row.created_at)+" · "+row.id+" · Setup "+money(row.manifest.setup_estimate_cents)+" · Monthly "+money(row.manifest.monthly_estimate_cents)+" · Not payable"));
+            }
+          }catch{savedList.replaceChildren(el("p","","Saved drafts unavailable. Retry to refresh."));}
+          finally{historyButton.disabled=false;}
+        };
+        historyButton.addEventListener("click",reloadDrafts);
+        saveButton.addEventListener("click",async()=>{
+          if(saveButton.disabled||!verifiedSelection||saving)return;
+          const snapshot=verifiedSelection, key=keyFor(snapshot);
+          if(!requestIds.has(key))requestIds.set(key,crypto.randomUUID());
+          saving=true;syncSave();saveStatus.textContent="Saving a private nonpayable draft…";
+          try{
+            const {data,error}=await client.rpc("mx_save_invoice_draft",{p_request_id:requestIds.get(key),p_inquiry_id:inquiry.id,p_package:snapshot.packageId,p_addons:snapshot.addonIds,p_website_count:snapshot.websiteCount,p_care_requested:snapshot.careRequested});
+            if(error)throw Error("save_failed");
+            if(!data?.id||data.inquiry_id!==inquiry.id||data.is_test!==Boolean(inquiry.is_test)||!verifyInvoiceDraft(snapshot,data.manifest)){
+              saveStatus.textContent="A save was returned but its verification failed. Review saved drafts before retrying; do not bill.";return;
+            }
+            savedKeys.add(key);saveStatus.textContent="Nonpayable draft saved · "+data.id;await reloadDrafts();
+          }catch{saveStatus.textContent="Save not confirmed. Retry the same selection to recover the existing request.";}
+          finally{saving=false;syncSave();}
+        });
         verifyButton.addEventListener("click",async()=>{
           const ownRevision=++revision, current=options();
+          verifiedSelection=null;syncSave();
           verified.replaceChildren(el("p","","Checking database pricing…"));verifyButton.disabled=true;
           try{
             const {data,error}=await client.rpc("mx_combined_invoice_draft",{p_package:current.packageId,p_addons:current.addonIds,p_website_count:current.websiteCount,p_care_requested:current.careRequested});
             if(ownRevision!==revision)return;
             if(error||!verifyInvoiceDraft(current,data))throw Error("draft_mismatch");
+            verifiedSelection=current;syncSave();
             verified.replaceChildren(el("p","","Server-verified itemized draft — not payable."));
             for(const [label,lines] of [["One-time setup items",data.setup_lines],["Optional monthly items",data.monthly_lines]]){
               verified.appendChild(el("strong","",label));
@@ -275,13 +316,13 @@
           finally{if(ownRevision===revision)verifyButton.disabled=false;}
         });
         function render(){
-          revision++;verified.replaceChildren();verifyButton.disabled=false;
+          revision++;verifiedSelection=null;syncSave();verified.replaceChildren();verifyButton.disabled=false;
           const draft=planDraft(options());
           totals.replaceChildren();
           totals.appendChild(el("p","","Setup estimate: "+(draft.setupIsStarting&&draft.setupEstimateCents!==null?"From ":"")+money(draft.setupEstimateCents)));
           totals.appendChild(el("p","","Optional monthly estimate: "+money(draft.monthlyEstimateCents)));
           for(const warning of draft.review)totals.appendChild(el("p","",warnings[warning]||"Manual review required."));
-          totals.appendChild(el("p","","Provider fees excluded. Confirm package scope and included services before approving any add-on. Nothing is authorized or saved."));
+          totals.appendChild(el("p","","Provider fees excluded. Confirm package scope and included services before approving any add-on. No payment is authorized. Save a private draft only after verification."));
         }
         care.addEventListener("change",render);count.addEventListener("change",render);
         render();initialized=true;panel.hidden=false;button.setAttribute("aria-expanded","true");status.textContent="";
