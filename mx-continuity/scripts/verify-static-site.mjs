@@ -153,7 +153,7 @@ for(const file of htmls){
   if(!url||/^(?:https?:|mailto:|tel:|data:|javascript:|#)/i.test(url))continue;
   const rel=url.split(/[?#]/)[0];
   if(!rel)continue;
-  const resolved=path.resolve(root,path.dirname(file),rel);
+  const resolved=rel.startsWith('/mx-continuity/')?path.resolve(root,rel.slice('/mx-continuity/'.length)):path.resolve(root,path.dirname(file),rel);
   check(resolved===root||resolved.startsWith(root+path.sep),"reference outside project: "+file+" "+rel);
   check(fs.existsSync(resolved),"broken local reference: "+file+" -> "+rel);
   references++;
