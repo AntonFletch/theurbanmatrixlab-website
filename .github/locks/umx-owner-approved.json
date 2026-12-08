@@ -6,15 +6,15 @@
   "owner_entry": "/master.html",
   "customer_and_team_workspace": "/mx-continuity/app/ (functional client access; visual approval pending)",
   "files": {
-    "master.html": "e8d0f97c950ee2cb2648f6e8b1af8f426451e92b",
+    "master.html": "9965e7e746fe73a1b75220939ec700660f682045",
     "master.css": "5618adb1a0b5abed356fafafc66bc46e63f6d8cf",
-    "master.js": "b12e3282302d0328fce64c9b22b3777444b9837f",
-    "login.html": "c0599f55b808f40dfefc53dfa2acf3395f970497",
+    "master.js": "b26296873470191394848249b24177bb262f38f6",
+    "login.html": "41485280a1851dd019f0507947311c58e41c763f",
     "assets/umx-header-logo.png": "d19f50b4b0e6c4922e81c79139d140d5f44f30bf",
     "favicon.svg": "244a405da3af1e0922d8b28a4eee0515ab5074f3",
     "mx-continuity/app/index.html": "e4e246c6c00e634fcdbdb37afde592149cb0e421",
     "mx-continuity/app/client-access.mjs": "c6eff6e6b80ab24365b8db22b419fafc282b2fe7"
   },
   "rule": "Only these approved files define the active owner design. Mobile and desktop use the same responsive source. Do not restore obsolete designs or routes. Changes require explicit owner approval and a reviewed lock update. Historical records are retained for recovery only.",
-  "latest_authorized_change": "Correct owner-account navigation from payment status and client portal; no visual or pricing changes. Client records remain membership scoped."
+  "latest_authorized_change": "Fix owner authentication loop and hidden sign-in forms only. Existing dashboard markup, styles, information, access checks and public pages preserved."
 }

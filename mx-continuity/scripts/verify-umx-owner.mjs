@@ -59,3 +59,7 @@ console.log("Owner ticket status confirmation QA PASS");
 
 check(login.includes("if(ownerRequested())throw"),"owner-only link must never redirect customer to a different dashboard");
 check(lock.files["mx-continuity/app/index.html"],"client access route must have a reviewed fingerprint");
+
+check(dashboard.includes("reauth=1&next=")&&login.includes("params.get('reauth')!=='1'"),"failed session must require explicit reauthentication");
+check(login.includes("[hidden]{display:none!important}"),"inactive login forms must stay hidden");
+check(dashboard.includes("@supabase/supabase-js@2.118.0")&&!master.includes("@supabase/supabase-js@2.95.0"),"owner auth SDK version mismatch");

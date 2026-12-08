@@ -5,9 +5,11 @@
   const API_URL = "https://xdaxbueyftyljsrhabpx.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_eZ5ydFnC0SESdeT9Up_-0A_Mez9ljvZ";
   const $ = id => document.getElementById(id);
-  const client = window.supabase && window.supabase.createClient(API_URL, PUBLISHABLE_KEY, {
-    auth: {persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}
-  });
+  let client;
+  async function initClient(){
+    const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2.118.0");
+    client=createClient(API_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  }
   let owner = null;
   let db = {};
   let failures = {};
@@ -398,23 +400,41 @@
     text("last-refresh","Refreshed "+fmtDate(new Date().toISOString()));
     btn.disabled=false;
   }
-  async function authorize() {
-    if(!client)throw new Error("The secure login library could not load. Reload the page.");
-    const {data,error}=await client.auth.getUser();
-    if(error||!data||!data.user)throw new Error("Sign in through UMX Access to continue.");
-    const user=data.user;
-    const [p,m]=await Promise.all([
-      client.from("profiles").select('id,role,"Full_Name","Email"').eq("id",user.id).maybeSingle(),
-      client.from("veil_memberships").select("user_id,role,active").eq("user_id",user.id).maybeSingle()
-    ]);
-    if(p.error||m.error)throw new Error("Owner permissions could not be verified. Sign in again or check your account.");
-    const role=String(p.data&&p.data.role||"").toLowerCase();
-    const membership=String(m.data&&m.data.role||"").toLowerCase();
-    if(!["owner","admin"].includes(role) || membership!=="origin" || m.data.active!==true)throw new Error("This workspace requires the UMX owner account. Staff and client workspaces are separate.");
-    owner={user,profile:p.data,member:m.data};
+  async function authorize(){
+    if(!client)throw new Error("Secure login could not load. Reload this page.");
+    let verified;
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        const {data,error}=await client.auth.getUser();
+        if(error)throw error;
+        if(!data?.user)throw Error("Sign in through UMX Access to continue.");
+        const {data:{session},error:sessionError}=await client.auth.getSession();
+        if(sessionError)throw sessionError;
+        if(!session?.access_token||session.user?.id!==data.user.id)throw Error("Your session could not be verified. Sign in again.");
+        verified={user:data.user,token:session.access_token};break;
+      }catch(err){
+        if(attempt===0&&/abort|lock|timeout/i.test(String(err?.message||err)))continue;
+        throw err;
+      }
+    }
+    if(!verified)throw Error("Your session could not be verified.");
+    const {user,token}=verified;
+    const read=async(table,query)=>{
+      const response=await fetch(API_URL+"/rest/v1/"+table+"?"+query,{headers:{apikey:PUBLISHABLE_KEY,Authorization:"Bearer "+token,Accept:"application/json"},cache:"no-store"});
+      if(!response.ok)throw Error("Owner permissions could not be verified. Sign in again.");
+      const data=await response.json();
+      if(!Array.isArray(data)||data.length!==1)throw Error("This workspace requires the UMX owner account. Staff and client workspaces are separate.");
+      return data[0];
+    };
+    const id=encodeURIComponent(user.id);
+    const p=await read("profiles",'select=id,role,%22Full_Name%22,%22Email%22&id=eq.'+id);
+    const m=await read("veil_memberships","select=user_id,role,active&user_id=eq."+id);
+    if(p.id!==user.id||m.user_id!==user.id||!["owner","admin"].includes(String(p.role).toLowerCase())||m.role!=="origin"||m.active!==true)throw Error("This workspace requires the UMX owner account. Staff and client workspaces are separate.");
+    owner={user,profile:p,member:m};
   }
   async function init() {
     try {
+      await initClient();
       await authorize();
       $("gate").hidden=true;$("app").hidden=false;
       text("today",new Date().toLocaleDateString("en-US",{timeZone:"America/Denver",weekday:"long",month:"long",day:"numeric",year:"numeric"}));
@@ -446,9 +466,9 @@
       setInterval(()=>{if(!document.hidden && owner && active!=="customers" && active!=="ticket-confirmation")loadAll();},120000);
     }catch(err){
       $("gate").hidden=false;$("app").hidden=true;
-      text("gate-message",err.message||"Unable to verify owner access.");
+      text("gate-message",/abort|lock|timeout/i.test(String(err?.message||err))?"Session verification was interrupted. Sign in again to retry.":err.message||"Unable to verify owner access.");
       const next=window.location.pathname+window.location.search+window.location.hash;
-      $("gate-login").href="/login.html?next="+encodeURIComponent(next);
+      $("gate-login").href="/login.html?reauth=1&next="+encodeURIComponent(next);
       $("gate-login").hidden=false;
     }
   }
