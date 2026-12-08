@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#110d19">
 <title>Company Calendar | MX Continuity</title>
 <link rel="icon" type="image/svg+xml" href="../assets/mx-favicon.svg">
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
+
 <style>
 :root{color-scheme:dark;--bg:#0e0a14;--panel:#171321;--panel2:#211a2c;--gold:#e4bd83;--muted:#b2a8bd;--line:#3b3048;--text:#f7f2fa}
 *{box-sizing:border-box}html{min-height:100%;background:#0e0a14}body{min-height:100vh;margin:0;background:radial-gradient(circle at 12% -12%,#382342 0,transparent 35%),var(--bg);background-repeat:no-repeat;color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}
@@ -75,15 +75,16 @@ footer{margin:28px 0;color:var(--muted);font-size:.8rem}
 <footer>MX Continuity · Private company calendar · The Urban Matrix Lab LLC · <a href="../privacy.html">Privacy</a></footer>
 </section>
 </main>
-<script>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2.118.0";
 "use strict";
 (() => {
   const url="https://xdaxbueyftyljsrhabpx.supabase.co";
   const key="sb_publishable_eZ5ydFnC0SESdeT9Up_-0A_Mez9ljvZ";
   const $=id=>document.getElementById(id);
   const zone="America/Denver";
-  const todayISO=()=>new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  const dateKey=iso=>new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso));
+  const dateKey=iso=>{const parts=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(iso)).map(x=>[x.type,x.value]));return parts.year+"-"+parts.month+"-"+parts.day;};
+  const todayISO=()=>dateKey(Date.now());
   const fmtDate=iso=>new Intl.DateTimeFormat("en-US",{timeZone:zone,month:"short",day:"numeric",year:"numeric"}).format(new Date(iso));
   const fmtTime=iso=>new Intl.DateTimeFormat("en-US",{timeZone:zone,hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(iso));
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n};
@@ -212,30 +213,43 @@ footer{margin:28px 0;color:var(--muted);font-size:.8rem}
     }catch(err){notice("Unable to save event: "+(err.message||String(err)));}
     finally{$("save").disabled=false;}
   }
-  async function access(user){
-    if(!user){staff=false;owner=false;show("workspace",false);show("denied",false);show("gate",true);return;}
-    const r=await db.from("veil_memberships").select("role,active").eq("user_id",user.id).maybeSingle();
-    if(r.error){notice("Unable to check calendar permissions.");return;}
-    const roles={origin:6,council:5,architect:4,operator:3,member:2,guest:1};
-    const rank=r.data?.active?(roles[r.data.role]||0):0;
+  let accessGeneration=0;
+  async function access(){
+    const generation=++accessGeneration;
+    staff=false;owner=false;events=[];rooms=[];show("workspace",false);show("owner",false);show("quick-add",false);show("denied",false);show("gate",true);clearNotice();
+    const {data:{user},error:authError}=await db.auth.getUser();
+    if(generation!==accessGeneration)return;
+    if(authError||!user)return;
+    const {data:{session},error:sessionError}=await db.auth.getSession();
+    if(generation!==accessGeneration)return;
+    if(sessionError||!session?.access_token||session.user?.id!==user.id){notice("Your session could not be verified. Sign in again.");return;}
+    let memberships;
+    try{
+      const response=await fetch(url+"/rest/v1/veil_memberships?select=role,active&user_id=eq."+encodeURIComponent(user.id),{headers:{apikey:key,Authorization:"Bearer "+session.access_token,Accept:"application/json"},cache:"no-store"});
+      if(!response.ok)throw Error("permission request "+response.status);
+      memberships=await response.json();
+      if(!Array.isArray(memberships)||memberships.length>1)throw Error("membership response invalid");
+    }catch{if(generation===accessGeneration)notice("Unable to verify calendar permissions. Please sign in again.");return;}
+    if(generation!==accessGeneration)return;
+    const m=memberships[0],roles={origin:6,council:5,architect:4,operator:3,member:2,guest:1};
+    const rank=m?.active===true?(roles[m.role]||0):0;
     staff=rank>=3;owner=rank>=6;
     show("gate",false);show("denied",!staff);show("workspace",staff);show("owner",owner);show("quick-add",owner);
-    if(staff){selected=todayISO();month=monthStart(selected);await reload()}
+    if(staff){selected=todayISO();month=monthStart(selected);await reload();}
   }
   async function start(){
     ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>$("weekdays").append(make("div","weekday",d)));
     selected=todayISO();month=monthStart(selected);
-    if(!window.supabase?.createClient){notice("Secure calendar sign-in could not load. Refresh the page.");return;}
-    db=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    db=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     $("signin-form").addEventListener("submit",async e=>{
       e.preventDefault();const b=$("signin-form").querySelector("button");b.disabled=true;
       try{
         const r=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-        if(r.error)throw r.error;$("password").value="";await access(r.data.user);
+        if(r.error)throw r.error;$("password").value="";await access();
       }catch(err){notice("Sign-in failed: "+(err.message||String(err)));}
       finally{b.disabled=false;}
     });
-    const signout=async()=>{await db.auth.signOut();await access(null)};
+    const signout=async()=>{++accessGeneration;staff=false;owner=false;events=[];rooms=[];show("workspace",false);show("denied",false);show("gate",true);await db.auth.signOut();await access();};
     $("signout").addEventListener("click",signout);
     $("denied-signout").addEventListener("click",signout);
     $("refresh").addEventListener("click",reload);
@@ -244,8 +258,8 @@ footer{margin:28px 0;color:var(--muted);font-size:.8rem}
     $("today").addEventListener("click",()=>{selected=todayISO();month=monthStart(selected);render()});
     $("add").addEventListener("click",()=>edit(null));$("quick-add").addEventListener("click",()=>edit(null));$("cancel").addEventListener("click",()=>show("editor",false));
     $("editor").addEventListener("submit",save);
-    db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")setTimeout(()=>access(null),0);if(event==="SIGNED_IN")setTimeout(()=>access(session?.user||null),0)});
-    const r=await db.auth.getUser();await access(r.data?.user||null);
+    db.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT"){++accessGeneration;staff=false;owner=false;events=[];rooms=[];show("workspace",false);show("denied",false);show("gate",true);}});
+    await access();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>start().catch(e=>notice("Calendar unavailable: "+e.message)),{once:true});
   else start().catch(e=>notice("Calendar unavailable: "+e.message));

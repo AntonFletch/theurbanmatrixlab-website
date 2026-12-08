@@ -13,8 +13,7 @@
 <p id="payment-reference" role="status"></p><button id="payment-refresh" class="button button-gold" hidden>Check payment status</button></article></main><script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.118.0";
 const invoice="e736a4b8-6422-4ac6-a929-e563cb93212d";
-let saved;try{saved=sessionStorage.getItem("mx.qa-invoice");}catch{}
-if(saved===invoice){
+{
  const db=createClient("https://xdaxbueyftyljsrhabpx.supabase.co","sb_publishable_eZ5ydFnC0SESdeT9Up_-0A_Mez9ljvZ");
  const heading=document.getElementById("payment-heading"),detail=document.getElementById("payment-detail"),ref=document.getElementById("payment-reference"),refresh=document.getElementById("payment-refresh"),cancelNote=document.getElementById("payment-cancel-note");
  async function check(){
@@ -23,7 +22,7 @@ if(saved===invoice){
   refresh.hidden=false;cancelNote.hidden=false;heading.style.color="";
   if(readError||!row||row.invoice_no!=="QA-MXC-20261207-PORTAL-BASIC"||row.amount_cents!==8900||row.currency!=="usd"){ref.textContent="Payment status could not be confirmed.";return;}
   if(row.status==="paid"&&row.paid_at){heading.textContent="✓ Sandbox payment successful";heading.style.color="#70ce95";detail.textContent="The test payment has been recorded. No real money was charged.";ref.textContent="Confirmation: "+row.invoice_no+" · $89.00 USD";refresh.hidden=true;cancelNote.hidden=true;}
-  else if(row.status==="refunded"){heading.textContent="Sandbox payment refunded";detail.textContent="The recorded test invoice has been refunded.";ref.textContent=row.invoice_no;cancelNote.hidden=true;refresh.hidden=true;}
+  else if(row.status==="refunded"){heading.textContent="✓ Sandbox payment refunded";heading.style.color="#70ce95";detail.textContent="The full $89 test payment has been refunded. No real money was charged.";ref.textContent="Confirmation: "+row.invoice_no+" · $89.00 USD";cancelNote.hidden=true;refresh.hidden=true;}
   else{heading.textContent="Payment not yet confirmed";detail.textContent="The invoice is "+row.status+". Check the recorded status before trying again.";ref.textContent=row.invoice_no;}
  }
  refresh.addEventListener("click",check);await check();
