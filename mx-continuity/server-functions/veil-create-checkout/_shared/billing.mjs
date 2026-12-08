@@ -139,6 +139,12 @@ export function qaSubscriptionReceipt(event){
  billing_reason:invoice?o.billing_reason||null:null,qa_reference:m.qa_reference||null,test_only:m.test_only||null,business:m.business||null};
 }
 
+export function qaCombinedReceipt(event){
+ const o=event?.data?.object||{},m=o.metadata||{},idOf=v=>typeof v==='string'?v:v?.id||null;
+ return {id:event.id,type:event.type,livemode:event.livemode,test_only:m.test_only||null,business:m.business||null,order_id:m.mx_qa_combined_order||null,
+ object_id:o.id||null,client_reference_id:o.client_reference_id||null,currency:o.currency||null,mode:o.mode||null,
+ amount_total:o.amount_total??null,amount:o.amount??null,amount_refunded:o.amount_refunded??null,payment_status:o.payment_status||null,payment_intent:idOf(o.payment_intent)};
+}
 export function createWebhookHandler({ config, verifyEvent, admin }) {
   return async req => {
     const reply=(data,status=200)=>Response.json(data,{ status,headers:{ 'Cache-Control':'no-store' } });
@@ -158,6 +164,13 @@ export function createWebhookHandler({ config, verifyEvent, admin }) {
       const receipt=qaSubscriptionReceipt(event);
       if(receipt.test_only!=='true'||receipt.business!=='mx_continuity'||!/^MXC-[0-9]{8}-RECURRING-[A-Z0-9-]{1,40}$/.test(receipt.qa_reference||''))return reply({received:true,ignored:true});
       const {data,error}=await admin.rpc('mx_record_qa_subscription_event',{p_event:receipt});
+      if(error||data?.ok!==true)return reply({error:'event_not_recorded'},503);
+      return reply({received:true,ignored:data.ignored===true,replayed:data.replayed===true});
+    }
+    if (['checkout.session.completed','checkout.session.async_payment_succeeded','checkout.session.async_payment_failed','charge.refunded'].includes(event.type)&&event.data?.object?.metadata?.mx_qa_combined_order){
+      const receipt=qaCombinedReceipt(event);
+      if(receipt.test_only!=='true'||receipt.business!=='mx_continuity'||!UUID.test(receipt.order_id||''))return reply({received:true,ignored:true});
+      const {data,error}=await admin.rpc('mx_record_qa_combined_event',{p_event:receipt});
       if(error||data?.ok!==true)return reply({error:'event_not_recorded'},503);
       return reply({received:true,ignored:data.ignored===true,replayed:data.replayed===true});
     }

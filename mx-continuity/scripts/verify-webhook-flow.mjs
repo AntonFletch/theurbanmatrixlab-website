@@ -88,3 +88,13 @@ assert.equal(qaCalls.length,5);
 assert.equal((await qaHandler(req({...qaEvent('invoice.paid'),livemode:true}))).status,400);
 assert.equal((await qaHandler(req(qaEvent('invoice.paid'),'bad'))).status,400);
 console.log('Signed QA subscription event routing: PASS (5 event types, non-QA exclusion, redaction, signature and mode gating)');
+
+const combinedCalls=[],combinedHandler=createWebhookHandler({config,verifyEvent,admin:{rpc:async(name,args)=>{assert.equal(name,'mx_record_qa_combined_event');combinedCalls.push(args.p_event);return {data:{ok:true},error:null};}}});
+const combined=eventBase('checkout.session.completed','evt_combined_fixture');
+combined.data.object.metadata={business:'mx_continuity',test_only:'true',mx_qa_combined_order:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'};
+assert.equal((await combinedHandler(req(combined))).status,200);
+assert.equal(combinedCalls.length,1);assert.equal(combinedCalls[0].order_id,combined.data.object.metadata.mx_qa_combined_order);
+assert.ok(!JSON.stringify(combinedCalls[0]).includes('NOT FOR STORAGE'));
+assert.equal((await combinedHandler(req({...combined,livemode:true}))).status,400);
+assert.equal((await combinedHandler(req(combined,'bad'))).status,400);
+console.log('Combined QA signed event routing: PASS');

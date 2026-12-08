@@ -41,6 +41,7 @@ jobs:
         run: |
           node mx-continuity/scripts/verify-checkout-flow.mjs
           node mx-continuity/scripts/verify-webhook-flow.mjs
+          node mx-continuity/scripts/verify-combined-qa-checkout.mjs
       - name: Verify no live activation or legacy payment origins
         shell: bash
         run: |
