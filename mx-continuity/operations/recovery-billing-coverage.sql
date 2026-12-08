@@ -7,7 +7,7 @@ AS $function$
 declare
  tbl text;
  data_rows jsonb;
- document jsonb := jsonb_build_object('schema_version','mx-continuity-v7','created_at',to_char(now() at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"'),'tables','{}'::jsonb);
+ document jsonb := jsonb_build_object('schema_version','mx-continuity-v8','created_at',to_char(now() at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"'),'tables','{}'::jsonb);
  counts jsonb := '{}'::jsonb;
  new_id uuid;
 begin
@@ -20,7 +20,8 @@ begin
   'app_private.mx_project_alert_queue','app_private.mx_support_alert_queue',
   'app_private.mx_customer_receipt_queue','app_private.mx_customer_receipt_settings',
   'veil_clients','veil_client_users','veil_projects','veil_invoices','veil_payments','veil_setup_checkouts','veil_setup_payment_events',
-  'veil_service_catalog','app_private.mx_invoice_draft_records'
+  'veil_service_catalog','app_private.mx_invoice_draft_records',
+  'app_private.mx_qa_orders','app_private.mx_qa_recurring_authorizations'
  ] loop
    if left(tbl,12)='app_private.' then
      execute format('select coalesce(jsonb_agg(to_jsonb(t)), ''[]''::jsonb) from app_private.%I t',substr(tbl,13)) into data_rows;
@@ -31,7 +32,7 @@ begin
    counts := counts || jsonb_build_object(tbl,jsonb_array_length(data_rows));
  end loop;
  insert into app_private.mx_recovery_snapshots(schema_version,payload,row_counts,sha256)
- values ('mx-continuity-v7',document,counts,encode(extensions.digest(convert_to(document::text,'UTF8'),'sha256'),'hex'))
+ values ('mx-continuity-v8',document,counts,encode(extensions.digest(convert_to(document::text,'UTF8'),'sha256'),'hex'))
  returning id into new_id;
  delete from app_private.mx_recovery_snapshots where created_at < now()-interval '14 days' and id <> new_id;
  return new_id;
