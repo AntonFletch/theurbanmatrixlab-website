@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { BILLING_EVENTS, createWebhookHandler, eventReceipt } from '../server-functions/veil-create-checkout/_shared/billing.mjs';
+import { BILLING_EVENTS, createWebhookHandler, eventReceipt, QA_SUBSCRIPTION_EVENTS, qaSubscriptionReceipt } from '../server-functions/veil-create-checkout/_shared/billing.mjs';
 
 const origin='https://theurbanmatrixlab.com';
 const eventBase=(type,id='evt_test_001')=>({
@@ -77,3 +77,14 @@ assert.equal(receipt.object.customer_email,undefined);
 assert.equal(receipt.object.customer_details,undefined);
 
 console.log('MX Continuity sandbox webhook: PASS (six event types, signature gating, mode isolation, replay, 503 retry, data minimization)');
+
+const qaCalls=[],qaHandler=createWebhookHandler({config,verifyEvent,admin:{rpc:async(name,args)=>{assert.equal(name,'mx_record_qa_subscription_event');qaCalls.push(args.p_event);return {data:{ok:true,replayed:false},error:null};}}});
+const qaMeta={test_only:'true',business:'mx_continuity',qa_reference:'MXC-20261208-RECURRING-FIXTURE'};
+const qaEvent=(type)=>({id:'evt_qa_fixture',type,livemode:false,created:1796760000,data:{object:type.startsWith('invoice.')?{id:'in_fixture',customer:'cus_fixture',status:type==='invoice.paid'?'paid':'open',currency:'usd',amount_due:5500,amount_paid:type==='invoice.paid'?5500:0,billing_reason:'subscription_cycle',parent:{subscription_details:{subscription:'sub_fixture',metadata:qaMeta}},customer_email:'NOT FOR STORAGE'}:{id:'sub_fixture',customer:'cus_fixture',status:'active',metadata:qaMeta,customer_email:'NOT FOR STORAGE'}}});
+for(const type of QA_SUBSCRIPTION_EVENTS){const e=qaEvent(type),res=await qaHandler(req(e));assert.equal(res.status,200);assert.equal(qaCalls.at(-1).subscription_id,'sub_fixture');assert.ok(!JSON.stringify(qaCalls.at(-1)).includes('NOT FOR STORAGE'));}
+const unrelated=qaEvent('customer.subscription.created');unrelated.data.object.metadata={};
+assert.equal((await (await qaHandler(req(unrelated))).json()).ignored,true);
+assert.equal(qaCalls.length,5);
+assert.equal((await qaHandler(req({...qaEvent('invoice.paid'),livemode:true}))).status,400);
+assert.equal((await qaHandler(req(qaEvent('invoice.paid'),'bad'))).status,400);
+console.log('Signed QA subscription event routing: PASS (5 event types, non-QA exclusion, redaction, signature and mode gating)');

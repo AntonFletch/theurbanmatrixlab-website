@@ -126,6 +126,19 @@ export function eventReceipt(event) {
   };
 }
 
+
+export const QA_SUBSCRIPTION_EVENTS=Object.freeze(['customer.subscription.created','customer.subscription.updated','customer.subscription.deleted','invoice.paid','invoice.payment_failed']);
+export function qaSubscriptionReceipt(event){
+ const o=event?.data?.object||{},invoice=event.type.startsWith('invoice.'),parent=o.parent?.subscription_details;
+ const m=invoice?(parent?.metadata||o.subscription_details?.metadata||{}):(o.metadata||{});
+ const idOf=v=>typeof v==='string'?v:v?.id||null;
+ return {id:event.id,type:event.type,livemode:event.livemode,created:event.created,object_id:o.id,
+ subscription_id:invoice?idOf(parent?.subscription||o.subscription):o.id,customer_id:idOf(o.customer),
+ status:o.status||null,currency:invoice?o.currency||null:null,
+ amount_due:invoice?o.amount_due??null:null,amount_paid:invoice?o.amount_paid??null:null,
+ billing_reason:invoice?o.billing_reason||null:null,qa_reference:m.qa_reference||null,test_only:m.test_only||null,business:m.business||null};
+}
+
 export function createWebhookHandler({ config, verifyEvent, admin }) {
   return async req => {
     const reply=(data,status=200)=>Response.json(data,{ status,headers:{ 'Cache-Control':'no-store' } });
@@ -141,6 +154,13 @@ export function createWebhookHandler({ config, verifyEvent, admin }) {
       event=await verifyEvent(raw,signature,config.webhookSecret);
     } catch { return reply({ error:'invalid_signature' },400); }
     if (event.livemode !== false) return reply({ error:'wrong_mode' },400);
+    if (QA_SUBSCRIPTION_EVENTS.includes(event.type)) {
+      const receipt=qaSubscriptionReceipt(event);
+      if(receipt.test_only!=='true'||receipt.business!=='mx_continuity'||!/^MXC-[0-9]{8}-RECURRING-[A-Z0-9-]{1,40}$/.test(receipt.qa_reference||''))return reply({received:true,ignored:true});
+      const {data,error}=await admin.rpc('mx_record_qa_subscription_event',{p_event:receipt});
+      if(error||data?.ok!==true)return reply({error:'event_not_recorded'},503);
+      return reply({received:true,ignored:data.ignored===true,replayed:data.replayed===true});
+    }
     if (!BILLING_EVENTS.includes(event.type)) return reply({ received:true,ignored:true });
     const { data,error }=await admin.rpc('veil_record_setup_event',{ p_event:eventReceipt(event) });
     if (error || data?.ok !== true) return reply({ error:'event_not_recorded' },503);
