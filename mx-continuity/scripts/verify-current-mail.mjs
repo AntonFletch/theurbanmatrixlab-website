@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {deliverCurrentMail,renderCurrentMail} from '../server-functions/mx-current-mail/current-mail.mjs';
+const id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',lease='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',owner='theurbanmatrixlab@outlook.com';
+const job={kind:'receipt',id,lease_token:lease,owner_email:owner,email:'customer@demo.invalid'};
+const config={mode:'live',enabled:true,apiKey:'re_fixture',from:'MX Continuity <mail@demo.invalid>'};
+let calls=0,sends=0,finish=[];
+const admin={rpc:async(n,a)=>{calls++;if(n==='mx_claim_current_mail')return {data:{...job,kind:a.p_kind},error:null};finish.push(a);return {data:true,error:null};}};
+const fetcher=async(u,o)=>{sends++;const e=JSON.parse(o.body);assert.equal(e.to.length,1);assert.equal(e.reply_to,owner);assert.match(o.headers['Idempotency-Key'],/mxc-current-v1/);return {ok:true,json:async()=>({id:'provider-fixture'})};};
+assert.equal((await deliverCurrentMail({admin,config:{...config,enabled:false},fetcher})).blocked,true);assert.equal(calls,0);assert.equal(sends,0);
+const r=await deliverCurrentMail({admin,config,fetcher});assert.equal(r.provider_accepted,3);assert.equal(sends,3);assert.ok(finish.every(x=>x.p_accepted));
+assert.throws(()=>renderCurrentMail({...job,email:'qa-test@example.invalid'},config.from));assert.throws(()=>renderCurrentMail({...job,owner_email:'attacker@demo.invalid'},config.from));
+const fail=await deliverCurrentMail({admin,config,fetcher:async()=>{throw Error('network');}});assert.equal(fail.review_required,3);assert.ok(finish.slice(-3).every(x=>!x.p_accepted));
+console.log('Current MX mail worker: PASS (disabled, recipient, provider acceptance, ambiguous failure review)');
