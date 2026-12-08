@@ -61,6 +61,8 @@ export function createCheckoutHandler({ config, stripe, admin, verifiedUser }) {
     if (!UUID.test(body?.invoice_id || '') || !Object.hasOwn(APPROVED_SETUP_AMOUNTS,body?.tier) ||
         Object.keys(body).some(k=>!['invoice_id','tier'].includes(k)))
       return reply({ error:'invalid_request' },400);
+    if (config.qaScope && (user.id !== config.qaScope.userId || body.invoice_id !== config.qaScope.invoiceId || body.tier !== config.qaScope.tier))
+      return reply({ error:'qa_checkout_not_authorized' },403);
     const selectedPrice = config.prices[body.tier];
     const expectedAmount = APPROVED_SETUP_AMOUNTS[body.tier];
     let price;
