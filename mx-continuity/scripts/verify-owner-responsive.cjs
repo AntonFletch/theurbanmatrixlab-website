@@ -58,8 +58,7 @@ const fixtureSdk='const tables='+JSON.stringify(tables)+'; export function creat
    await page.locator('[data-tab="customers"]:has(#metric-tickets)').click();
    await layout(w,'customers');
    assert.equal(await page.locator('#ticket-'+ticketId).count(),1);
-   const sidebar=page.locator('#sidebar');
-   if(!(await sidebar.isVisible()))await page.locator('#mobile-nav').click();
+   if(w<=760)await page.locator('#mobile-nav').click();
    await page.locator('#sidebar [data-tab="finance"]').click();
    await layout(w,'finance');
    assert.equal(await page.locator('#finance-paid').textContent(),'$0.00');
