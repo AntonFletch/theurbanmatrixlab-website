@@ -6,9 +6,9 @@
   "owner_entry": "/master.html",
   "customer_and_team_workspace": "/mx-continuity/app/ (functional client access; visual approval pending)",
   "files": {
-    "master.html": "9965e7e746fe73a1b75220939ec700660f682045",
+    "master.html": "6ccaeaf6d7c5246d59209a1e4d4b3ee0cef3ebaf",
     "master.css": "5618adb1a0b5abed356fafafc66bc46e63f6d8cf",
-    "master.js": "b26296873470191394848249b24177bb262f38f6",
+    "master.js": "4e8d64c4cc6927c3b6bc4ba59690c993dd29bf56",
     "login.html": "41485280a1851dd019f0507947311c58e41c763f",
     "assets/umx-header-logo.png": "d19f50b4b0e6c4922e81c79139d140d5f44f30bf",
     "favicon.svg": "244a405da3af1e0922d8b28a4eee0515ab5074f3",
@@ -16,5 +16,5 @@
     "mx-continuity/app/client-access.mjs": "c6eff6e6b80ab24365b8db22b419fafc282b2fe7"
   },
   "rule": "Only these approved files define the active owner design. Mobile and desktop use the same responsive source. Do not restore obsolete designs or routes. Changes require explicit owner approval and a reviewed lock update. Historical records are retained for recovery only.",
-  "latest_authorized_change": "Fix owner authentication loop and hidden sign-in forms only. Existing dashboard markup, styles, information, access checks and public pages preserved."
+  "latest_authorized_change": "Owner requested backtrack and verify destinations and record placement. Correct owner record links, sandbox financial isolation and accurate email status; approved layout and styles preserved."
 }

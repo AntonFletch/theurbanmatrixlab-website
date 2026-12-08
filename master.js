@@ -84,7 +84,7 @@
       addAlert(x.subject||"Open support ticket","Ticket "+(x.ticket_code||"")+" · "+fmtDate(x.created_at),"MX Continuity Support",critical?"bad":"warn","/master.html?ticket="+encodeURIComponent(x.id)+"#customers");
     });
     if(available("mxHealth"))rows("mxHealth").filter(x=>["failed","error","critical","unhealthy","degraded","warning"].includes(String(x.status).toLowerCase())).forEach(x=>addAlert(x.component||"System health issue",String(x.detail||"Requires review"),"System health","bad"));
-    if(available("inspections"))rows("inspections").filter(x=>["failed","error","critical"].includes(String(x.status).toLowerCase()) || ["failed","rejected"].includes(String(x.manual_review_status).toLowerCase())).forEach(x=>addAlert("Website inspection needs review",String(x.inspection_type||"Check")+" · "+fmtDate(x.completed_at||x.created_at),"Monitoring","bad","/mx-continuity/app/"));
+    if(available("inspections"))rows("inspections").filter(x=>["failed","error","critical"].includes(String(x.status).toLowerCase()) || ["failed","rejected"].includes(String(x.manual_review_status).toLowerCase())).forEach(x=>addAlert("Website inspection needs review",String(x.inspection_type||"Check")+" · "+fmtDate(x.completed_at||x.created_at),"Monitoring","bad","/master.html#monitoring"));
     if(available("scheduler"))rows("scheduler").filter(x=>["failed","error"].includes(String(x.step).toLowerCase())).forEach(x=>addAlert("Automation run failed",String(x.detail||"Scheduler error")+" · "+fmtDate(x.executed_at),"MX scheduler","bad"));
     alerts.sort((a,b)=>(a.severity==="bad"?0:1)-(b.severity==="bad"?0:1));
   }
@@ -92,7 +92,7 @@
     const items=[];
     const add=(key,itemsHere,stamp,title,description,link)=>{if(available(key))(itemsHere||[]).forEach(x=>{const date=x[stamp];if(date)items.push({date,title:title(x),description:description(x),link:typeof link==="function"?link(x):link});});};
     add("scheduler",rows("scheduler"),"executed_at",x=>"MX scheduler: "+x.step,x=>x.detail||"Run recorded","");
-    add("inspections",rows("inspections"),"created_at",x=>"Website check: "+(x.inspection_type||"Inspection"),x=>x.status||"Status unrecorded","/mx-continuity/app/");
+    add("inspections",rows("inspections"),"created_at",x=>"Website check: "+(x.inspection_type||"Inspection"),x=>x.status||"Status unrecorded","/master.html#monitoring");
     add("mxTickets",rows("mxTickets"),"created_at",x=>"MX Continuity ticket: "+(x.ticket_code||"New ticket"),x=>x.subject||"Support",x=>"/master.html?ticket="+encodeURIComponent(x.id)+"#customers");
     add("mxLeads",rows("mxLeads"),"created_at",x=>"MX Continuity lead",x=>x.business_name||"Lead received","/master.html#customers");
     if(available("mxProjectInquiries"))rows("mxProjectInquiries").forEach(x=>items.push({
@@ -104,15 +104,16 @@
     add("mxInvoices",rows("mxInvoices"),"created_at",x=>"MX Continuity invoice: "+(x.invoice_no||"New"),x=>x.status||"Status pending","/master.html#finance");
     activities=items.sort((a,b)=>new Date(b.date)-new Date(a.date));
   }
+  function isSandboxInvoice(x) {return /^(?:QA-MXC-|MC-TEST-)/i.test(String(x.invoice_no||""))||rows("mxClients").some(c=>c.id===x.client_id&&/^(?:QA-MXC-|MC-SANDBOX-)/i.test(String(c.client_code||"")));}
   function paidTotal() {
     let amount=0;
-    if(available("mxInvoices"))rows("mxInvoices").filter(x=>String(x.status).toLowerCase()==="paid").forEach(x=>amount+=(Number(x.amount_cents)||0)/100);
+    if(available("mxInvoices"))rows("mxInvoices").filter(x=>!isSandboxInvoice(x)&&String(x.status).toLowerCase()==="paid").forEach(x=>amount+=(Number(x.amount_cents)||0)/100);
     return amount;
   }
   function renderBusinesses(id) {
     clear(id);
     const configs=[
-      {code:"MX",name:"MX Continuity",state:"Website inquiry and support records connected",stateStyle:"info",detail:"Website intake and support tickets are connected. Customer checkups require an activated and authorized care account.",stat:n("mxClients")+" clients · "+n("mxTickets")+" support tickets",links:[["Open client center","/mx-continuity/app/"],["Website","/mx-continuity/"]]},
+      {code:"MX",name:"MX Continuity",state:"Website inquiry and support records connected",stateStyle:"info",detail:"Website intake and support tickets are connected. Customer checkups require an activated and authorized care account.",stat:n("mxClients")+" clients · "+n("mxTickets")+" support tickets",links:[["Open client center","/master.html#customers"],["Website","/mx-continuity/"]]},
       {code:"MX",name:"MX Visibility",state:"In preparation",stateStyle:"warn",detail:"Search optimization and local business visibility. No independent operating data feed is connected yet.",stat:"No tracked revenue or customers connected",links:[["Open website","/mx-visibility/"]]}
     ];
     configs.forEach(c=>{
@@ -171,8 +172,8 @@
       !available("mxRecovery")?"Source unavailable":!newestRecovery?"No snapshot":!recoveryPassed?"Restore test needs attention":!recoveryFresh?"Last snapshot overdue":"Recovery test passed",
       recoveryPassed&&recoveryFresh?"info":"warn",
       newestRecovery?"Latest: "+fmtDate(newestRecovery.restore_test_at||newestRecovery.created_at)+" · "+newestRecovery.schema_version:"No verified snapshot"));
-    append("automation-cards",automationCard("MX Outlook Owner Alerts","Hourly Outlook inquiry and support alert workflow is configured externally.","Delivery not verified here","warn","Inbox receipt history is not synchronized; verify Outlook when a new alert arrives."));
-    append("automation-cards",automationCard("MX Project Inquiries","Owner-visible submitted website inquiries and record status.",available("mxProjectInquiries")?rows("mxProjectInquiries").length+" recorded":"Source unavailable",rows("mxProjectInquiries").length?"info":"warn","Email copies still require the submitter to press Send"));
+    append("automation-cards",automationCard("MX Outlook Owner Alerts","Owner Outlook notification delivery is awaiting automatic worker configuration.","Delivery not verified here","warn","Manual delivery verified; automated queue delivery remains unverified."));
+    append("automation-cards",automationCard("MX Project Inquiries","Owner-visible submitted website inquiries and record status.",available("mxProjectInquiries")?rows("mxProjectInquiries").length+" recorded":"Source unavailable",rows("mxProjectInquiries").length?"info":"warn","Secure inquiry records are connected; automated email delivery remains unverified."));
     list("scheduler-list","scheduler",runs,x=>record("Scheduler step: "+x.step,fmtDate(x.executed_at)+" · affected "+(x.affected_count??0),x.detail,"Recorded"),60);
   }
   // Owner-visible reachability checks use same-origin public pages only.
@@ -230,7 +231,7 @@
     item("Email",x.contact_email);
     item("Project details",x.project_details);
     item("Received",fmtDate(x.created_at));
-    if(x.is_test)item("Test record","Imported from the email test; not a real customer enrollment or paid order.");
+    if(x.is_test)item("Test record","Controlled sandbox inquiry; not a real customer enrollment or paid order.");
     const actions=el("div","record-actions");
     if(x.contact_email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.contact_email)) {
       const mail=el("a","record-link","Reply to contact ↗");
@@ -314,7 +315,7 @@
   function renderCustomers() {
     list("tickets-list","mxTickets",rows("mxTickets"),x=>supportTicketRecord(x),40);
     const merged=[...rows("mxClients").map(x=>({title:x.business_name,meta:"Client · "+(x.package_name||"Package unrecorded"),status:x.project_status,date:x.created_at})),...rows("mxProjects").map(x=>({title:x.name,meta:"Project",status:x.status,date:x.created_at}))].sort((a,b)=>new Date(b.date)-new Date(a.date));
-    clear("mx-clients-list");if(!available("mxClients")||!available("mxProjects"))append("mx-clients-list",el("div","error","One or more MX Continuity client sources are unavailable."));else if(!merged.length)append("mx-clients-list",empty());else merged.slice(0,35).forEach(x=>append("mx-clients-list",record(x.title,x.meta+" · "+fmtDate(x.date),"",x.status,"/mx-continuity/app/")));
+    clear("mx-clients-list");if(!available("mxClients")||!available("mxProjects"))append("mx-clients-list",el("div","error","One or more MX Continuity client sources are unavailable."));else if(!merged.length)append("mx-clients-list",empty());else merged.slice(0,35).forEach(x=>append("mx-clients-list",record(x.title,x.meta+" · "+fmtDate(x.date),"",x.status,"/master.html#customers")));
     clear("leads-list");
     if(!available("mxProjectInquiries"))append("leads-list",el("div","error","MX project inquiry records unavailable: "+failures.mxProjectInquiries));
     else {
@@ -324,13 +325,13 @@
       if(available("mxLeads"))rows("mxLeads").slice(0,35).forEach(x=>append("leads-list",record(x.business_name||"Older intake lead","Legacy lead · "+fmtDate(x.created_at),"Package: "+(x.package_interest||"not recorded")+" · "+(x.email||"no email"),x.status,"/master.html#customers")));
       else append("leads-list",el("div","error","Older intake lead source unavailable."));
     }
-    list("client-inquiries-list","mxInquiries",rows("mxInquiries"),x=>record(x.subject||"Customer site inquiry",(x.contact_name||"Customer")+" · "+fmtDate(x.created_at),"Received from a client's website, not MX Continuity's sales form.",x.status,"/mx-continuity/app/"),50);
+    list("client-inquiries-list","mxInquiries",rows("mxInquiries"),x=>record(x.subject||"Customer site inquiry",(x.contact_name||"Customer")+" · "+fmtDate(x.created_at),"Received from a client's website, not MX Continuity's sales form.",x.status,"/master.html#customers"),50);
   }
   function renderFinance() {
     const m=rows("mxInvoices");
-    text("finance-mx",available("mxInvoices")?usd(m.reduce((sum,x)=>sum+(Number(x.amount_cents)||0)/100,0)):"—");
+    text("finance-mx",available("mxInvoices")?usd(m.filter(x=>!isSandboxInvoice(x)).reduce((sum,x)=>sum+(Number(x.amount_cents)||0)/100,0)):"—");
     text("finance-paid",available("mxInvoices")?usd(paidTotal()):"—");
-    list("mx-invoices-list","mxInvoices",m,x=>record("Invoice "+(x.invoice_no||""),fmtDate(x.created_at),usd((Number(x.amount_cents)||0)/100),x.status,"/mx-continuity/app/"),50);
+    list("mx-invoices-list","mxInvoices",m,x=>record((isSandboxInvoice(x)?"Sandbox invoice ":"Invoice ")+(x.invoice_no||""),fmtDate(x.created_at),usd((Number(x.amount_cents)||0)/100)+(isSandboxInvoice(x)?" · Test only; excluded from real totals":""),x.status,"/master.html#finance"),50);
   }
   function renderActivity() {list("activity-list",null,activities,x=>record(x.title,fmtDate(x.date),x.description,null,x.link),90);}
   function renderAccess() {
