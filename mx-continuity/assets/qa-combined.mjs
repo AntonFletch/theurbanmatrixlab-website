@@ -4,6 +4,30 @@ const qaId="911c5136-591f-4493-b6c5-9a1d37d25a13",status=document.getElementById
 const money=v=>Number.isSafeInteger(v)?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(v/100):"Unavailable";
 const el=(tag,t)=>{const x=document.createElement(tag);if(t!==undefined)x.textContent=t;return x;};
 const button=t=>{const x=el("button",t);x.className="button button-gold";x.type="button";return x;};
+async function recurringOptions(article,o){
+ const box=el("section");box.append(el("h3","Separate monthly authorization — sandbox only"));article.append(box);
+ try{
+  const {data,error}=await db.rpc("mx_qa_my_recurring_options",{p_order_id:o.order_id});
+  if(error||!Array.isArray(data))throw Error("options unavailable");
+  for(const line of data){
+   if(line.test_only!==true||line.go_live_date!=="2026-12-08"||line.first_charge_date!=="2027-01-07"||!Number.isSafeInteger(line.amount_cents)||line.amount_cents<=0)throw Error("invalid test terms");
+   const section=el("div");section.append(el("p",line.name+" · "+money(line.amount_cents)+" per month"),el("p","Synthetic go-live: December 8, 2026. Earliest simulated billing: January 7, 2027. No real payment or subscription is created."));
+   if(line.accepted)section.append(el("p","Separate test authorization recorded."));
+   else{
+    const label=el("label"),check=el("input");check.type="checkbox";label.append(check,document.createTextNode(" I separately authorize this simulated monthly service at the displayed rate. No real billing is authorized."));
+    const accept=button("Record test authorization");accept.disabled=true;check.addEventListener("change",()=>accept.disabled=!check.checked);
+    accept.addEventListener("click",async()=>{if(!check.checked)return;accept.disabled=true;
+     try{const r=await db.rpc("mx_qa_authorize_my_recurring",{p_order_id:o.order_id,p_service_code:line.service_code,p_expected_amount:line.amount_cents,p_terms_version:line.terms_version,p_affirmative:true});
+      if(r.error||r.data?.test_only!==true||r.data?.subscription_created!==false||r.data?.payment_enabled!==false)throw Error("consent unavailable");
+      await load();
+     }catch{status.textContent="Test monthly authorization not confirmed. Refresh before retrying.";accept.disabled=false;}});
+    section.append(label,accept);
+   }
+   box.append(section);
+  }
+ }catch{box.append(el("p","Monthly test options unavailable. No authorization recorded."));}
+}
+
 function render(o){
  const article=el("section");article.className="qa-order";article.append(el("h2",o.scope_reference));
  const setup=el("ul");for(const l of o.manifest.setup_lines)setup.append(el("li",l.name+" — "+money(l.line_total_cents)));
@@ -29,7 +53,7 @@ function render(o){
      location.href=target.href;
     }catch{status.textContent="Sandbox checkout could not be confirmed. Refresh before retrying.";pay.disabled=false;}});
    article.append(pay);
-  }else article.append(el("p","No new payment will be started for this invoice. Status comes from the database, not the return URL."));
+  }else {article.append(el("p","No new payment will be started for this invoice. Status comes from the database, not the return URL."));if(o.invoice_status==="paid")void recurringOptions(article,o);}
  }
  return article;
 }
