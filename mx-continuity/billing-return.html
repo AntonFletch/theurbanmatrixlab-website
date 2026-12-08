@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Checkout status | MX Continuity</title><link rel="icon" href="assets/mx-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Checkout status | MX Continuity</title><link rel="icon" href="assets/mx-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><style>#payment-refresh[hidden],#payment-cancel-note[hidden]{display:none!important}</style></head>
 <body><a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="./" aria-label="MX Continuity home"><img src="assets/mx-logo-horizontal.svg" width="292" height="56" alt="MX Continuity — Website Design and Maintenance"></a></div></header>
 <main id="main" class="container mx-policy"><article class="policy-content">
 <h1 id="payment-heading" class="section-title">Check your payment status</h1>
 <p id="payment-detail">Returning from checkout does not confirm a payment. Your account shows the recorded invoice status after payment processing.</p>
-<p>If you cancelled checkout, your invoice may remain open. Check its status before starting another payment.</p>
+<p id="payment-cancel-note">If you cancelled checkout, your invoice may remain open. Check its status before starting another payment.</p>
 <p><a class="btn primary" href="app/">Open your account</a></p>
 <p>Need help? <a href="support.html">Contact support</a> or email <a href="mailto:TheUrbanMatrixLab@outlook.com">TheUrbanMatrixLab@outlook.com</a>.</p>
 <p><a href="./">Return to MX Continuity</a></p>
@@ -16,14 +16,14 @@ const invoice="e736a4b8-6422-4ac6-a929-e563cb93212d";
 let saved;try{saved=sessionStorage.getItem("mx.qa-invoice");}catch{}
 if(saved===invoice){
  const db=createClient("https://xdaxbueyftyljsrhabpx.supabase.co","sb_publishable_eZ5ydFnC0SESdeT9Up_-0A_Mez9ljvZ");
- const heading=document.getElementById("payment-heading"),detail=document.getElementById("payment-detail"),ref=document.getElementById("payment-reference"),refresh=document.getElementById("payment-refresh");
+ const heading=document.getElementById("payment-heading"),detail=document.getElementById("payment-detail"),ref=document.getElementById("payment-reference"),refresh=document.getElementById("payment-refresh"),cancelNote=document.getElementById("payment-cancel-note");
  async function check(){
   const {data:{user},error}=await db.auth.getUser();if(error||user?.id!=="911c5136-591f-4493-b6c5-9a1d37d25a13")return;
   const {data:row,error:readError}=await db.from("veil_invoices").select("invoice_no,status,amount_cents,currency,paid_at").eq("id",invoice).maybeSingle();
-  refresh.hidden=false;
+  refresh.hidden=false;cancelNote.hidden=false;heading.style.color="";
   if(readError||!row||row.invoice_no!=="QA-MXC-20261207-PORTAL-BASIC"||row.amount_cents!==8900||row.currency!=="usd"){ref.textContent="Payment status could not be confirmed.";return;}
-  if(row.status==="paid"&&row.paid_at){heading.textContent="✓ Sandbox payment successful";heading.style.color="#70ce95";detail.textContent="The test payment has been recorded. No real money was charged.";ref.textContent="Confirmation: "+row.invoice_no+" · $89.00 USD";refresh.hidden=true;}
-  else if(row.status==="refunded"){heading.textContent="Sandbox payment refunded";detail.textContent="The recorded test invoice has been refunded.";ref.textContent=row.invoice_no;}
+  if(row.status==="paid"&&row.paid_at){heading.textContent="✓ Sandbox payment successful";heading.style.color="#70ce95";detail.textContent="The test payment has been recorded. No real money was charged.";ref.textContent="Confirmation: "+row.invoice_no+" · $89.00 USD";refresh.hidden=true;cancelNote.hidden=true;}
+  else if(row.status==="refunded"){heading.textContent="Sandbox payment refunded";detail.textContent="The recorded test invoice has been refunded.";ref.textContent=row.invoice_no;cancelNote.hidden=true;refresh.hidden=true;}
   else{heading.textContent="Payment not yet confirmed";detail.textContent="The invoice is "+row.status+". Check the recorded status before trying again.";ref.textContent=row.invoice_no;}
  }
  refresh.addEventListener("click",check);await check();
