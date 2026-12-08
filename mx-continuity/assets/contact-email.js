@@ -42,6 +42,26 @@
     const option = [...select.options].find(x => x.value === packageOptions[requested]);
     if (option) select.value = option.value;
   }
+  // Add-on interests are informational, never a checkout or a binding quote.
+  // The existing protected project_details record is the canonical intake transport.
+  const addonCatalog = Object.freeze({"website-graphics-trio":"Website Graphics Trio — $99","brand-starter-kit":"Brand Starter Kit — $349","motion-logo":"Motion Logo — $109","short-promo-video":"Short Promo Video — $149","three-social-clips":"Three Social Clips — $299","domain-connection":"Domain Connection — $39 setup","business-email-setup":"Business Email Setup — $59 setup","booking-integration":"Booking Integration — $99","secure-intake-form":"Secure Intake Form — From $99","payment-integration":"Payment Integration — From $149","analytics-setup":"Analytics Setup — $99","business-launch-setup":"Business Launch Setup — $179","brand-visual-kit":"Brand & Visual Kit — $429","brand-in-motion":"Brand in Motion — $519","promo-content-kit":"Promo Content Kit — $429","lead-capture-booking":"Lead Capture & Booking — $179","lead-to-payment-setup":"Lead-to-Payment Setup — $329","monthly-add-on-check-in":"Monthly Add-on Check-In — $15/month per website","custom-add-on":"Custom Add-On — Quoted"});
+  const addonBoxes = [...form.querySelectorAll('input[name="addon_interest"]')];
+  const addonCount = document.getElementById("addon-count");
+  const selectedAddons = () => Object.keys(addonCatalog).filter(id => addonBoxes.some(box => box.checked && box.value === id));
+  function combinedDetails() {
+    const selected = selectedAddons();
+    const text = form.elements.description.value.trim();
+    if (!selected.length) return text;
+    return "Requested add-ons (inquiry only; final quote required):\n" + selected.map(id => "• " + addonCatalog[id]).join("\n") + (text ? "\n\nAdditional project details:\n" + text : "");
+  }
+  function updateAddonState() {
+    const selected=selectedAddons();
+    if(addonCount)addonCount.textContent=selected.length+" add-on"+(selected.length===1?"":"s")+" selected";
+    form.elements.description.required=selected.length===0;
+    form.elements.description.setCustomValidity(combinedDetails().length>3000?"Your selected add-ons and project details must fit within 3,000 characters combined. Please shorten your additional details.":"");
+  }
+  form.addEventListener("input", updateAddonState);
+  updateAddonState();
   if (!intakeReady) {
     button.disabled = true;
     button.textContent = "Online inquiries paused";
@@ -116,6 +136,7 @@
       notify("This inquiry has already been received. Edit the form to submit a new request.");
       return;
     }
+    updateAddonState();
     if (!form.reportValidity()) return;
     if (!form.elements.contact_consent.checked) {
       notify("Please acknowledge the Privacy Policy before submitting.");
@@ -125,7 +146,7 @@
     const email = form.elements.email.value.trim();
     const business = form.elements.business_name.value.trim();
     const plan = form.elements.package.value.trim();
-    const details = form.elements.description.value.trim();
+    const details = combinedDetails();
     const turnstileToken = widgetId === null ? "" : (window.turnstile?.getResponse?.(widgetId) || "");
     if (!turnstileToken) {
       notify("Complete the security check before submitting.");

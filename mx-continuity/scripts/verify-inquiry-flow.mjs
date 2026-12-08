@@ -11,7 +11,7 @@ const validIntake={
   turnstileSiteKey:"1x00000000000000000000AA"
 };
 
-function createHarness({ valid=true, consent=true, failFirst=false, intake=validIntake }={}) {
+function createHarness({ valid=true, consent=true, failFirst=false, intake=validIntake, selected=[] }={}) {
   const callbacks = {};
   const buttonCallbacks = {};
   const status = { textContent: "" };
@@ -25,14 +25,15 @@ function createHarness({ valid=true, consent=true, failFirst=false, intake=valid
       { text:"Continuity — $400 setup",value:"Continuity — $400 setup" },
       { text:"Custom quote",value:"Custom quote" }
     ] },
-    description: { value: "Internal UI test only; no real submission." },
+    description: { value: "Internal UI test only; no real submission.",setCustomValidity(message){this.validationMessage=message;} },
     company_website: { value: "" },
     contact_consent: { checked: consent }
   };
   const form = {
     elements:fields,
-    reportValidity:()=>valid,
-    addEventListener:(event,fn)=>{callbacks[event]=fn;},
+    querySelectorAll:()=>selected.map(value=>({value,checked:true})),
+    reportValidity:()=>valid&&!fields.description.validationMessage&&(!fields.description.required||!!fields.description.value.trim()),
+    addEventListener:(event,fn)=>{const prior=callbacks[event];callbacks[event]=()=>{prior?.();fn();};},
     insertBefore:()=>{}
   };
   const button = {
@@ -114,3 +115,27 @@ assert(retry.requests.length===2,"retry did not resubmit");
 assert(retry.requests[0].request_id===retry.requests[1].request_id,"retry incorrectly changed idempotency key");
 assert(retry.button.textContent==="Inquiry received","retry did not confirm success");
 console.log("MX Continuity inquiry form: PASS (validation, privacy, package preselection, one-click confirmation, no email redirect, idempotency, retry)");
+
+const addonSource=fs.readFileSync(new URL("../assets/add-ons.js",import.meta.url),"utf8");
+const addonPage=fs.readFileSync(new URL("../contact.html",import.meta.url),"utf8");
+const catalog=[...addonSource.matchAll(/"([a-z0-9-]+)": \[\s*"([^"]+)"\s*,/g)];
+assert(catalog.length===19,"catalog count mismatch");
+for(const [,id,title] of catalog){
+ assert(addonPage.includes('value="'+id+'"'),"missing catalog selection "+id);
+ assert(source.includes(JSON.stringify(title)),"price/title drift "+id);
+}
+const withAddons=createHarness({selected:["domain-connection","brand-starter-kit","monthly-add-on-check-in","unknown"]});
+withAddons.fields.description.value="";
+await withAddons.click();
+assert(withAddons.requests.length===1,"add-on-only request failed");
+const details=withAddons.requests[0].project_details;
+assert(details.includes("Domain Connection — $39 setup")&&details.includes("Brand Starter Kit — $349")&&details.includes("Monthly Add-on Check-In — $15/month per website")&&!details.includes("unknown"),"selected add-on interests lost or unknown option accepted");
+assert(withAddons.requests[0].package_interest==="Basic — $89 setup","package lost");
+const all=createHarness({selected:catalog.map(x=>x[1])});
+await all.click();
+assert(all.requests.length===1&&catalog.every(x=>all.requests[0].project_details.includes(x[2])),"all selections not transported");
+const long=createHarness({selected:catalog.map(x=>x[1])});
+long.fields.description.value="x".repeat(3000);
+await long.click();
+assert(long.requests.length===0,"oversized combined details submitted");
+console.log("MX add-on catalog, package linkage, selection-only, all options and length guard: PASS");
