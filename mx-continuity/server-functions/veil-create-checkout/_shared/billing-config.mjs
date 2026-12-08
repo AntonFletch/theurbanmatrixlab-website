@@ -13,7 +13,8 @@ export function checkoutRuntimeConfig(getEnv) {
     mode:getEnv('MATRIX_BILLING_MODE') || 'disabled',
     // Off until the database migration and authenticated sandbox acceptance are complete.
     expiredRecovery:getEnv('MX_STRIPE_EXPIRED_RECOVERY') === 'enabled',
-    origin:getEnv('MATRIX_ALLOWED_ORIGIN') || TEST_BILLING_DEFAULTS.origin,
+    origin:TEST_BILLING_DEFAULTS.origin,
+    qaScope:Object.freeze({userId:'911c5136-591f-4493-b6c5-9a1d37d25a13',invoiceId:'e736a4b8-6422-4ac6-a929-e563cb93212d',tier:'basic_setup'}),
     prices:Object.freeze({
       basic_setup:getEnv('MX_STRIPE_TEST_PRICE_BASIC') || TEST_BILLING_DEFAULTS.prices.basic_setup,
       business_setup:getEnv('MX_STRIPE_TEST_PRICE_BUSINESS') || TEST_BILLING_DEFAULTS.prices.business_setup,
