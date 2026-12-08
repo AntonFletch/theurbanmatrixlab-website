@@ -66,7 +66,7 @@ check(/turnstileSiteKey:"0x4[A-Za-z0-9_-]{20,}"/.test(ticket),"support Turnstile
 check(supportJs.includes("matrix_support")&&supportJs.includes("turnstileToken"),"support Turnstile token/action not integrated");
 check(site.includes('smithChatAccount="61dbafef-826c-45bc-a7a3-055fe772f8b0"') && site.includes("https://app.smith.ai/chat/widget-latest.js"),"Smith.ai chat widget not configured on MX Continuity");
 check(["basic","business","continuity"].every(p=>home.includes('id="'+p+'"')) && home.includes('<div class="cards">') && !home.includes('id="website-setup"'),"Original Basic/Business/Continuity layout missing");
-check(read("privacy.html").includes("Public website chat:") && read("privacy.html").includes("not active"),"Disabled public chat privacy disclosure missing");
+check(read("privacy.html").includes("Public website chat:") && read("privacy.html").includes("Smith.ai chat widget") && read("privacy.html").includes("Turnstile Privacy Addendum"),"Active chat/security privacy disclosure missing");
 check(contact.includes('id="email-inquiry-btn"'),"working inquiry email action missing");
 check(contact.includes('name="contact_consent"'),"inquiry privacy consent missing");
 check(contact.includes("assets/contact-email.js"),"inquiry email script missing");
@@ -95,7 +95,7 @@ for(const file of ["project-order.html","monthly-care-authorization.html"]){
 const legalPages=["terms.html","ownership.html","refunds.html","cancellation.html","privacy.html"];
 for(const file of legalPages){
  const html=read(file);
- check(html.includes(file==="privacy.html"?"November 20, 2026":(["terms.html","refunds.html"].includes(file)?"November 24, 2026":"November 9, 2026")),"policy lacks current effective/update date: "+file);
+ check(html.includes("December 7, 2026"),"policy lacks synchronized effective/update date: "+file);
  check(!/Version 1\.0|Version 2\.0|Before publishing this notice|temporary business contact|draft for review|must be verified before this agreement/i.test(html),
    "policy has draft instructions or temporary information: "+file);
 }
@@ -162,5 +162,11 @@ for(const file of htmls){
 const publicSources=[home,contact,support,site,contactJs,supportJs,intake,ticket].join("\n");
 check(!/sk_live_[A-Za-z0-9]{6}|sk_test_[A-Za-z0-9]{6}|sb_secret_[A-Za-z0-9]{6}|whsec_[A-Za-z0-9]{10}|re_[A-Za-z0-9]{24}/.test(publicSources),
  "secret credentials accidentally included in public website");
+
+check(agreement.includes("Basic and Business care include one scheduled website checkup each week; Continuity care includes scheduled Monday and Friday checkups"),"Care cadence mismatch");
+check(order.includes("each effective December 7, 2026")&&order.includes("Executed copy delivery method"),"Project Order version or execution evidence missing");
+check(["Basic","Business","Continuity"].every(n=>careConsent.includes("□ <strong>"+n+":</strong>")),"Monthly plan selection boxes missing");
+check(careConsent.includes("copy of the signed or electronically authenticated authorization"),"Recurring authorization copy missing");
+check(read("404.html").includes('href="/mx-continuity/index.html"'),"Nested 404 home path not canonical");
 console.log("MX Continuity PASS: "+htmls.length+" pages, "+required.length+" required assets, "+
 references+" local references, original brand/pricing, functional email CTAs, safety gates and public copy.");

@@ -84,11 +84,11 @@ def add_docx(data,path):
     head.text="MX  /  CONTINUITY                                      CUSTOMER LEGAL MASTER"
     head.style="Caption"
     foot=d.sections[0].footer.paragraphs[0]
-    foot.text="MX Continuity  ·  Current site-source master  ·  9 November 2026"
+    foot.text="MX Continuity  ·  Current site-source master  ·  7 December 2026"
     foot.alignment=WD_ALIGN_PARAGRAPH.CENTER
     title=d.add_paragraph(style="Title");title.add_run("MX CONTINUITY")
     p=d.add_paragraph();p.style="Subtitle";p.add_run("Customer Legal & Authorization Master")
-    p=d.add_paragraph();p.add_run("Source: current MX Continuity website files, GitHub main branch, 9 November 2026.")
+    p=d.add_paragraph();p.add_run("Source: current MX Continuity website files, GitHub main branch, 7 December 2026.")
     p=d.add_paragraph();p.add_run("This set contains reusable terms and blank customer forms. Individual agreements require the acceptance and signatures described in the documents. No payment or subscription is activated by this master.")
     d.add_heading("Contents",level=1)
     for i,(label,filename,_) in enumerate(data,1):
@@ -118,7 +118,7 @@ def add_docx(data,path):
                             shade(cells[col],"E8E0D5")
                             for p in cells[col].paragraphs:
                                 for run in p.runs:run.bold=True
-        d.add_paragraph("Website source: https://antonfletch.github.io/theurbanmatrixlab-website/"+filename,style="Caption")
+        d.add_paragraph("Website source: https://theurbanmatrixlab.com/mx-continuity/"+filename,style="Caption")
     d.core_properties.title="MX Continuity | Customer Legal & Authorization Master"
     d.core_properties.subject="Current website-synchronized legal terms and customer authorization forms"
     d.save(path)
@@ -139,7 +139,7 @@ def add_pdf(data,path):
         s=xml_escape(s).replace("□","[ ]").replace("−","-").replace("—","-").replace("•","-")
         return Paragraph(s,st[style])
     body+=[para("MX CONTINUITY","MXTitle"),para("Customer Legal & Authorization Master","MXHeading1"),
-           para("Current site-source copy | 9 November 2026"),
+           para("Current site-source copy | 7 December 2026"),
            para("Compiled from the current MX Continuity website files. These are reusable terms and blank customer forms, not executed customer agreements."),
            para("CONTENTS","MXHeading2")]
     for i,(label,filename,blocks) in enumerate(data,1):body.append(para(f"{i:02d}   {label} | {filename}"))
@@ -168,7 +168,7 @@ def add_pdf(data,path):
                     ("BOTTOMPADDING",(0,0),(-1,-1),5),
                 ]))
                 body.append(tbl);body.append(Spacer(1,10))
-        body.append(para("Source: https://antonfletch.github.io/theurbanmatrixlab-website/"+filename,"MXSmall"))
+        body.append(para("Source: https://theurbanmatrixlab.com/mx-continuity/"+filename,"MXSmall"))
     def footer(canv,doc):
         canv.saveState()
         canv.setFont("Helvetica",8);canv.setFillColor(colors.HexColor("#786b7e"))
