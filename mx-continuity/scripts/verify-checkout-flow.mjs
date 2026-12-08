@@ -105,3 +105,14 @@ assert.equal((await wrongUserHandler(request("basic_setup"))).status,403);
 assert.equal(calls.length,beforeScope,"denied QA scopes must never reach Stripe or the database");
 assert.equal((await scopedHandler(request("basic_setup"))).status,200);
 console.log("Exact sandbox client/invoice scope: PASS");
+
+const addonIDs=["website-graphics-trio","brand-starter-kit","motion-logo","short-promo-video","three-social-clips","domain-connection","business-email-setup","booking-integration","secure-intake-form","payment-integration","analytics-setup","business-launch-setup","brand-visual-kit","brand-in-motion","promo-content-kit","lead-capture-booking","lead-to-payment-setup","monthly-add-on-check-in","custom-add-on"];
+let deniedCount=0;
+for(const tier of ["basic_setup","business_setup","continuity_setup","custom"]){
+ for(const id of addonIDs){
+  const r=await handler(new Request(origin+"/functions/v1/veil-create-checkout",{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify({invoice_id:"cccccccc-cccc-4ccc-8ccc-cccccccccccc",tier,addons:[id]})}));
+  assert.equal(r.status,400);deniedCount++;
+ }
+}
+for(const tier of ["basic_care","business_care","continuity_care"]){assert.equal((await handler(request(tier))).status,400);deniedCount++;}
+console.log("Unsupported billing selections fail closed: PASS "+deniedCount+" cases");

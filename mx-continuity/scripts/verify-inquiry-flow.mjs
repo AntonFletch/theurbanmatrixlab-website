@@ -11,7 +11,7 @@ const validIntake={
   turnstileSiteKey:"1x00000000000000000000AA"
 };
 
-function createHarness({ valid=true, consent=true, failFirst=false, intake=validIntake, selected=[] }={}) {
+function createHarness({ valid=true, consent=true, failFirst=false, intake=validIntake, selected=[], packageKey="basic", token=true }={}) {
   const callbacks = {};
   const buttonCallbacks = {};
   const status = { textContent: "" };
@@ -42,9 +42,9 @@ function createHarness({ valid=true, consent=true, failFirst=false, intake=valid
   };
   const requests = []; const stored={};
   let ids = 0;
-  const location = { search:"?package=basic",origin:"https://theurbanmatrixlab.com",href:"https://theurbanmatrixlab.com/mx-continuity/contact.html" };
+  const location = { search:"?package="+packageKey,origin:"https://theurbanmatrixlab.com",href:"https://theurbanmatrixlab.com/mx-continuity/contact.html" };
   const mock = {
-    window:{MX_INTAKE_CONFIG:intake,turnstile:{render:()=>"qa-widget",getResponse:()=>"qa-turnstile-token",reset:()=>{}}},
+    window:{MX_INTAKE_CONFIG:intake,turnstile:{render:()=>"qa-widget",getResponse:()=>token?"qa-turnstile-token":"",reset:()=>{}}},
     document:{head:{appendChild(script){script.onload?.();}},createElement:()=>({setAttribute(){}}),getElementById(id){
       return {"inquiry-form":form,"email-inquiry-btn":button,"form-status":status}[id]||null;
     }},
@@ -139,3 +139,67 @@ long.fields.description.value="x".repeat(3000);
 await long.click();
 assert(long.requests.length===0,"oversized combined details submitted");
 console.log("MX add-on catalog, package linkage, selection-only, all options and length guard: PASS");
+
+const tiers={basic:"Basic — $89 setup",business:"Business — $199 setup",continuity:"Continuity — $400 setup",custom:"Custom quote"};
+let single=0,pair=0,additional=0;
+async function exercise(packageKey,selected,description=""){
+ const h=createHarness({packageKey,selected});
+ h.fields.description.value=description;
+ await h.click();
+ assert(h.requests.length===1,"request count "+packageKey);
+ const payload=h.requests[0];
+ assert(payload.package_interest===tiers[packageKey],"package drift "+packageKey);
+ const expected=catalog.filter(x=>selected.includes(x[1]));
+ const details=expected.length?"Requested add-ons (inquiry only; final quote required):\n"+expected.map(x=>"• "+x[2]).join("\n")+(description?"\n\nAdditional project details:\n"+description:""):description;
+ assert(payload.project_details===details,"incorrect add-ons "+packageKey+" "+selected.join(","));
+ assert(payload.contact_consent===true,"consent missing");
+ assert(h.location.href==="submission-status.html","no confirmation");
+ await h.click();
+ assert(h.requests.length===1,"duplicate");
+}
+for(const packageKey of Object.keys(tiers)){
+ for(const [,id] of catalog){await exercise(packageKey,[id]);single++;}
+ for(let i=0;i<catalog.length;i++)for(let j=i+1;j<catalog.length;j++){await exercise(packageKey,[catalog[i][1],catalog[j][1]]);pair++;}
+ await exercise(packageKey,catalog.map(x=>x[1]));additional++;
+ await exercise(packageKey,[],"Details only");additional++;
+ await exercise(packageKey,[catalog[5][1],catalog[17][1],"unknown"],"Extra details");additional++;
+ for(const opts of [{intake:{...validIntake,enabled:false}},{intake:{...validIntake,allowedOrigin:"https://preview.invalid"}},{consent:false},{token:false},{selected:[],description:""},{selected:["unknown"],description:""},{selected:catalog.map(x=>x[1]),description:"x".repeat(3000)}]){
+  const h=createHarness({packageKey,selected:[catalog[0][1]],...opts});
+  if(Object.hasOwn(opts,"description"))h.fields.description.value=opts.description;
+  await h.click();assert(h.requests.length===0,"negative case submitted "+packageKey);additional++;
+ }
+ const h=createHarness({packageKey,selected:[catalog[0][1]],failFirst:true});await h.click();assert(!h.stored["mx.confirmed-submission"],"false confirmation");await h.click();assert(h.requests.length===2&&h.requests[0].request_id===h.requests[1].request_id,"retry failed");additional++;
+}
+for(const [,id,title] of catalog){const label=title.replaceAll("&","&amp;");assert(addonPage.includes('value="'+id+'" data-addon-title="'+label+'"'),"HTML catalog drift "+id);}
+console.log("Expanded inquiry matrix: PASS "+single+" single, "+pair+" pair, "+additional+" additional, "+catalog.length+" catalog labels");
+
+import {ADDONS,planDraft} from "../server-functions/veil-create-checkout/_shared/quote-draft.mjs";
+const approved={basic:[8900,2500],business:[19900,4900],continuity:[40000,8900],custom:[null,null]};
+let quoteCases=0;
+for(const [packageId,[setup,care]] of Object.entries(approved)){
+ for(const a of ADDONS){
+  const result=planDraft({packageId,addonIds:[a.id],careRequested:true,websiteCount:2});
+  assert(result.paymentAuthorized===false&&result.quoteRequiresWrittenApproval,"draft authorized payment");
+  assert(result.setupEstimateCents===(setup===null||a.kind==="custom"?null:setup+(a.kind==="recurring"?0:a.cents)),"setup amount mismatch");
+  assert(result.monthlyEstimateCents===(care===null?null:care+(a.kind==="recurring"?3000:0)),"monthly amount mismatch");
+  assert(result.review.includes("care_consent_required"),"missing care consent gate");
+  if(a.kind==="recurring")assert(result.review.includes("check_in_consent_required"),"missing check-in consent gate");
+  quoteCases++;
+ }
+ for(let i=0;i<ADDONS.length;i++)for(let j=i+1;j<ADDONS.length;j++){
+  const a=ADDONS[i],b=ADDONS[j],r=planDraft({packageId,addonIds:[a.id,b.id]});
+  const overlapping=a.covers.some(x=>b.covers.includes(x));
+  assert(r.overlaps.length>0===overlapping,"overlap mismatch");
+  if(overlapping)assert(r.setupEstimateCents===null&&r.review.includes("overlapping_deliverables"),"duplicate service priced");
+  assert(!r.paymentAuthorized,"draft authorized payment");quoteCases++;
+ }
+ const all=planDraft({packageId,addonIds:ADDONS.map(x=>x.id)});
+ assert(all.setupEstimateCents===null&&all.overlaps.length>0&&!all.paymentAuthorized,"all add-ons should need review");quoteCases++;
+ const duplicate=planDraft({packageId,addonIds:["domain-connection","domain-connection"]});
+ assert(duplicate.selected.length===1&&duplicate.setupEstimateCents===(setup===null?null:setup+3900),"repeat item was double counted");quoteCases++;
+}
+for(const options of [{packageId:"unknown"},{packageId:"basic",addonIds:["unknown"]},{packageId:"basic",websiteCount:0},{packageId:"basic",websiteCount:1.5}]){
+ let rejected=false;try{planDraft(options)}catch{rejected=true}assert(rejected,"invalid draft accepted");quoteCases++;
+}
+assert(ADDONS.every(x=>catalog.some(([,id,title])=>id===x.id&&title===x.title)),"draft catalog drift");
+console.log("Quote draft matrix: PASS "+quoteCases+" cases (no payment, overlaps blocked, recurring separated)");
