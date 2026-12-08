@@ -15,7 +15,7 @@ const tables={
  veil_support_tickets:[{id:ticketId,ticket_code:'TKT-TEST000001',subject:'Synthetic support test',requester_name:'QA',requester_email:'qa@example.invalid',description:'Synthetic only',priority:'normal',source:'client_portal',status:'open',created_at:at}],
  veil_invoices:[{id:'44444444-4444-4444-8444-444444444444',invoice_no:'QA-MXC-FIXTURE',status:'paid',amount_cents:8900,created_at:at}]
 };
-const fixtureSdk='const tables='+JSON.stringify(tables)+'; export function createClient(){const user={id:'+JSON.stringify(ownerId)+',email:"owner@example.invalid"};return {auth:{getUser:async()=>({data:{user},error:null}),getSession:async()=>({data:{session:{user,access_token:"synthetic-only"}},error:null}),signOut:async()=>({error:null})},from(table){return {select(){return this},order(){return this},limit(){return Promise.resolve({data:tables[table]||[],error:null})}}}}}';
+const fixtureSdk='const tables='+JSON.stringify(tables)+'; export function createClient(){const user={id:'+JSON.stringify(ownerId)+',email:"owner@example.invalid"};return {async rpc(name,args){if(name!=="mx_combined_invoice_draft")return {error:{message:"unexpected RPC"}};if(args.p_package!=="basic"||args.p_addons.length!==2||!args.p_addons.includes("domain-connection")||!args.p_addons.includes("monthly-add-on-check-in"))return {error:{message:"fixture mismatch"}};const line=(code,name,quantity,unit_cents,pricing_kind)=>({code,name,quantity,unit_cents,pricing_kind,line_total_cents:quantity*unit_cents});const care=args.p_care_requested,qty=args.p_website_count;return {data:{status:"draft_only",currency:"usd",payment_authorized:false,third_party_fees_excluded:true,setup_estimate_cents:12800,monthly_estimate_cents:(care?2500:0)+qty*1500,setup_is_starting:false,blockers:["written_scope_approval_required","payment_disabled","check_in_consent_required",...(care?["care_consent_required"]:[])],setup_lines:[line("matrix-continuity-setup-89","Basic",1,8900,"fixed"),line("mx-addon-domain-connection","Domain",1,3900,"fixed")],monthly_lines:[...(care?[line("matrix-continuity-basic-25","Care",1,2500,"recurring")]:[]),line("mx-addon-monthly-add-on-check-in","Check-in",qty,1500,"recurring")]},error:null}},auth:{getUser:async()=>({data:{user},error:null}),getSession:async()=>({data:{session:{user,access_token:"synthetic-only"}},error:null}),signOut:async()=>({error:null})},from(table){return {select(){return this},order(){return this},limit(){return Promise.resolve({data:tables[table]||[],error:null})}}}}}';
 (async()=>{
  const browser=await chromium.launch();
  const context=await browser.newContext({reducedMotion:'reduce',serviceWorkers:'block'});
@@ -73,7 +73,11 @@ const fixtureSdk='const tables='+JSON.stringify(tables)+'; export function creat
    assert.match(await inquiry.textContent(),/Optional monthly estimate: \$15\.00/);
    await inquiry.getByText(' Include optional monthly website care in estimate',{exact:false}).locator('input').check();
    assert.match(await inquiry.textContent(),/Optional monthly estimate: \$40\.00/);
+   await inquiry.getByRole('button',{name:'Verify itemized draft'}).click();
+   await inquiry.getByText('Server-verified itemized draft — not payable.',{exact:true}).waitFor();
+   assert.match(await inquiry.textContent(),/Check-in · 1 × \$15\.00 · \$15\.00/);
    await inquiry.locator('input[value="business-launch-setup"]').check();
+   assert.equal(await inquiry.getByText('Server-verified itemized draft — not payable.',{exact:true}).count(),0);
    assert.match(await inquiry.textContent(),/Overlapping deliverables selected/);
    assert.match(await inquiry.textContent(),/Setup estimate: Manual quote required/);
    await layout(w,'customers');

@@ -229,7 +229,7 @@
       if(initialized){panel.hidden=!panel.hidden;button.setAttribute("aria-expanded",String(!panel.hidden));return;}
       button.disabled=true;status.textContent="Loading quote preview…";
       try{
-        const {ADDONS,planDraft,inquiryDraftInput}=await import("/mx-continuity/assets/quote-draft.mjs");
+        const {ADDONS,planDraft,inquiryDraftInput,verifyInvoiceDraft}=await import("/mx-continuity/assets/quote-draft.mjs");
         const initial=inquiryDraftInput(inquiry);
         if(!initial.packageId){status.textContent="Package not recognized. Review the original inquiry manually.";return;}
         const intro=el("p","","Draft estimate only — review scope and obtain written approval. No invoice or payment is created.");
@@ -252,8 +252,31 @@
         const totals=el("div","");totals.setAttribute("aria-live","polite");panel.appendChild(totals);
         const money=c=>c===null?"Manual quote required":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(c/100);
         const warnings={custom_package_quote:"Custom package requires a written quote.",overlapping_deliverables:"Overlapping deliverables selected. Resolve duplicates before pricing.",scope_and_price_confirmation:"Starting-price or custom scope requires written confirmation.",care_consent_required:"Monthly care requires separate customer authorization.",check_in_consent_required:"Monthly add-on check-in requires separate authorization for each website."};
+        const verifyButton=el("button","button subtle","Verify itemized draft");
+        verifyButton.type="button";
+        const verified=el("div","");verified.setAttribute("aria-live","polite");
+        panel.appendChild(verifyButton);panel.appendChild(verified);
+        let revision=0;
+        const options=()=>({packageId:initial.packageId,addonIds:[...selected],websiteCount:Number(count.value),careRequested:care.checked});
+        verifyButton.addEventListener("click",async()=>{
+          const ownRevision=++revision, current=options();
+          verified.replaceChildren(el("p","","Checking database pricing…"));verifyButton.disabled=true;
+          try{
+            const {data,error}=await client.rpc("mx_combined_invoice_draft",{p_package:current.packageId,p_addons:current.addonIds,p_website_count:current.websiteCount,p_care_requested:current.careRequested});
+            if(ownRevision!==revision)return;
+            if(error||!verifyInvoiceDraft(current,data))throw Error("draft_mismatch");
+            verified.replaceChildren(el("p","","Server-verified itemized draft — not payable."));
+            for(const [label,lines] of [["One-time setup items",data.setup_lines],["Optional monthly items",data.monthly_lines]]){
+              verified.appendChild(el("strong","",label));
+              if(!lines.length)verified.appendChild(el("p","","None"));
+              for(const line of lines)verified.appendChild(el("p","",line.name+" · "+line.quantity+" × "+money(line.unit_cents)+" · "+money(line.line_total_cents)));
+            }
+          }catch{if(ownRevision===revision)verified.replaceChildren(el("p","","Database pricing could not be verified. Do not approve or bill this draft."));}
+          finally{if(ownRevision===revision)verifyButton.disabled=false;}
+        });
         function render(){
-          const draft=planDraft({packageId:initial.packageId,addonIds:[...selected],websiteCount:Number(count.value),careRequested:care.checked});
+          revision++;verified.replaceChildren();verifyButton.disabled=false;
+          const draft=planDraft(options());
           totals.replaceChildren();
           totals.appendChild(el("p","","Setup estimate: "+(draft.setupIsStarting&&draft.setupEstimateCents!==null?"From ":"")+money(draft.setupEstimateCents)));
           totals.appendChild(el("p","","Optional monthly estimate: "+money(draft.monthlyEstimateCents)));

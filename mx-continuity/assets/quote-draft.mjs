@@ -220,3 +220,24 @@ export function inquiryDraftInput(record={}){
  }
  return {packageId,addonIds:[...selected],unrecognizedCount:unrecognized.length};
 }
+
+const packageCodes=Object.freeze({basic:["matrix-continuity-setup-89","matrix-continuity-basic-25"],business:["matrix-continuity-setup-199","matrix-continuity-business-49"],continuity:["matrix-continuity-setup-400","matrix-continuity-care-89"]});
+// Compare the read-only server manifest with the independent approved browser catalog.
+export function verifyInvoiceDraft(options,server){
+ const local=planDraft(options);
+ if(!server||server.status!=="draft_only"||server.currency!=="usd"||server.payment_authorized!==false||server.third_party_fees_excluded!==true||
+    server.setup_estimate_cents!==local.setupEstimateCents||server.monthly_estimate_cents!==local.monthlyEstimateCents||server.setup_is_starting!==local.setupIsStarting||
+    !Array.isArray(server.blockers)||!["written_scope_approval_required","payment_disabled",...local.review].every(x=>server.blockers.includes(x)))return false;
+ const setup=[],monthly=[];
+ const make=(code,quantity,unit_cents,pricing_kind)=>({code,quantity,unit_cents,pricing_kind,line_total_cents:unit_cents===null?null:unit_cents*quantity});
+ const codes=packageCodes[options.packageId], prices=packages[options.packageId];
+ if(codes){setup.push(make(codes[0],1,prices[0],"fixed"));if(options.careRequested)monthly.push(make(codes[1],1,prices[1],"recurring"));}
+ for(const item of ADDONS.filter(x=>local.selected.includes(x.id))){
+   const isRecurring=item.kind==="recurring";
+   (isRecurring?monthly:setup).push(make("mx-addon-"+item.id,isRecurring?(options.websiteCount??1):1,item.cents,item.kind));
+ }
+ function same(actual,expected){
+   return Array.isArray(actual)&&actual.length===expected.length&&expected.every(x=>actual.filter(y=>y&&Object.keys(x).every(k=>y[k]===x[k])&&typeof y.name==="string"&&y.name.length>0).length===1);
+ }
+ return same(server.setup_lines,setup)&&same(server.monthly_lines,monthly);
+}

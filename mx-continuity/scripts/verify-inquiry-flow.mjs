@@ -173,7 +173,7 @@ for(const packageKey of Object.keys(tiers)){
 for(const [,id,title] of catalog){const label=title.replaceAll("&","&amp;");assert(addonPage.includes('value="'+id+'" data-addon-title="'+label+'"'),"HTML catalog drift "+id);}
 console.log("Expanded inquiry matrix: PASS "+single+" single, "+pair+" pair, "+additional+" additional, "+catalog.length+" catalog labels");
 
-import {ADDONS,planDraft,inquiryDraftInput} from "../assets/quote-draft.mjs";
+import {ADDONS,planDraft,inquiryDraftInput,verifyInvoiceDraft} from "../assets/quote-draft.mjs";
 const approved={basic:[8900,2500],business:[19900,4900],continuity:[40000,8900],custom:[null,null]};
 let quoteCases=0;
 for(const [packageId,[setup,care]] of Object.entries(approved)){
@@ -215,3 +215,10 @@ assert(inquiryDraftInput({package_interest:"Basic — $89 setup",project_details
 assert(inquiryDraftInput({package_interest:"unknown"}).packageId===null,"unknown package accepted");parserCases++;
 assert(inquiryDraftInput({package_interest:"Basic — $89 setup",project_details:"Requested add-ons (inquiry only; final quote required):\n• Fake $1"}).unrecognizedCount===1,"unknown title accepted");parserCases++;
 console.log("Owner inquiry draft parser: PASS "+parserCases+" cases");
+
+const manifestOptions={packageId:"basic",addonIds:["domain-connection","monthly-add-on-check-in"],websiteCount:2,careRequested:true};
+const fixtureLine=(code,name,quantity,unit_cents,pricing_kind)=>({code,name,quantity,unit_cents,line_total_cents:quantity*unit_cents,pricing_kind});
+const manifest={status:"draft_only",currency:"usd",payment_authorized:false,third_party_fees_excluded:true,setup_estimate_cents:12800,monthly_estimate_cents:5500,setup_is_starting:false,blockers:["written_scope_approval_required","payment_disabled","care_consent_required","check_in_consent_required"],setup_lines:[fixtureLine("matrix-continuity-setup-89","Basic",1,8900,"fixed"),fixtureLine("mx-addon-domain-connection","Domain",1,3900,"fixed")],monthly_lines:[fixtureLine("matrix-continuity-basic-25","Care",1,2500,"recurring"),fixtureLine("mx-addon-monthly-add-on-check-in","Check-in",2,1500,"recurring")]};
+assert(verifyInvoiceDraft(manifestOptions,manifest),"valid itemized manifest rejected");
+for(const tampered of [{...manifest,payment_authorized:true},{...manifest,setup_estimate_cents:1},{...manifest,monthly_estimate_cents:1},{...manifest,blockers:[]},{...manifest,setup_lines:[...manifest.setup_lines,manifest.setup_lines[0]]},{...manifest,monthly_lines:[manifest.monthly_lines[0],{...manifest.monthly_lines[1],quantity:1}]},{...manifest,status:"open"},{...manifest,currency:"eur"}])assert(!verifyInvoiceDraft(manifestOptions,tampered),"unsafe manifest accepted");
+console.log("Itemized invoice response verification: PASS (9 cases)");
