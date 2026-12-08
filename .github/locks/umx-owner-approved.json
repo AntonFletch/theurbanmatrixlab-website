@@ -12,9 +12,9 @@
     "login.html": "c0599f55b808f40dfefc53dfa2acf3395f970497",
     "assets/umx-header-logo.png": "d19f50b4b0e6c4922e81c79139d140d5f44f30bf",
     "favicon.svg": "244a405da3af1e0922d8b28a4eee0515ab5074f3",
-    "mx-continuity/app/index.html": "35ebd2932cfca984699a72d3685f8d2ce198c7b5",
-    "mx-continuity/app/client-access.mjs": "28ece69219cc54d34f2bd003adaa52c81681720c"
+    "mx-continuity/app/index.html": "e4e246c6c00e634fcdbdb37afde592149cb0e421",
+    "mx-continuity/app/client-access.mjs": "c6eff6e6b80ab24365b8db22b419fafc282b2fe7"
   },
   "rule": "Only these approved files define the active owner design. Mobile and desktop use the same responsive source. Do not restore obsolete designs or routes. Changes require explicit owner approval and a reviewed lock update. Historical records are retained for recovery only.",
-  "latest_authorized_change": "Restore functional scoped client sign-in at owner's request; old dashboard stays deleted. No change to approved owner visual source or public website pages. New client access layout awaits direct owner review."
+  "latest_authorized_change": "Correct owner-account navigation from payment status and client portal; no visual or pricing changes. Client records remain membership scoped."
 }

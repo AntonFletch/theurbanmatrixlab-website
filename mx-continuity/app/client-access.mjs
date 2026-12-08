@@ -28,6 +28,10 @@ async function open(){
  const generation=++revision;clear();form.hidden=true;
  const {data:{user},error}=await db.auth.getUser();if(generation!==revision)return;
  if(error||!user){form.hidden=false;say("Sign in with your authorized client account.");return;}
+ const {data:staff,error:staffError}=await db.from("veil_memberships").select("role,active").eq("user_id",user.id).maybeSingle();
+ if(generation!==revision)return;
+ if(staffError){form.hidden=false;say("Account permissions could not be verified. Try again.");return;}
+ if(staff?.active===true&&staff.role==="origin"){location.replace("/master.html");return;}
  const {data:membership,error:me}=await db.from("veil_client_users").select("client_id").eq("user_id",user.id).eq("active",true);
  if(generation!==revision)return;
  if(me||!membership?.length){form.hidden=false;say("This account has no verified client access. Sign in with an authorized client account.");return;}

@@ -7,7 +7,7 @@
 <h1 id="payment-heading" class="section-title">Check your payment status</h1>
 <p id="payment-detail">Returning from checkout does not confirm a payment. Your account shows the recorded invoice status after payment processing.</p>
 <p id="payment-cancel-note">If you cancelled checkout, your invoice may remain open. Check its status before starting another payment.</p>
-<p><a class="button button-gold" href="app/">Open your account</a></p>
+<p><a id="payment-account" class="button button-gold" href="app/">Open your account</a></p>
 <p>Need help? <a href="support.html">Contact support</a> or email <a href="mailto:TheUrbanMatrixLab@outlook.com">TheUrbanMatrixLab@outlook.com</a>.</p>
 <p><a href="./">Return to MX Continuity</a></p>
 <p id="payment-reference" role="status"></p><button id="payment-refresh" class="button button-gold" hidden>Check payment status</button></article></main><script type="module">
@@ -16,6 +16,19 @@ const invoice="e736a4b8-6422-4ac6-a929-e563cb93212d";
 {
  const db=createClient("https://xdaxbueyftyljsrhabpx.supabase.co","sb_publishable_eZ5ydFnC0SESdeT9Up_-0A_Mez9ljvZ");
  const heading=document.getElementById("payment-heading"),detail=document.getElementById("payment-detail"),ref=document.getElementById("payment-reference"),refresh=document.getElementById("payment-refresh"),cancelNote=document.getElementById("payment-cancel-note");
+ const account=document.getElementById("payment-account");
+ async function accountDestination(){
+  const {data:{user},error}=await db.auth.getUser();
+  if(error||!user)return "app/";
+  const {data:membership,error:permissionError}=await db.from("veil_memberships").select("role,active").eq("user_id",user.id).maybeSingle();
+  if(permissionError)throw Error("Account permissions could not be verified.");
+  return membership?.active===true&&membership.role==="origin"?"/master.html#finance":"app/";
+ }
+ account.addEventListener("click",async event=>{
+  event.preventDefault();
+  try{location.assign(await accountDestination());}catch{ref.textContent="Account access could not be verified. Please try again.";}
+ });
+ accountDestination().then(path=>{account.href=path;}).catch(()=>{});
  async function check(){
   const {data:{user},error}=await db.auth.getUser();if(error||user?.id!=="911c5136-591f-4493-b6c5-9a1d37d25a13")return;
   const {data:row,error:readError}=await db.from("veil_invoices").select("invoice_no,status,amount_cents,currency,paid_at").eq("id",invoice).maybeSingle();
