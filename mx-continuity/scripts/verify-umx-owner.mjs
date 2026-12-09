@@ -66,3 +66,8 @@ check(dashboard.includes("@supabase/supabase-js@2.118.0")&&!master.includes("@su
 
 check(!dashboard.includes('"/mx-continuity/app/"')&&!master.includes('href="/mx-continuity/app/"'),"owner records must stay in owner workspace");
 check(dashboard.includes("!isSandboxInvoice(x)")&&dashboard.includes("Test only; excluded from real totals"),"sandbox invoice separation missing");
+
+check(login.includes('minlength="16"')&&login.includes('a.length<16'),"16-character password reset guard missing");
+check(login.includes("challengeAndVerify")&&login.includes("currentLevel!=='aal2'")&&login.includes("listFactors")&&login.includes("id=\"mfa-form\""),"owner authenticator challenge missing");
+check(login.includes("await openVerifiedDestination(destination)")&&login.includes("await openVerifiedDestination(await routeForRole"),"owner login routes must check MFA");
+console.log("Owner MFA login and reset guard source checks: PASS; genuine MFA and database enforcement require separate verification");
