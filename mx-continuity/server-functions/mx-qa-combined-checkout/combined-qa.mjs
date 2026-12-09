@@ -58,7 +58,7 @@ export function createCombinedQAHandler({config,stripe,admin,verifiedUser}){
     discount={discounts:[{coupon:cid}]};
    }
    const metadata={business:'mx_continuity',test_only:'true',mx_qa_combined_order:order.order_id};
-   const params={mode:'payment',payment_method_types:['card'],line_items:order.lines.map(l=>({price:l.price_id,quantity:1})),...discount,automatic_tax:{enabled:false},
+   const params={mode:'payment',allowed_payment_method_types:['card'],line_items:order.lines.map(l=>({price:l.price_id,quantity:1})),...discount,automatic_tax:{enabled:false},
     client_reference_id:order.order_id,metadata,payment_intent_data:{metadata},
     success_url:ORIGIN+'/mx-continuity/qa-combined.html?returned=1',cancel_url:ORIGIN+'/mx-continuity/qa-combined.html?cancelled=1'};
    const session=await stripe.checkout.sessions.create(params,{idempotencyKey:'mxqa-combined-session/'+order.order_id});
