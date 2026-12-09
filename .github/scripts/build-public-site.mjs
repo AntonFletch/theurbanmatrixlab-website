@@ -32,7 +32,6 @@ const manifest=[
   "about.html",
   "assets/anthony-missoula-overlook-mobile.jpg",
   "assets/anthony-missoula-overlook.jpg",
-  "assets/umx-approved-homepage.png",
   "assets/umx-emblem-transparent.png",
   "assets/umx-firmament-intro.webp",
   "assets/umx-header-logo.png",
