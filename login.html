@@ -19,17 +19,17 @@ const login=document.getElementById('login-form'),setPassword=document.getElemen
 function ownerRequested(){
   const raw=new URLSearchParams(location.search).get('next');
   if(!raw)return false;
-  try{const target=new URL(raw,location.origin);return target.origin===location.origin&&target.pathname==='/master.html';}catch{return false;}
+  try{const target=new URL(raw,location.origin);return target.origin===location.origin&&['/master.html','/master'].includes(target.pathname);}catch{return false;}
 }
 function ownerReturnPath(){
   const raw=new URLSearchParams(location.search).get('next');
-  if(!raw||!raw.startsWith('/master.html'))return '/master.html';
+  if(!raw||!raw.startsWith('/')||raw.startsWith('//'))return '/master.html';
   let target;
   try{target=new URL(raw,location.origin);}catch{return '/master.html';}
-  if(target.origin!==location.origin||target.pathname!=='/master.html')return '/master.html';
+  if(target.origin!==location.origin||!['/master.html','/master'].includes(target.pathname))return '/master.html';
   if([...target.searchParams].some(([key,value])=>!['lead','ticket'].includes(key)||!/^[0-9a-f-]{36}$/i.test(value)))return '/master.html';
   if(target.hash&&!/^#(?:overview|businesses|alerts|automation|monitoring|customers|finance|activity|access)$/.test(target.hash))return '/master.html';
-  return target.pathname+target.search+target.hash;
+  return '/master.html'+target.search+target.hash;
 }
 const routeForRole=async(r,userId)=>{r=String(r||'').toLowerCase();if(['owner','admin'].includes(r)&&userId){const {data:m,error}=await supabase.from('veil_memberships').select('role,active').eq('user_id',userId).maybeSingle();if(error)throw new Error('Owner access could not be verified. Try signing in again.');if(m?.role==='origin'&&m.active===true)return ownerReturnPath();}if(ownerRequested())throw new Error('This link requires the owner account. Sign in with your UMX owner email and password.');if(['owner','admin','dispatcher','manager','employee','staff','worker'].includes(r)&&userId){const {data:m,error}=await supabase.from('veil_memberships').select('role,active').eq('user_id',userId).maybeSingle();if(error)throw new Error('Team access could not be verified. Try signing in again.');if(m?.active===true&&['council','architect','operator','owner','admin','manager','staff'].includes(m.role))return '/mx-continuity/app/';throw new Error('No authorized team workspace is assigned to this account.');}if(r==='customer'||r==='client'){const {data:clients,error:ce}=await supabase.from('veil_client_users').select('client_id').eq('user_id',userId).eq('active',true).limit(1);if(ce)throw new Error('Client access could not be verified. Try signing in again.');if(clients?.length)return '/mx-continuity/app/';throw new Error('Your client workspace has not been activated. Contact MX Continuity support.');}throw new Error('No authorized workspace is assigned to this account.');};
 const mfaForm=document.getElementById('mfa-form'),mfaCode=document.getElementById('mfa-code'),mfaStatus=document.getElementById('mfa-status');

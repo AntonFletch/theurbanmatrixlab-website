@@ -9,12 +9,12 @@
     "master.html": "6ccaeaf6d7c5246d59209a1e4d4b3ee0cef3ebaf",
     "master.css": "5618adb1a0b5abed356fafafc66bc46e63f6d8cf",
     "master.js": "63b6280965b75d5ae66178f401d40a04722d0dcd",
-    "login.html": "a08e7971070fa23d008234cf84423d7db1009ae5",
+    "login.html": "719ebf5457a0de0bc3aad974e87fd5d01aacecd8",
     "assets/umx-header-logo.png": "d19f50b4b0e6c4922e81c79139d140d5f44f30bf",
     "favicon.svg": "244a405da3af1e0922d8b28a4eee0515ab5074f3",
     "mx-continuity/app/index.html": "e4e246c6c00e634fcdbdb37afde592149cb0e421",
     "mx-continuity/app/client-access.mjs": "c6eff6e6b80ab24365b8db22b419fafc282b2fe7"
   },
   "rule": "Only these approved files define the active owner design. Mobile and desktop use the same responsive source. Do not restore obsolete designs or routes. Changes require explicit owner approval and a reviewed lock update. Historical records are retained for recovery only.",
-  "latest_authorized_change": "Owner-directed security work: owner MFA challenge screen in existing login form style and 16-character reset validation. Dashboard/public visual layouts unchanged. Database-wide MFA enforcement remains gated on real owner verification."
+  "latest_authorized_change": "Owner-directed routing correction: accept the canonical clean /master path and normalize to /master.html for existing MFA enforcement; no visual design change. Prior 16-character reset and authenticator challenge preserved."
 }

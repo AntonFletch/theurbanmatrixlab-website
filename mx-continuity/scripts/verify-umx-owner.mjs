@@ -24,7 +24,8 @@ new vm.Script("(async()=>{\n" + loginSource + "\n})()", {filename:"login.html"})
 new vm.Script(dashboard, {filename:"master.js"});
 check(login.includes("return ownerReturnPath()"), "owner redirect no longer preserves requested destination");
 check(login.includes("target.origin!==location.origin"), "owner redirect missing same-origin guard");
-check(login.includes("target.pathname!=='/master.html'"), "owner redirect missing path guard");
+check(login.includes("!['/master.html','/master'].includes(target.pathname)")&&login.includes("target.origin!==location.origin"), "owner redirect missing same-origin path guard");
+check(login.includes("return '/master.html'+target.search+target.hash;"),"clean owner path must normalize to MFA-protected destination");
 check(dashboard.includes("next=\"+encodeURIComponent(next)"), "master access gate does not preserve record link");
 check(master.includes("id=\"gate-login\""), "master access gate missing");
 check(dashboard.includes("mx_project_inquiries")&&dashboard.includes("supportTicketRecord"),"record views missing");
