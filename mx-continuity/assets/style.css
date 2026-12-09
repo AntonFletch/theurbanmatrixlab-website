@@ -29,3 +29,13 @@
 
 /* Mobile and keyboard accessibility: allow intrinsic form content to shrink. */
 .surface,.contact-form,.field{min-width:0}.field input:not([type=checkbox]),.field select,.field textarea{width:100%;max-width:100%;min-width:0}.field input[type=checkbox]{min-height:0;accent-color:var(--gold)}.field select:focus-visible,.policy-content table:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}.surface{overflow-wrap:anywhere}
+
+/* Owner-requested parent homepage link, limited to the MX Continuity homepage header. */
+.mx-parent-home-header .header-inner{height:100px}
+.mx-brand-stack{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:0 1 304px;min-width:0;gap:2px}
+.mx-brand-stack .brand{flex:0 1 auto;max-width:100%}
+.mx-parent-home{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:2px 6px 2px 0;color:var(--gold2);font-size:.78rem;font-weight:650;line-height:1.2;white-space:nowrap}
+.mx-parent-home img{width:24px;height:24px;object-fit:contain;display:block}
+.mx-parent-home:hover span{text-decoration:underline}
+@media(max-width:790px){.mx-parent-home-header .header-inner{height:96px}.mx-parent-home-header .main-nav{top:96px}.mx-brand-stack{flex-basis:275px}}
+@media(max-width:430px){.mx-brand-stack{flex-basis:210px}.mx-parent-home{font-size:.75rem}}

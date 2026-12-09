@@ -21,6 +21,8 @@ const required=[
 for(const file of required)check(fs.existsSync(path.join(root,file)),"missing "+file);
 const home=read("index.html"),site=read("assets/site.js"),contact=read("contact.html");
 const portal=read("app/index.html");
+
+check(home.includes('class="mx-parent-home" href="https://theurbanmatrixlab.com/"')&&home.includes('src="https://theurbanmatrixlab.com/assets/umx-header-logo.png"'),"UMX parent homepage logo link missing or wrong destination");
 check(home.includes('href="app/"'),"homepage missing client portal route");
 check(home.includes('href="live/"'),"homepage missing private video and group chat link");
 check(portal.includes("Client Portal")&&portal.includes("client-access.mjs"),"client access route missing");
