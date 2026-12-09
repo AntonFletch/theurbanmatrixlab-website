@@ -10,3 +10,7 @@
 /mx-continuity/scripts/* /404.html 302
 /mx-continuity/server-functions/* /404.html 302
 /.github/* /404.html 302
+
+# Historical design reference and obsolete deployment marker are not public assets.
+/assets/umx-approved-homepage.png /404.html 302
+/deploy-trigger.txt /404.html 302
