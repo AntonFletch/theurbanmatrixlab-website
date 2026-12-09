@@ -1,0 +1,27 @@
+name: Contractor development browser QA
+on:
+  push:
+    branches: ['mx-continuity/contractor-demo']
+    paths:
+      - 'mx-continuity/operations/contractor-demo.html'
+      - 'mx-continuity/scripts/verify-contractor-demo.mjs'
+      - 'mx-continuity/scripts/verify-contractor-browser.mjs'
+      - 'mx-continuity/scripts/verify-contractor-providers.mjs'
+      - 'mx-continuity/server-functions/mx-contractor-qa/**'
+      - '.github/workflows/mx-contractor-development-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node mx-continuity/scripts/verify-contractor-demo.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node mx-continuity/scripts/verify-contractor-browser.mjs
+      - run: node mx-continuity/scripts/verify-contractor-providers.mjs
