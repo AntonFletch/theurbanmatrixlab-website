@@ -2,3 +2,11 @@
 /zoom/ https://us05web.zoom.us/j/3724811504 302
 
 # Approved featured-artist public address
+/jeremy-emmons /JeremyEmmons/ 302
+/jeremy-emmons/ /JeremyEmmons/ 302
+
+# Defense in depth for the legacy root publishing configuration; build allowlist is the actual exclusion.
+/mx-continuity/operations/* /404.html 302
+/mx-continuity/scripts/* /404.html 302
+/mx-continuity/server-functions/* /404.html 302
+/.github/* /404.html 302

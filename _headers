@@ -1,6 +1,8 @@
 /*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
   Cache-Control: no-store
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 
 # The independent Jeremy Emmons gallery is public; all other private UMX pages stay blocked.
 /jeremy-emmons/*
@@ -8,3 +10,16 @@
   X-Robots-Tag: index, follow, max-image-preview:large
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Apply on the canonical root deployment; do not change approved markup.
+/login.html
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/master.html
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/mx-continuity/*
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+/mx-continuity/add-ons.html
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
