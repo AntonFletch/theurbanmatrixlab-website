@@ -12,6 +12,11 @@ for(const [path,expected] of Object.entries(lock.files)){
   const actual=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
   check(actual===expected,"approved owner design changed without lock update: "+path);
 }
+for(const page of ["index.html","about.html"]){
+  const source=fs.readFileSync(page,"utf8");
+  const links=[...source.matchAll(/href="([^"]+)">Owner (?:Login|Access)<\/a>/g)];
+  check(links.length===2&&links.every(m=>m[1]==="/login.html?reauth=1&amp;next=%2Fmaster.html"),"desktop and mobile owner links must require reauthentication and owner-only destination: "+page);
+}
 const login = fs.readFileSync("login.html", "utf8");
 check(!/return['"](?:owner|employee|customer)\.html['"]/.test(login),"retired login destination restored");
 const dashboard = fs.readFileSync("master.js", "utf8");
