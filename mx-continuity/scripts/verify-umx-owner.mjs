@@ -30,7 +30,7 @@ new vm.Script(dashboard, {filename:"master.js"});
 check(login.includes("return ownerReturnPath()"), "owner redirect no longer preserves requested destination");
 check(login.includes("target.origin!==location.origin"), "owner redirect missing same-origin guard");
 check(login.includes("!['/master.html','/master'].includes(target.pathname)")&&login.includes("target.origin!==location.origin"), "owner redirect missing same-origin path guard");
-check(login.includes("return '/master.html'+target.search+target.hash;"),"clean owner path must normalize to MFA-protected destination");
+check(login.includes("return '/master.html'+target.search+target.hash;"),"clean owner path must normalize to owner-verified destination");
 check(dashboard.includes("next=\"+encodeURIComponent(next)"), "master access gate does not preserve record link");
 check(master.includes("id=\"gate-login\""), "master access gate missing");
 check(dashboard.includes("mx_project_inquiries")&&dashboard.includes("supportTicketRecord"),"record views missing");
@@ -74,9 +74,9 @@ check(!dashboard.includes('"/mx-continuity/app/"')&&!master.includes('href="/mx-
 check(dashboard.includes("!isSandboxInvoice(x)")&&dashboard.includes("Test only; excluded from real totals"),"sandbox invoice separation missing");
 
 check(login.includes('minlength="16"')&&login.includes('a.length<16'),"16-character password reset guard missing");
-check(login.includes("challengeAndVerify")&&login.includes("currentLevel!=='aal2'")&&login.includes("listFactors")&&login.includes("id=\"mfa-form\""),"owner authenticator challenge missing");
-check(login.includes("await openVerifiedDestination(destination)")&&login.includes("await openVerifiedDestination(await routeForRole"),"owner login routes must check MFA");
-console.log("Owner MFA login and reset guard source checks: PASS; genuine MFA and database enforcement require separate verification");
+check(!login.includes("challengeAndVerify")&&!login.includes("id=\"mfa-form\""),"removed mandatory authenticator screen must not return");
+check(login.includes("await openVerifiedDestination(destination)")&&login.includes("await openVerifiedDestination(await routeForRole"),"owner login routes must use verified account destination");
+console.log("Owner password and role checks: PASS; mandatory UI authenticator step removed by owner request");
 
 // Execute the actual owner intent and return-path functions for direct and callback routes.
 const ownerRouteSource=login.slice(login.indexOf("const initialAuthCallback="),login.indexOf("const routeForRole="));
@@ -94,3 +94,12 @@ for(const [url,expectedOwner,expectedPath] of [
  check(ctx.intent===expectedOwner&&ctx.destination===expectedPath,"owner intent/return path regression: "+url);
 }
 console.log("Owner intent and safe return paths: 7/7 passed");
+
+// Owner role remains mandatory even though the extra UI authenticator step was removed.
+const roleCode=login.slice(login.indexOf("const routeForRole="),login.indexOf("async function openVerifiedDestination"));
+for(const [role,membership,expected] of [["admin",{role:"origin",active:true},"/master.html"],["admin",{role:"origin",active:false},null],["customer",null,null],["admin",{role:"operator",active:true},null]]){
+ const ctx=vm.createContext({ownerRequested:()=>true,ownerReturnPath:()=>"/master.html",supabase:{from:()=>({select(){return this},eq(){return this},async maybeSingle(){return {data:membership,error:null}}})}});
+ vm.runInContext(roleCode+";this.route=routeForRole;",ctx);
+ let result=null;try{result=await ctx.route(role,"synthetic-id")}catch{}check(result===expected,"owner role regression: "+role);
+}
+console.log("Owner role routing: 4/4 passed");

@@ -9,12 +9,12 @@
     "master.html": "6ccaeaf6d7c5246d59209a1e4d4b3ee0cef3ebaf",
     "master.css": "5618adb1a0b5abed356fafafc66bc46e63f6d8cf",
     "master.js": "63b6280965b75d5ae66178f401d40a04722d0dcd",
-    "login.html": "953b36bf59bd47f6d9bed2de3537be56e1e65b77",
+    "login.html": "5d49edeb80cb16563d4d79e6526177fd664261ed",
     "assets/umx-header-logo.png": "d19f50b4b0e6c4922e81c79139d140d5f44f30bf",
     "favicon.svg": "244a405da3af1e0922d8b28a4eee0515ab5074f3",
     "mx-continuity/app/index.html": "e4e246c6c00e634fcdbdb37afde592149cb0e421",
     "mx-continuity/app/client-access.mjs": "c6eff6e6b80ab24365b8db22b419fafc282b2fe7"
   },
   "rule": "Only these approved files define the active owner design. Mobile and desktop use the same responsive source. Do not restore obsolete designs or routes. Changes require explicit owner approval and a reviewed lock update. Historical records are retained for recovery only.",
-  "latest_authorized_change": "Owner-reported sandbox misrouting: normal Master Access login owner-only; explicit account invite/recovery callbacks preserved, same-origin owner return validation and existing MFA retained. Existing markup/styles preserved except owner access guidance."
+  "latest_authorized_change": "Owner requested direct access after mandatory authenticator prompt. Removed extra front-end MFA challenge; owner password, verified active origin membership, owner-only routing and same-origin return guards retained. Existing MFA enrollment and database permissions unchanged. Password-only owner access is a lower security posture; do not represent MFA as enforced."
 }
