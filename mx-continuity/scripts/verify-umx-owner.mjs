@@ -77,3 +77,20 @@ check(login.includes('minlength="16"')&&login.includes('a.length<16'),"16-charac
 check(login.includes("challengeAndVerify")&&login.includes("currentLevel!=='aal2'")&&login.includes("listFactors")&&login.includes("id=\"mfa-form\""),"owner authenticator challenge missing");
 check(login.includes("await openVerifiedDestination(destination)")&&login.includes("await openVerifiedDestination(await routeForRole"),"owner login routes must check MFA");
 console.log("Owner MFA login and reset guard source checks: PASS; genuine MFA and database enforcement require separate verification");
+
+// Execute the actual owner intent and return-path functions for direct and callback routes.
+const ownerRouteSource=login.slice(login.indexOf("const initialAuthCallback="),login.indexOf("const routeForRole="));
+for(const [url,expectedOwner,expectedPath] of [
+ ["https://theurbanmatrixlab.com/login",true,"/master.html"],
+ ["https://theurbanmatrixlab.com/login.html?reauth=1&next=%2Fmaster.html",true,"/master.html"],
+ ["https://theurbanmatrixlab.com/login?next=%2Fmaster%23customers",true,"/master.html#customers"],
+ ["https://theurbanmatrixlab.com/login?next=https%3A%2F%2Fexample.com%2Fmaster",true,"/master.html"],
+ ["https://theurbanmatrixlab.com/login?next=%2Fmx-continuity%2Fapp%2F",true,"/master.html"],
+ ["https://theurbanmatrixlab.com/login?mode=invite",false,"/master.html"],
+ ["https://theurbanmatrixlab.com/login?mode=recovery",false,"/master.html"]
+]){
+ const loc=new URL(url),ctx=vm.createContext({location:loc,URL,URLSearchParams});
+ vm.runInContext(ownerRouteSource+";this.intent=ownerRequested();this.destination=ownerReturnPath();",ctx);
+ check(ctx.intent===expectedOwner&&ctx.destination===expectedPath,"owner intent/return path regression: "+url);
+}
+console.log("Owner intent and safe return paths: 7/7 passed");
