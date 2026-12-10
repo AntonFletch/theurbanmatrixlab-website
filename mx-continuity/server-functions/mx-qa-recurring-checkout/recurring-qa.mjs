@@ -26,22 +26,28 @@ export function createRecurringQAHandler({config,stripe,admin,verifiedUser,nowSe
  if(!UUID.test(user?.id||''))return reply({error:'authentication_required'},401);
  let body;try{const raw=await req.text();if(new TextEncoder().encode(raw).length>300)return reply({error:'invalid_request'},413);body=JSON.parse(raw);}catch{return reply({error:'invalid_request'},400);}
  if(!body||Object.keys(body).length!==1||!UUID.test(body.order_id||''))return reply({error:'invalid_request'},400);
+ let stage='reserve';
  try{
  const {data:s,error}=await admin.rpc('mx_reserve_qa_recurring_checkout',{p_order_id:body.order_id,p_user_id:user.id});
  if(error||!validSpec(s,body.order_id,nowSeconds()))return reply({error:'paid_qa_order_and_separate_consent_required'},409);
+ stage='price_read';
  const prices=await Promise.all(s.items.map(l=>stripe.prices.retrieve(l.price_id)));
  if(prices.some((p,i)=>p.id!==s.items[i].price_id||p.livemode!==false||!p.active||p.currency!=='usd'||p.unit_amount!==s.items[i].unit_cents||p.recurring?.interval!=='month'||p.recurring?.interval_count!==1||p.recurring?.usage_type!=='licensed'))return reply({error:'price_not_approved'},503);
+ stage=s.customer_id?'customer_read':'customer_create';
  let customer=s.customer_id?await stripe.customers.retrieve(s.customer_id):await stripe.customers.create({name:'SANDBOX ONLY — MX Continuity recurring QA',address:{city:'Missoula',state:'MT',postal_code:'59801',country:'US'},metadata:metadataFor(s)},{idempotencyKey:'mxc-qa-recurring-customer/'+s.order_id});
  if(!validCustomer(customer,s))return reply({error:'qa_customer_mismatch'},503);
+ stage='customer_bind';
  const bound=await admin.rpc('mx_bind_qa_recurring_customer',{p_order_id:s.order_id,p_customer:{id:customer.id,livemode:customer.livemode,qa_reference:customer.metadata.qa_reference,test_only:customer.metadata.test_only}});
  if(bound.error||bound.data?.ok!==true||bound.data.customer_id!==customer.id)return reply({error:'qa_customer_confirmation_pending'},503);
  s.customer_id=customer.id;
  const meta=metadataFor(s);
+ stage=s.session_id?'session_read':'session_create';
  const session=s.session_id?await stripe.checkout.sessions.retrieve(s.session_id,{expand:['line_items']}):await stripe.checkout.sessions.create({mode:'subscription',customer:s.customer_id,allowed_payment_method_types:['card'],payment_method_collection:'always',billing_address_collection:'required',customer_update:{address:'auto'},automatic_tax:{enabled:true},line_items:s.items.map(l=>({price:l.price_id,quantity:l.quantity})),subscription_data:{trial_end:s.trial_end,trial_settings:{end_behavior:{missing_payment_method:'cancel'}},metadata:meta},client_reference_id:s.order_id,metadata:meta,success_url:ORIGIN+'/mx-continuity/qa-combined.html?monthly_returned=1',cancel_url:ORIGIN+'/mx-continuity/qa-combined.html?monthly_cancelled=1',expand:['line_items']},{idempotencyKey:'mxc-qa-recurring-session/'+s.order_id});
  if(!validSession(session,s,nowSeconds()))return reply({error:'recurring_checkout_requires_review'},409);
+ stage='session_bind';
  const b=await admin.rpc('mx_bind_qa_recurring_session',{p_order_id:s.order_id,p_session:{id:session.id,customer:session.customer,livemode:session.livemode,mode:session.mode,currency:session.currency,client_reference_id:session.client_reference_id,qa_reference:session.metadata.qa_reference,status:session.status,amount_total:session.amount_total}});
  if(b.error||b.data?.ok!==true||b.data.session_id!==session.id)return reply({error:'recurring_checkout_confirmation_pending'},503);
  return reply({url:session.url,test_mode:true,monthly_cents:s.monthly_cents,due_now_cents:0,first_charge_date:'2027-01-07'});
- }catch{return reply({error:'recurring_checkout_confirmation_pending'},503);}
+ }catch(e){const code=/^[a-zA-Z0-9_]{1,80}$/.test(e?.code||'')?e.code:'unknown';console.warn('mxc-recurring-qa',stage,Number.isInteger(e?.statusCode)?e.statusCode:0,code);return reply({error:'recurring_checkout_confirmation_pending'},503);}
  };
 }
