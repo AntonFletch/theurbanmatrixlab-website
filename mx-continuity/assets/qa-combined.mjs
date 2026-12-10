@@ -25,8 +25,8 @@ async function recurringOptions(article,o){
    }
    box.append(section);
   }
-  if(data.length===2&&data.every(l=>l.accepted===true)){
-   const monthlyTotal=data.reduce((n,l)=>n+l.amount_cents,0),start=button("Open "+money(monthlyTotal)+"/month sandbox subscription");
+  if(data.length===2&&data.every(l=>l.accepted===true)&&['not_started','pending'].includes(o.recurring_checkout_status)){
+   const monthlyTotal=data.reduce((n,l)=>n+l.amount_cents,0),start=button((o.recurring_checkout_status==='pending'?"Resume ":"Open ")+money(monthlyTotal)+"/month sandbox subscription");
    box.append(el("p","$0 due now; the synthetic care period ends January 7, 2027. Use a Stripe test card only."),start);
    start.addEventListener("click",async()=>{start.disabled=true;try{const {data:{session}}=await db.auth.getSession();if(!session?.access_token||session.user?.id!==qaId)throw Error("test sign-in required");const res=await fetch(base+"/functions/v1/mx-qa-recurring-checkout",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:JSON.stringify({order_id:o.order_id})});const r=await res.json();if(!res.ok||r.test_mode!==true||r.monthly_cents!==monthlyTotal||r.due_now_cents!==0||r.first_charge_date!=="2027-01-07")throw Error("sandbox recurring checkout unavailable");const target=new URL(r.url);if(target.origin!=="https://checkout.stripe.com"||target.username||target.password||!/^\/(?:g|c)\/pay\/cs_test_[A-Za-z0-9]+$/.test(target.pathname))throw Error("invalid test link");location.href=target.href;}catch{status.textContent="Sandbox recurring checkout not confirmed. No live billing was started.";start.disabled=false;}});
   }
@@ -58,7 +58,7 @@ function render(o){
      location.href=target.href;
     }catch{status.textContent="Sandbox checkout could not be confirmed. Refresh before retrying.";pay.disabled=false;}});
    article.append(pay);
-  }else {article.append(el("p","No new payment will be started for this invoice. Status comes from the database, not the return URL."));if(o.invoice_status==="paid")void recurringOptions(article,o);}
+  }else {article.append(el("p","No new payment will be started for this invoice. Status comes from the database, not the return URL."));if(o.recurring_checkout_status==="confirmed")article.append(el("p","Sandbox subscription setup confirmed by recorded Stripe events. No new subscription checkout will be opened. Automatic renewal has not been verified."));else if(o.recurring_checkout_status==="canceled")article.append(el("p","Sandbox subscription canceled. No new subscription checkout will be opened."));else if(o.recurring_checkout_status==="review")article.append(el("p","Sandbox subscription evidence requires review. New checkout is blocked."));else if(o.invoice_status==="paid"&&["not_started","pending"].includes(o.recurring_checkout_status))void recurringOptions(article,o);else if(o.invoice_status==="paid")article.append(el("p","Monthly checkout status unavailable. New checkout is blocked."));}
  }
  return article;
 }
