@@ -11,7 +11,7 @@ async function recurringOptions(article,o){
   if(error||!Array.isArray(data))throw Error("options unavailable");
   for(const line of data){
    if(line.test_only!==true||line.go_live_date!=="2026-12-08"||line.first_charge_date!=="2027-01-07"||!Number.isSafeInteger(line.amount_cents)||line.amount_cents<=0)throw Error("invalid test terms");
-   const section=el("div");section.append(el("p",line.name+" · "+money(line.amount_cents)+" per month"),el("p","Synthetic go-live: December 8, 2026. Earliest simulated billing: January 7, 2027. No real payment or subscription is created."));
+   const section=el("div");section.append(el("p",line.name+" · "+money(line.amount_cents)+" per month"),el("p","Synthetic go-live: December 8, 2026. Earliest simulated billing: January 7, 2027. No real payment or subscription is authorized."));
    if(line.accepted)section.append(el("p","Separate test authorization recorded."));
    else{
     const label=el("label"),check=el("input");check.type="checkbox";label.append(check,document.createTextNode(" I separately authorize this simulated monthly service at the displayed rate. No real billing is authorized."));
@@ -24,6 +24,11 @@ async function recurringOptions(article,o){
     section.append(label,accept);
    }
    box.append(section);
+  }
+  if(data.length===2&&data.every(l=>l.accepted===true)){
+   const monthlyTotal=data.reduce((n,l)=>n+l.amount_cents,0),start=button("Open "+money(monthlyTotal)+"/month sandbox subscription");
+   box.append(el("p","$0 due now; the synthetic care period ends January 7, 2027. Use a Stripe test card only."),start);
+   start.addEventListener("click",async()=>{start.disabled=true;try{const {data:{session}}=await db.auth.getSession();if(!session?.access_token||session.user?.id!==qaId)throw Error("test sign-in required");const res=await fetch(base+"/functions/v1/mx-qa-recurring-checkout",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:JSON.stringify({order_id:o.order_id})});const r=await res.json();if(!res.ok||r.test_mode!==true||r.monthly_cents!==monthlyTotal||r.due_now_cents!==0||r.first_charge_date!=="2027-01-07")throw Error("sandbox recurring checkout unavailable");const target=new URL(r.url);if(target.origin!=="https://checkout.stripe.com"||target.username||target.password||!/^\/(?:g|c)\/pay\/cs_test_[A-Za-z0-9]+$/.test(target.pathname))throw Error("invalid test link");location.href=target.href;}catch{status.textContent="Sandbox recurring checkout not confirmed. No live billing was started.";start.disabled=false;}});
   }
  }catch{box.append(el("p","Monthly test options unavailable. No authorization recorded."));}
 }
