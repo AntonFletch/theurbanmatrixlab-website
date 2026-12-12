@@ -63,7 +63,7 @@ for(const token of ["prelaunch:true","checkoutEnabled:false","contactEnabled:tru
  check(site.includes(token),"backend safety flag missing: "+token);
 }
 check(intake.includes("enabled:false"),"backend intake activated unintentionally");
-check(ticket.includes("enabled:true"),"secure support ticketing unexpectedly disabled");
+check(ticket.includes("enabled:false") && ticket.includes("qaEnabled:true"),"public tickets must be paused independently of QA");
 check(/turnstileSiteKey:"0x4[A-Za-z0-9_-]{20,}"/.test(ticket),"support Turnstile site key missing or invalid");
 check(supportJs.includes("matrix_support")&&supportJs.includes("turnstileToken"),"support Turnstile token/action not integrated");
 check(site.includes('smithChatAccount="61dbafef-826c-45bc-a7a3-055fe772f8b0"') && site.includes("https://app.smith.ai/chat/widget-latest.js"),"Smith.ai chat widget not configured on MX Continuity");
@@ -85,8 +85,8 @@ check(supportJs.includes('"mailto:"') && ticket.includes("TheUrbanMatrixLab@outl
 check(support.includes("assets/support-config.js"),"support backend config script missing");
 check(supportJs.includes("/functions/v1/veil-public-support") && supportJs.includes("request_id") && supportJs.includes("privacy_ack") && supportJs.includes("result.ok"),"secure tracked support integration missing");
 check(supportJs.includes("reportValidity"),"support validation missing");
-check(support.includes("Submit support request")&&support.includes('name="company_website"'),"secure support CTA or spam trap missing");
-check(support.includes("After submitting your support request")&&!support.includes("After you send your email")&&!support.includes("prepare an email to our support team"),"public support instructions contradict recorded-ticket workflow");
+check(support.includes("Prepare support email")&&support.includes('name="company_website"'),"secure support CTA or spam trap missing");
+check(support.includes("Online ticketing is paused")&&!support.includes("Submit support request"),"public support instructions contradict recorded-ticket workflow");
 for(const file of ["contact.html","support.html"]){
  check(!read(file).includes('disabled="" type="submit"'),"public form still presents disabled CTA: "+file);
 }

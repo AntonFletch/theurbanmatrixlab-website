@@ -7,6 +7,7 @@
   const cfg=window.MX_SUPPORT_CONFIG||{};
   const say=value=>{if(status)status.textContent=value;};
   const qaMode=new URLSearchParams(location.search).get("qa")==="1";
+  form.addEventListener("submit",event=>event.preventDefault());
   const endpoint=cfg.supabaseUrl+(qaMode?"/functions/v1/veil-qa-support":"/functions/v1/veil-public-support");
   async function authorization(){
     if(!qaMode)return cfg.publishableKey;
@@ -43,10 +44,11 @@
   form.addEventListener("input",()=>{if(savedCode){
     savedCode=null;requestId=null;button.textContent="Submit support request";
     say("Review the details and submit a new support ticket.");}});
-  if(!cfg.enabled||location.origin!==cfg.allowedOrigin||typeof cfg.turnstileSiteKey!=="string"||cfg.turnstileSiteKey.length<10){
+  if(!(qaMode ? cfg.qaEnabled===true : cfg.enabled===true)||location.origin!==cfg.allowedOrigin||typeof cfg.turnstileSiteKey!=="string"||cfg.turnstileSiteKey.length<10){
     button.textContent="Prepare support email";
+    button.disabled=false;
     button.addEventListener("click",()=>{if(valid())window.location.href=preparedEmail();});
-    say("Online ticketing isn't enabled at this address. Use your email app to contact support.");
+    say("Online ticketing is paused. Review and send the draft in your email app. No ticket is created here.");
     return;
   }
   button.textContent="Submit support request";
