@@ -48,7 +48,7 @@
     button.textContent="Prepare support email";
     button.disabled=false;
     button.addEventListener("click",()=>{if(valid())window.location.href=preparedEmail();});
-    say("Online ticketing is paused. Review and send the draft in your email app. No ticket is created here.");
+    say("This page prepares an email but does not send it automatically or create a support ticket. Send the message using your email application and retain a copy for your records.");
     return;
   }
   button.textContent="Submit support request";
