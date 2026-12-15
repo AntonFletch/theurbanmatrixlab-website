@@ -25,7 +25,7 @@ jobs:
           const pathUtil=require('node:path');
           const axe=require.resolve('axe-core/axe.min.js');
           const base='https://theurbanmatrixlab.com/mx-continuity/';
-          const paths=['','about.html','contact.html','support.html','terms.html','privacy.html','ownership.html','refunds.html','cancellation.html','app/','live/','calendar/','project-order.html','monthly-care-authorization.html','change-order.html'];
+          const paths=['','add-ons.html','about.html','contact.html','support.html','terms.html','privacy.html','ownership.html','refunds.html','cancellation.html','app/','live/','calendar/','project-order.html','monthly-care-authorization.html','change-order.html'];
           (async()=>{
             const browser=await chromium.launch({headless:true});
             const context=await browser.newContext({reducedMotion:'reduce'});
@@ -45,7 +45,7 @@ jobs:
                 const res=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:18000});
                 if(!res?.ok()){console.log('FAIL HTTP',path,res?.status());issues++;continue}
                 if(!page.url().startsWith(base)){console.log('FAIL redirect',path,page.url());issues++;continue}
-                if(await page.locator('.menu-toggle').count()){
+                if(path!=='add-ons.html'&&await page.locator('.menu-toggle').count()){
                   const supportLink=page.locator('.main-nav a[href="support.html"]');
                   if(await supportLink.count()!==1){issues++;console.log('FAIL support route missing',path);}
                 }
@@ -69,6 +69,25 @@ jobs:
                     for(const v of result.violations){issues++;console.log('FAIL axe',path||'home',width,v.id,v.impact,JSON.stringify(v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))))}
                     console.log('AXE summary',path||'home',width,'violations',result.violations.length,'incomplete',result.incomplete.map(x=>x.id).join(','));
                   }
+                }
+                if(path==='add-ons.html'){
+                  const help=page.locator('[data-help]');
+                  const keys=await help.evaluateAll(nodes=>nodes.map(n=>n.dataset.help));
+                  if(keys.length!==19||new Set(keys).size!==19){issues++;console.log('FAIL add-on catalog controls',keys);}
+                  for(let i=0;i<keys.length;i++){
+                    const trigger=help.nth(i);
+                    await trigger.click();
+                    const dialog=page.locator('#addon-dialog');
+                    if(!await dialog.evaluate(d=>d.open)||!(await dialog.locator('#addon-dialog-title').textContent())?.trim()||!(await dialog.locator('#addon-dialog-text').textContent())?.trim()){issues++;console.log('FAIL add-on help',keys[i]);}
+                    await page.keyboard.press('Escape');
+                    if(await dialog.evaluate(d=>d.open)||!await trigger.evaluate(n=>document.activeElement===n)){issues++;console.log('FAIL add-on dialog dismissal/focus',keys[i]);}
+                  }
+                  const request=page.locator('a[href="#request"]:visible').first();
+                  await request.click();
+                  const requestDialog=page.locator('#request');
+                  if(!await requestDialog.evaluate(d=>d.open)||!(await requestDialog.textContent()).includes('Online requests and checkout are currently unavailable')){issues++;console.log('FAIL add-on request lock');}
+                  await page.keyboard.press('Escape');
+                  if(await requestDialog.evaluate(d=>d.open)){issues++;console.log('FAIL add-on request dismissal');}
                 }
                 await page.setViewportSize({width:375,height:812});
                 await page.reload({waitUntil:'domcontentloaded'});
