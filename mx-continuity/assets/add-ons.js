@@ -90,13 +90,25 @@
     d.showModal();
     d.querySelector("[data-close]").focus();
   }
+  function restoreFocus(d) {
+    const trigger = previous.get(d);
+    previous.delete(d);
+    trigger?.focus();
+  }
+  function closeDialog(d) {
+    if (!d.open) return;
+    d.close();
+    restoreFocus(d);
+  }
   for (const d of [dialog, request]) {
-    d.querySelector("[data-close]").addEventListener("click", () => d.close());
-    d.addEventListener("close", () => { previous.get(d)?.focus(); previous.delete(d); });
+    d.querySelector("[data-close]").addEventListener("click", () => closeDialog(d));
+    d.addEventListener("cancel", e => { e.preventDefault(); closeDialog(d); });
+    // A queued native close event must never clear a newly opened dialog's trigger.
+    d.addEventListener("close", () => { if (!d.open) restoreFocus(d); });
     d.addEventListener("click", e => {
       if (e.target !== d) return;
       const r = d.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(d);
     });
   }
   document.querySelectorAll("[data-help]").forEach(button => button.addEventListener("click", () => {
@@ -109,7 +121,7 @@
   function setMenu(open) { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); }
   menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
   nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !dialog.open && !request.open && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
   matchMedia("(min-width:801px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
   document.querySelectorAll('a[href="#request"]').forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
