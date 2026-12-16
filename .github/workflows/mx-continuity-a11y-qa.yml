@@ -72,8 +72,20 @@ jobs:
                       const dialog=page.locator('#addon-dialog');
                       const title=await dialog.locator('h2').textContent();
                       const body=await dialog.locator('p').textContent();
+                      const card=b.locator('xpath=ancestor::article[1]');
+                      if(await card.count()){
+                        const price=(await card.locator('.addon-price').evaluate(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()));
+                        if(!title?.endsWith('— '+price)){issues++;console.log('FAIL help price',id,width,title,price);}
+                      }
+                      if(!await dialog.locator('[data-close]').evaluate(e=>document.activeElement===e)){issues++;console.log('FAIL modal initial focus',id,width);}
+                      const box=await dialog.boundingBox();
+                      if(!box||box.x<0||box.x+box.width>width+1){issues++;console.log('FAIL modal viewport',id,width,box);}
                       if(!await dialog.isVisible()||!title?.trim()||!body?.trim()){issues++;console.log('FAIL help dialog',id,width);}
-                      await page.keyboard.press('Escape');
+                      if(id==='brand-visual-kit'){
+                        fs.mkdirSync('qa-add-ons',{recursive:true});
+                        await page.screenshot({path:'qa-add-ons/help-dialog-'+width+'.png'});
+                        await dialog.locator('[data-close]').click();
+                      }else await page.keyboard.press('Escape');
                       try{await dialog.waitFor({state:'hidden',timeout:1500});await page.waitForFunction(id=>document.activeElement?.getAttribute('data-help')===id,id,{timeout:1500});}catch{issues++;console.log('FAIL dialog close/focus',id,width);}
                     }
                     const quote=page.locator('.addon-custom a[href="#request"]');
@@ -90,6 +102,7 @@ jobs:
                     const result=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
                     for(const v of result.violations){issues++;console.log('FAIL axe',path||'home',width,v.id,v.impact,JSON.stringify(v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))))}
                     console.log('AXE summary',path||'home',width,'violations',result.violations.length,'incomplete',result.incomplete.map(x=>x.id).join(','));
+                    if(path==='add-ons.html'||path==='')console.log('AXE manual review details',path||'home',width,JSON.stringify(result.incomplete.map(x=>({id:x.id,nodes:x.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
                   }
                 }
                 await page.setViewportSize({width:375,height:812});
