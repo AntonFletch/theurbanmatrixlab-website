@@ -219,6 +219,13 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
  .artist-card .btn:before{content:"EXPLORE GALLERY"}
  .card .btn:after{content:"→";margin-left:.55em;font:700 1.05em/1 Cinzel,Georgia,serif}
 }
+
+/* Owner-approved homepage symbol fading and CTA relocation. */
+.pillar-mark svg{stroke:rgba(250,218,170,.22)}
+.pillar-mark{border-color:rgba(255,223,172,.18)}
+.brand-summary h1:before{opacity:.16}
+@media(min-width:861px){.brand-summary{position:relative;width:100%}.brand-summary .cta-row{position:absolute;top:92px;left:0;right:0;justify-content:space-between;pointer-events:none}.brand-summary .cta-row a{pointer-events:auto}.brand-summary h1{max-width:50%;margin-inline:auto}}
+@media(max-width:860px){.showcase>.brand-summary{display:contents}.brand-summary .cta-row{order:0;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -325,6 +332,10 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
           <p class="eyebrow">People &nbsp;·&nbsp; Places &nbsp;·&nbsp; Purpose</p>
           <p class="motto">Knowledge endures.</p>
           </div>
+          <div class="cta-row">
+            <a class="cta" href="#businesses">Explore UMX Technology</a>
+            <a class="cta secondary" href="/about.html">Our Story</a>
+          </div>
           <h1>UMX</h1>
           <p class="legal-name">THE URBAN MATRIX LAB LLC</p>
           <p class="founder-line">I answer to what my mind shows me.</p>
@@ -336,10 +347,7 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
             <li><span class="check" aria-hidden="true">✓</span><span><strong>Search Visibility</strong> — Improve findability and reach the right audience.</span></li>
             <li><span class="check" aria-hidden="true">✓</span><span><strong>Clear Communication &amp; Support</strong> — Practical solutions and ongoing support you can count on.</span></li>
           </ul>
-          <div class="cta-row">
-            <a class="cta" href="#businesses">Explore UMX Technology</a>
-            <a class="cta secondary" href="/about.html">Our Story</a>
-          </div>
+
           <section class="process" aria-labelledby="process-title">
             <h2 id="process-title">How the Work Moves Forward</h2>
             <div class="process-grid">
