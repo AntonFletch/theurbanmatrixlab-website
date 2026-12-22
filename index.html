@@ -102,6 +102,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
    Real, approved artwork cropped at its native aspect ratio; live readable text. */
 .mobile-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.70fr);align-items:end;gap:clamp(4px,1.4vw,9px);padding:8px clamp(6px,2vw,12px) 12px;background:radial-gradient(ellipse at top,#29112e,#09060d 90%)}
 .mobile-panel{position:relative;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:clamp(5px,1.4vw,9px) 3px 4px;border:1px solid #d3a64e;border-radius:clamp(6px,1.8vw,13px);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#35200f 0,#100c14 35%,#0b080e 82%);box-shadow:inset 0 0 0 1px #ad74312e,0 3px 10px #0009;text-align:center}
+.mobile-panel.continuity,.mobile-panel.visibility{min-height:clamp(115px,36vw,196px)}
 .mobile-panel:focus-visible{outline-offset:1px}
 .mobile-panel .panel-logo,.mobile-panel .panel-art{display:block;background-image:var(--art);background-repeat:no-repeat}
 .mobile-panel .panel-logo{width:clamp(28px,10vw,54px)}
