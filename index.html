@@ -31,18 +31,18 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .faded-mark.shadow{opacity:.45;background:linear-gradient(90deg,transparent,#5b3a2677 35%,#5b3a2666 70%,transparent)}
 /* Correct the generated type while leaving the underlying visuals, icons,
    proportions, colors, bands, and section boundaries in their original locations. */
-.copy{z-index:2;background:linear-gradient(90deg,#0c080e,#0b070e);box-shadow:0 0 calc(3*var(--u)) calc(2*var(--u)) #0b070eee;font-size:calc(15.1*var(--u));line-height:1.12;letter-spacing:0;color:#fffaf3;overflow:hidden}
+.copy{z-index:2;isolation:isolate;background:none;font-size:calc(15.1*var(--u));line-height:1.12;letter-spacing:0;color:#fffaf3;overflow:visible}.copy::before{content:"";position:absolute;inset:calc(-5*var(--u));z-index:-1;background:linear-gradient(90deg,#0c080e,#0b070e);mask-image:linear-gradient(90deg,transparent,#000 calc(5*var(--u)),#000 calc(100% - 5*var(--u)),transparent),linear-gradient(180deg,transparent,#000 calc(5*var(--u)),#000 calc(100% - 5*var(--u)),transparent);mask-composite:intersect;pointer-events:none}
 .copy strong{color:var(--gold);font-weight:bold}
-.copy.artist-title{font-family:Georgia,'Times New Roman',serif;text-align:center;font-size:calc(17.5*var(--u));line-height:1.06;background:#110b0d;box-shadow:none;}
-.copy.artist-kicker{text-align:center;font-size:calc(10.2*var(--u));line-height:1.1;background:#11090d;box-shadow:none;}
+.copy.artist-title{font-family:Georgia,'Times New Roman',serif;text-align:center;font-size:calc(17.5*var(--u));line-height:1.06;background:none;}
+.copy.artist-kicker{text-align:center;font-size:calc(10.2*var(--u));line-height:1.1;background:none;}
 .artist-photo{z-index:2;display:grid;place-items:center;background:radial-gradient(ellipse at center,#4b1019,#170808 75%);overflow:hidden;border:calc(1*var(--u)) solid #c89235;border-radius:calc(2*var(--u))}
-.artist-photo img{max-width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 calc(4*var(--u)) #ef861b)}
-.old-ctas{z-index:1;background:radial-gradient(ellipse at center,#170d21 0%,#140c1c 72%,#100810 100%);box-shadow:0 0 calc(6*var(--u)) calc(4*var(--u)) #160d1cee;border-radius:calc(5*var(--u))}
+.artist-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 calc(4*var(--u)) #ef861b)}
+.old-ctas{z-index:1;background:linear-gradient(180deg,#0e080f,#150c1b 42%,#190e24 88%,#100810);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
 .cta{z-index:3;display:grid;place-items:center;text-align:center;border:calc(1.5*var(--u)) solid #f5ca46;border-radius:calc(9*var(--u));background:linear-gradient(#ffe15e,#ffaa0b);color:#140b04;font:700 calc(15.5*var(--u))/1.15 Arial,sans-serif;padding:0 calc(6*var(--u));box-shadow:0 0 calc(5*var(--u)) #ffcd353e}
 .cta.secondary{background:#0b080e;color:#fff9ef}
 .cta:hover{filter:brightness(1.12)}
-.process-copy{text-align:center;line-height:1.15;font-size:calc(15.5*var(--u));background:linear-gradient(90deg,#09060a,#09070b)}
-.process-name{text-align:left;font:700 calc(22*var(--u))/1 Georgia,'Times New Roman',serif;color:#ffe030;background:#080609}
+.process-copy{text-align:center;line-height:1.15;font-size:calc(15.5*var(--u));background:none}
+.process-name{text-align:left;font:700 calc(22*var(--u))/1 Georgia,'Times New Roman',serif;color:#ffe030;background:none}
 .future{aspect-ratio:1024/167;background:var(--future-art) center 87.22%/100% auto no-repeat;position:relative}
 .footer-art{position:relative;aspect-ratio:1182/174;background:var(--art) bottom center/100% auto no-repeat}
 .footer-art .at{z-index:3}
@@ -79,15 +79,16 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
     <a class="at hotspot" style="--x:831;--y:325;--w:201;--h:170" href="/JeremyEmmons/"><span class="visually-hidden">Featured Artist Jeremy Emmons — original works and gallery</span></a>
   </nav>
   <span class="at copy artist-title" style="--x:859;--y:378;--w:168;--h:20">JEREMY EMMONS</span>
-  <span class="at copy artist-kicker" style="--x:865;--y:401;--w:154;--h:15">ORIGINAL WORKS ◆ GALLERY</span>
+  <span class="at copy artist-kicker" style="--x:849;--y:401;--w:169;--h:15">ORIGINAL WORKS ◆ GALLERY</span>
   <span class="at artist-photo" style="--x:875;--y:419;--w:117;--h:63"><img src="/JeremyEmmons/assets/art-11-framed.jpg" alt="Crimson Bloom, framed original art by Jeremy Emmons"></span>
+  <div class="at copy" aria-hidden="true" style="--x:414;--y:554;--w:354;--h:27;text-align:center;font:italic 400 calc(17.4*var(--u))/1.25 Georgia,serif;letter-spacing:calc(4.4*var(--u));white-space:nowrap">KNOWLEDGE ENDURES.</div>
   <div class="visually-hidden">
     <p>PEOPLE ◆ PLACES ◆ PURPOSE — KNOWLEDGE ENDURES.</p>
     <h2>UMX — The Urban Matrix Lab LLC</h2>
     <p>I answer to what my mind shows me.</p>
     <p>Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
   </div>
-  <span class="at old-ctas" aria-hidden="true" style="--x:345;--y:968;--w:486;--h:59"></span>
+  <span class="at old-ctas" aria-hidden="true" style="--x:305;--y:956;--w:566;--h:78"></span>
   <a class="at cta" style="--x:126;--y:716;--w:285;--h:44" href="#businesses">Explore UMX Technology</a>
   <a class="at cta secondary" style="--x:867;--y:716;--w:176;--h:44" href="/about.html">Our Story</a>
   <ul class="visually-hidden">
