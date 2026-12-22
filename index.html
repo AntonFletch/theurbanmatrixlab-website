@@ -83,6 +83,40 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .mobile-footer{text-align:center;padding:20px 12px 28px;border-top:1px solid #b88b38;font-size:14px;line-height:1.6}
 .mobile-footer nav a{font-size:14px}
 }
+
+@media(max-width:767px){
+.mobile-home{--gold:#e8c477;background:#09060d}
+.mobile-home>nav{background:#0c0910;border-bottom:1px solid #74552d;gap:0;padding:2px}
+.mobile-home>nav a{font-size:14px}
+.mobile-hero{position:relative;overflow:hidden;aspect-ratio:1182/305}
+.mobile-hero:after{content:"";position:absolute;right:7%;top:0;width:25%;height:14%;background:linear-gradient(90deg,#1c0b36,#140b24)}
+.mobile-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 12px;background:radial-gradient(ellipse at top,#24112e,#09060d)}
+.mobile-panel{position:relative;border:1px solid #a17a43;border-radius:9px;background:linear-gradient(150deg,#211827,#0b080e);box-shadow:0 4px 14px #0008}
+.mobile-panel .panel-art{display:none}
+.mobile-panel .panel-label{padding:16px 6px 10px;font:600 clamp(15px,4vw,21px)/1.25 Georgia,serif;color:#f5e7cb}
+.mobile-panel .panel-label small{display:block;font:11px/1.45 Arial,sans-serif;color:#d5b77d;margin-top:8px}
+.mobile-panel .panel-label b{display:block;font:400 32px/1.1 Georgia,serif;color:#e8c477;margin-bottom:8px}
+.mobile-panel.artist{grid-column:1/-1;width:85%;display:flex;align-items:center;padding:10px;gap:10px}
+.mobile-panel.artist .panel-art{display:block;flex:0 0 28%;aspect-ratio:1;background:none;position:relative}
+.mobile-panel.artist img{inset:0;width:100%;height:100%;background:none;object-fit:contain}
+.mobile-panel.artist .panel-label{flex:1;padding:5px;font-size:16px}
+.mobile-band{font-size:12px;letter-spacing:1.5px;padding:12px 6px;background:linear-gradient(90deg,#100b15,#211326,#100b15)}
+.mobile-section{padding:20px 16px;background:radial-gradient(ellipse at top,#21132d,#09060d 75%)}
+.mobile-section h2{font-size:21px;margin:0 0 12px}
+.mobile-section p,.mobile-section li{font-size:15px;line-height:1.5}
+.mobile-section ul{list-style:none;padding:0;margin:14px 0 0}
+.mobile-section li{padding:10px 0 10px 24px;margin:0;border-bottom:1px solid #c29b5130;position:relative}
+.mobile-section li:before{content:"✓";position:absolute;left:0;color:#e8c477}
+.mobile-actions{gap:8px}
+.mobile-actions a{font-size:13px;padding:8px 10px}
+.mobile-process{display:grid;gap:8px}
+.mobile-process article{border:1px solid #a17a4355;border-radius:8px;padding:12px;background:#100c16}
+.mobile-process h3{font-size:17px;margin:0 0 5px;text-align:left}
+.mobile-process p{margin:0}
+.mobile-footer{padding:14px 10px;font-size:12px}
+.mobile-footer nav{gap:0;padding:0}
+.mobile-footer nav a{font-size:12px;padding:8px}
+}
 </style>
 </head>
 <body>
@@ -168,14 +202,14 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 <header class="mobile-hero" role="img" aria-label="The Urban Matrix Lab — UMX — HUMANITY ◆ UNITY ◆ EVOLUTION"></header>
 <main id="mobile-main">
 <div class="mobile-panels" id="mobile-businesses">
-<a class="mobile-panel continuity" href="/mx-continuity/"><span class="panel-art" aria-hidden="true"></span><span class="panel-label">MX Continuity</span></a>
-<a class="mobile-panel visibility" href="/mx-visibility/"><span class="panel-art" aria-hidden="true"></span><span class="panel-label">MX Visibility</span></a>
-<a class="mobile-panel artist" href="/JeremyEmmons/"><span class="panel-art" aria-hidden="true"><img src="/JeremyEmmons/assets/art-11-framed.jpg" alt=""></span><span class="panel-label">Featured Artist — Jeremy Emmons</span></a>
+<a class="mobile-panel continuity" href="/mx-continuity/"><span class="panel-art" aria-hidden="true"></span><span class="panel-label"><b aria-hidden="true">∞</b>MX Continuity<small>Websites · Branding<br>Digital Support</small></span></a>
+<a class="mobile-panel visibility" href="/mx-visibility/"><span class="panel-art" aria-hidden="true"></span><span class="panel-label"><b aria-hidden="true">↗</b>MX Visibility<small>SEO · Content<br>Ranking · Growth</small></span></a>
+<a class="mobile-panel artist" href="/JeremyEmmons/"><span class="panel-art" aria-hidden="true"><img src="/JeremyEmmons/assets/art-11-framed.jpg" alt=""></span><span class="panel-label"><small>FEATURED ARTIST</small>Jeremy Emmons<small>Original Works · Gallery</small></span></a>
 </div>
 <div class="mobile-band">PEOPLE ◆ PLACES ◆ PURPOSE<br>KNOWLEDGE ENDURES.</div>
 <section class="mobile-section"><h2>UMX — The Urban Matrix Lab LLC</h2><p style="text-align:center;color:#ffdc55;font-style:italic">I answer to what my mind shows me.</p><div class="mobile-actions"><a href="#mobile-businesses">Explore UMX Technology</a><a href="/about.html">Our Story</a></div><p>Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
 <ul><li><strong>Website Creation</strong> — Custom, effective websites that fit your goals.</li><li><strong>Automation</strong> — Save time and keep key work moving in the background.</li><li><strong>Ongoing Maintenance</strong> — Keep your site secure, updated, and reliable.</li><li><strong>Search Visibility</strong> — Improve findability and reach the right audience.</li><li><strong>Clear Communication &amp; Support</strong> — Practical solutions and ongoing support you can count on.</li></ul></section>
-<section class="mobile-section"><h2>How the Work Moves Forward</h2><h3>Observe</h3><p>Understand the real need.</p><h3>Build</h3><p>Create a practical website, workflow, or visibility solution.</p><h3>Verify</h3><p>Test, refine, and follow through with care.</p></section>
+<section class="mobile-section"><h2>How the Work Moves Forward</h2><div class="mobile-process"><article><h3>Observe</h3><p>Understand the real need.</p></article><article><h3>Build</h3><p>Create a practical website, workflow, or visibility solution.</p></article><article><h3>Verify</h3><p>Test, refine, and follow through with care.</p></article></div></section>
 <section aria-label="Future Businesses"><div class="mobile-future" role="img" aria-label="Seven intentionally blurred future business previews"></div></section>
 </main><footer class="mobile-footer"><div class="mobile-band">PEOPLE · PLACES · PURPOSE<br>TRUTH LIVES ON.</div><p>© 2026 The Urban Matrix Lab LLC · Missoula, Montana</p><nav aria-label="Footer navigation"><a href="/about.html">About the Founder</a><a href="/mx-continuity/">MX Continuity</a><a href="/mx-visibility/">MX Visibility</a><a href="/JeremyEmmons/">Jeremy Emmons</a><a href="/login.html?reauth=1&amp;next=%2Fmaster.html">Owner Login</a></nav></footer>
 </div>
