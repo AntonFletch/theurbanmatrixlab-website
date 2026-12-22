@@ -52,6 +52,37 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .firmament-splash img{display:block;width:100%;height:100%;object-fit:contain}
 @keyframes firmament-to-home{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.firmament-splash{animation-duration:.35s;animation-delay:1s}}
+ 
+.mobile-home{display:none}
+@media(max-width:767px){
+.page{display:none}
+.mobile-home{display:block;width:100%;max-width:600px;margin:auto;min-height:100svh;background:#09050c;color:#fffaf0}
+.mobile-home nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px}
+.mobile-home nav a,.mobile-home .mobile-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;color:#ffdc55}
+.mobile-hero{aspect-ratio:1182/305;background:var(--art) top center/100% auto no-repeat}
+.mobile-panels{display:grid;gap:12px;padding:12px 18px}
+.mobile-panel{display:block;border:1px solid #c99742;border-radius:12px;overflow:hidden;background-color:#100913}
+.mobile-panel .panel-art{display:block;width:100%;aspect-ratio:318/190;background-image:var(--art);background-repeat:no-repeat;background-size:371.7% auto}
+.mobile-panel.continuity .panel-art{background-position:20.14% 26.75%}
+.mobile-panel.visibility .panel-art{background-position:58.1% 26.75%}
+.mobile-panel.artist{width:76%;justify-self:center}
+.mobile-panel.artist .panel-art{aspect-ratio:201/170;background-size:588.06% auto;background-position:84.71% 28.02%;position:relative}
+.mobile-panel.artist img{position:absolute;left:21.9%;top:55.3%;width:58.2%;height:37.1%;object-fit:contain;background:#270b10}
+.mobile-panel .panel-label{display:block;text-align:center;padding:12px;font-size:16px;color:#ffdc55}
+.mobile-band{text-align:center;padding:14px 8px;border-block:1px solid #b88b38;letter-spacing:2px;font:700 15px/1.5 Georgia,serif;color:#ffdc55}
+.mobile-section{padding:24px 20px;background:radial-gradient(ellipse at top,#29143a,#09050c 70%)}
+.mobile-section h2,.mobile-section h3{color:#ffdc55;font-family:Georgia,serif;text-align:center}
+.mobile-section p,.mobile-section li{font-size:16px;line-height:1.55}
+.mobile-section ul{padding-left:22px}
+.mobile-section li{margin:12px 0}
+.mobile-section strong{color:#ffdc55}
+.mobile-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.mobile-actions a{border:1px solid #ffdc55;border-radius:8px}
+.mobile-actions a:first-child{background:#ffdc55;color:#140b04}
+.mobile-future{aspect-ratio:1024/167;background:var(--future-art) center 87.22%/100% auto no-repeat}
+.mobile-footer{text-align:center;padding:20px 12px 28px;border-top:1px solid #b88b38;font-size:14px;line-height:1.6}
+.mobile-footer nav a{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -131,5 +162,23 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   </nav>
 </footer>
 </div>
+
+<div class="mobile-home">
+<nav aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About UMX</a><a href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry">Contact</a></nav>
+<header class="mobile-hero" role="img" aria-label="The Urban Matrix Lab — UMX — HUMANITY ◆ UNITY ◆ EVOLUTION"></header>
+<main id="mobile-main">
+<div class="mobile-panels" id="mobile-businesses">
+<a class="mobile-panel continuity" href="/mx-continuity/"><span class="panel-art" aria-hidden="true"></span><span class="panel-label">MX Continuity</span></a>
+<a class="mobile-panel visibility" href="/mx-visibility/"><span class="panel-art" aria-hidden="true"></span><span class="panel-label">MX Visibility</span></a>
+<a class="mobile-panel artist" href="/JeremyEmmons/"><span class="panel-art" aria-hidden="true"><img src="/JeremyEmmons/assets/art-11-framed.jpg" alt=""></span><span class="panel-label">Featured Artist — Jeremy Emmons</span></a>
+</div>
+<div class="mobile-band">PEOPLE ◆ PLACES ◆ PURPOSE<br>KNOWLEDGE ENDURES.</div>
+<section class="mobile-section"><h2>UMX — The Urban Matrix Lab LLC</h2><p style="text-align:center;color:#ffdc55;font-style:italic">I answer to what my mind shows me.</p><div class="mobile-actions"><a href="#mobile-businesses">Explore UMX Technology</a><a href="/about.html">Our Story</a></div><p>Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
+<ul><li><strong>Website Creation</strong> — Custom, effective websites that fit your goals.</li><li><strong>Automation</strong> — Save time and keep key work moving in the background.</li><li><strong>Ongoing Maintenance</strong> — Keep your site secure, updated, and reliable.</li><li><strong>Search Visibility</strong> — Improve findability and reach the right audience.</li><li><strong>Clear Communication &amp; Support</strong> — Practical solutions and ongoing support you can count on.</li></ul></section>
+<section class="mobile-section"><h2>How the Work Moves Forward</h2><h3>Observe</h3><p>Understand the real need.</p><h3>Build</h3><p>Create a practical website, workflow, or visibility solution.</p><h3>Verify</h3><p>Test, refine, and follow through with care.</p></section>
+<section aria-label="Future Businesses"><div class="mobile-future" role="img" aria-label="Seven intentionally blurred future business previews"></div></section>
+</main><footer class="mobile-footer"><div class="mobile-band">PEOPLE · PLACES · PURPOSE<br>TRUTH LIVES ON.</div><p>© 2026 The Urban Matrix Lab LLC · Missoula, Montana</p><nav aria-label="Footer navigation"><a href="/about.html">About the Founder</a><a href="/mx-continuity/">MX Continuity</a><a href="/mx-visibility/">MX Visibility</a><a href="/JeremyEmmons/">Jeremy Emmons</a><a href="/login.html?reauth=1&amp;next=%2Fmaster.html">Owner Login</a></nav></footer>
+</div>
+<script>if(matchMedia('(max-width:767px)').matches)document.querySelector('.skip').setAttribute('href','#mobile-main');</script>
 </body>
 </html>
