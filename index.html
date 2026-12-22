@@ -60,15 +60,6 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .mobile-home nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px}
 .mobile-home nav a,.mobile-home .mobile-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;color:#ffdc55}
 .mobile-hero{aspect-ratio:1182/305;background:var(--art) top center/100% auto no-repeat}
-.mobile-panels{display:grid;gap:12px;padding:12px 18px}
-.mobile-panel{display:block;border:1px solid #c99742;border-radius:12px;overflow:hidden;background-color:#100913}
-.mobile-panel .panel-art{display:block;width:100%;aspect-ratio:318/190;background-image:var(--art);background-repeat:no-repeat;background-size:371.7% auto}
-.mobile-panel.continuity .panel-art{background-position:20.14% 26.75%}
-.mobile-panel.visibility .panel-art{background-position:58.1% 26.75%}
-.mobile-panel.artist{width:76%;justify-self:center}
-.mobile-panel.artist .panel-art{aspect-ratio:201/170;background-size:588.06% auto;background-position:84.71% 28.02%;position:relative}
-.mobile-panel.artist img{position:absolute;left:21.9%;top:55.3%;width:58.2%;height:37.1%;object-fit:contain;background:#270b10}
-.mobile-panel .panel-label{display:block;text-align:center;padding:12px;font-size:16px;color:#ffdc55}
 .mobile-band{text-align:center;padding:14px 8px;border-block:1px solid #b88b38;letter-spacing:2px;font:700 15px/1.5 Georgia,serif;color:#ffdc55}
 .mobile-section{padding:24px 20px;background:radial-gradient(ellipse at top,#29143a,#09050c 70%)}
 .mobile-section h2,.mobile-section h3{color:#ffdc55;font-family:Georgia,serif;text-align:center}
@@ -89,17 +80,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .mobile-home>nav{background:#0c0910;border-bottom:1px solid #74552d;gap:0;padding:2px}
 .mobile-home>nav a{font-size:14px}
 .mobile-hero{position:relative;overflow:hidden;aspect-ratio:1182/305}
-.mobile-hero:after{content:"";position:absolute;right:7%;top:0;width:25%;height:14%;background:linear-gradient(90deg,#1c0b36,#140b24)}
-.mobile-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 12px;background:radial-gradient(ellipse at top,#24112e,#09060d)}
-.mobile-panel{position:relative;border:1px solid #a17a43;border-radius:9px;background:linear-gradient(150deg,#211827,#0b080e);box-shadow:0 4px 14px #0008}
-.mobile-panel .panel-art{display:none}
-.mobile-panel .panel-label{padding:16px 6px 10px;font:600 clamp(15px,4vw,21px)/1.25 Georgia,serif;color:#f5e7cb}
-.mobile-panel .panel-label small{display:block;font:11px/1.45 Arial,sans-serif;color:#d5b77d;margin-top:8px}
-.mobile-panel .panel-label b{display:block;font:400 32px/1.1 Georgia,serif;color:#e8c477;margin-bottom:8px}
-.mobile-panel.artist{grid-column:1/-1;width:85%;display:flex;align-items:center;padding:10px;gap:10px}
-.mobile-panel.artist .panel-art{display:block;flex:0 0 28%;aspect-ratio:1;background:none;position:relative}
-.mobile-panel.artist img{inset:0;width:100%;height:100%;background:none;object-fit:contain}
-.mobile-panel.artist .panel-label{flex:1;padding:5px;font-size:16px}
+.mobile-hero:after{content:"";position:absolute;right:7.5%;top:0;width:23%;height:14%;background:linear-gradient(90deg,#1c0b36,#140b24);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,#000 72%,transparent);mask-composite:intersect}
 .mobile-band{font-size:12px;letter-spacing:1.5px;padding:12px 6px;background:linear-gradient(90deg,#100b15,#211326,#100b15)}
 .mobile-section{padding:20px 16px;background:radial-gradient(ellipse at top,#21132d,#09060d 75%)}
 .mobile-section h2{font-size:21px;margin:0 0 12px}
@@ -116,6 +97,29 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .mobile-footer{padding:14px 10px;font-size:12px}
 .mobile-footer nav{gap:0;padding:0}
 .mobile-footer nav a{font-size:12px;padding:8px}
+
+/* Mobile-only: the three original business links always share one row.
+   Real, approved artwork cropped at its native aspect ratio; live readable text. */
+.mobile-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.70fr);align-items:end;gap:clamp(4px,1.4vw,9px);padding:8px clamp(6px,2vw,12px) 12px;background:radial-gradient(ellipse at top,#29112e,#09060d 90%)}
+.mobile-panel{position:relative;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:clamp(5px,1.4vw,9px) 3px 4px;border:1px solid #d3a64e;border-radius:clamp(6px,1.8vw,13px);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#35200f 0,#100c14 35%,#0b080e 82%);box-shadow:inset 0 0 0 1px #ad74312e,0 3px 10px #0009;text-align:center}
+.mobile-panel:focus-visible{outline-offset:1px}
+.mobile-panel .panel-logo,.mobile-panel .panel-art{display:block;background-image:var(--art);background-repeat:no-repeat}
+.mobile-panel .panel-logo{width:clamp(28px,10vw,54px)}
+.mobile-panel.continuity .panel-logo{aspect-ratio:84/32;background-size:1407.14286% auto;background-position:25.95628% 23.88290%}
+.mobile-panel.visibility .panel-logo{aspect-ratio:81/34;background-size:1459.25926% auto;background-position:56.58492% 23.84259%}
+.mobile-panel.artist .panel-logo{aspect-ratio:57/29;background-size:2073.68421% auto;background-position:80.88889% 25.36510%;width:clamp(22px,7vw,40px)}
+.mobile-panel .panel-label{display:block;min-width:0;width:100%;color:#fff5db;font:600 clamp(10px,3.1vw,18px)/1.13 Georgia,serif;letter-spacing:.015em;padding:0}
+.mobile-panel .panel-label .prefix{display:block;font-size:.8em;letter-spacing:.12em}
+.mobile-panel .panel-label small{display:block;color:#f0d7a0;font:500 clamp(8px,2.35vw,13px)/1.2 Arial,sans-serif;letter-spacing:0;margin:5px 0 2px}
+.mobile-panel .panel-art{width:100%;border-radius:3px;overflow:hidden}
+.mobile-panel.continuity .panel-art{aspect-ratio:270/72;background-size:437.77778% auto;background-position:21.60088% 32.59141%}
+.mobile-panel.visibility .panel-art{aspect-ratio:282/72;background-size:419.14894% auto;background-position:57.66667% 32.59141%}
+.mobile-panel.artist{justify-self:stretch;background:radial-gradient(ellipse at 50% 0%,#49200e,#0c080e 67%);padding-inline:3px}
+.mobile-panel.artist .panel-label{font-size:clamp(9px,2.75vw,16px);line-height:1.1}
+.mobile-panel.artist .panel-label .prefix{font:600 clamp(7px,2.1vw,11px)/1.15 Arial,sans-serif;letter-spacing:0;color:#f2cb72;margin-bottom:3px}
+.mobile-panel.artist .panel-label small{font-size:clamp(7px,2vw,11px)}
+.mobile-panel.artist .panel-art{display:flex;justify-content:center;align-items:center;aspect-ratio:2.4/1;position:relative;background:radial-gradient(ellipse,#5d2715,#12080d 75%);padding:1px}
+.mobile-panel.artist .panel-art img{display:block;position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain}
 }
 </style>
 </head>
@@ -201,10 +205,10 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 <nav aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About UMX</a><a href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry">Contact</a></nav>
 <header class="mobile-hero" role="img" aria-label="The Urban Matrix Lab — UMX — HUMANITY ◆ UNITY ◆ EVOLUTION"></header>
 <main id="mobile-main">
-<div class="mobile-panels" id="mobile-businesses">
-<a class="mobile-panel continuity" href="/mx-continuity/"><span class="panel-art" aria-hidden="true"></span><span class="panel-label"><b aria-hidden="true">∞</b>MX Continuity<small>Websites · Branding<br>Digital Support</small></span></a>
-<a class="mobile-panel visibility" href="/mx-visibility/"><span class="panel-art" aria-hidden="true"></span><span class="panel-label"><b aria-hidden="true">↗</b>MX Visibility<small>SEO · Content<br>Ranking · Growth</small></span></a>
-<a class="mobile-panel artist" href="/JeremyEmmons/"><span class="panel-art" aria-hidden="true"><img src="/JeremyEmmons/assets/art-11-framed.jpg" alt=""></span><span class="panel-label"><small>FEATURED ARTIST</small>Jeremy Emmons<small>Original Works · Gallery</small></span></a>
+<div role="navigation" class="mobile-panels" id="mobile-businesses" aria-label="UMX businesses and featured artist">
+<a class="mobile-panel continuity" href="/mx-continuity/"><span class="panel-logo" aria-hidden="true"></span><span class="panel-label"><span class="prefix">MX</span>CONTINUITY<small>Websites · Branding<br>Digital Support</small></span><span class="panel-art" aria-hidden="true"></span></a>
+<a class="mobile-panel visibility" href="/mx-visibility/"><span class="panel-logo" aria-hidden="true"></span><span class="panel-label"><span class="prefix">MX</span>VISIBILITY<small>SEO · Content<br>Ranking · Growth</small></span><span class="panel-art" aria-hidden="true"></span></a>
+<a class="mobile-panel artist" href="/JeremyEmmons/"><span class="panel-logo" aria-hidden="true"></span><span class="panel-label"><span class="prefix">FEATURED ARTIST</span>JEREMY<br>EMMONS<small>Original Works<br>Gallery</small></span><span class="panel-art" aria-hidden="true"><img src="/JeremyEmmons/assets/art-11-framed.jpg" alt=""></span></a>
 </div>
 <div class="mobile-band">PEOPLE ◆ PLACES ◆ PURPOSE<br>KNOWLEDGE ENDURES.</div>
 <section class="mobile-section"><h2>UMX — The Urban Matrix Lab LLC</h2><p style="text-align:center;color:#ffdc55;font-style:italic">I answer to what my mind shows me.</p><div class="mobile-actions"><a href="#mobile-businesses">Explore UMX Technology</a><a href="/about.html">Our Story</a></div><p>Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
@@ -216,3 +220,4 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 <script>if(matchMedia('(max-width:767px)').matches)document.querySelector('.skip').setAttribute('href','#mobile-main');</script>
 </body>
 </html>
+
