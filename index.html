@@ -226,6 +226,26 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
 .brand-summary h1:before{opacity:.16}
 @media(min-width:861px){.brand-summary{position:relative;width:100%}.brand-summary .cta-row{position:absolute;top:92px;left:0;right:0;justify-content:space-between;pointer-events:none}.brand-summary .cta-row a{pointer-events:auto}.brand-summary h1{max-width:50%;margin-inline:auto}}
 @media(max-width:860px){.showcase>.brand-summary{display:contents}.brand-summary .cta-row{order:0;justify-content:space-between}}
+/* Homepage composition from owner reference */
+.stage{background:linear-gradient(180deg,#12051c 0%,#210b38 22%,#08060d 48%);padding-top:12px}
+.stage:before{background:radial-gradient(ellipse at 50% 12%,#a32aff55,transparent 38%);height:100%;z-index:-2}
+.cityscape{top:0;bottom:auto;height:46%;opacity:.95}
+.showcase{display:flex;flex-direction:column;gap:18px}
+.hero-title{order:-3;text-align:center;width:100%;position:relative;padding:12px 0 48px;background:radial-gradient(ellipse at center,#8225cf55,transparent 70%);font-family:Cinzel,Georgia,serif;color:#ffe4a0}
+.hero-title p{margin:0;letter-spacing:.23em;font-size:clamp(.7rem,2vw,1.4rem)}
+.hero-title div{font-size:clamp(4rem,12vw,9rem);font-weight:700;line-height:1.1;color:#ffca43;text-shadow:0 0 12px #f80,0 0 30px #b000ff}
+.hero-title sup{font-size:.13em;vertical-align:top}
+.cards{order:-2;display:grid;grid-template-columns:1fr 1fr .65fr;gap:12px;width:100%}
+.card,.artist-card{display:flex;flex-direction:column;text-align:center;justify-content:space-between;gap:6px;padding:12px;min-height:0;border:2px solid #ffcf42;background:linear-gradient(160deg,#110b16e8,#08060de8);box-shadow:0 0 14px #ff9c003d}
+.card-copy{width:100%}.card h2,.artist-card h2{margin:0;color:#fff4da;font-size:clamp(.85rem,2.3vw,1.8rem)}.artist-card .card-copy{border:0;padding:0}.artist-card .card-kicker,.artist-card .btn{margin-left:0}
+.card-visual{width:100%;min-height:0}.card-visual img,.artist-card .card-visual img{height:clamp(60px,12vw,155px);min-height:0;object-fit:contain}
+.card .btn{min-height:36px;font-size:.75rem;padding:6px 10px}.card-kicker{font-size:clamp(.6rem,1.1vw,.85rem);margin:5px 0}
+.brand-summary{display:block!important;position:relative;width:100%;max-width:none;padding:0 0 12px}
+.tagline-frame{border:1px solid #f5c64a;border-radius:40px;padding:12px;background:#08060d;box-shadow:0 0 15px #ff9b0033;margin:0 0 60px}
+.brand-summary h1:before{opacity:.08}.pillar-mark{opacity:.35}.pillar-mark svg{stroke:rgba(250,218,170,.12)}
+.brand-summary .cta-row{position:absolute;top:105px;left:0;right:0;justify-content:space-between;background:none;border:0;box-shadow:none;padding:0;margin:0;pointer-events:none}.brand-summary .cta-row a{pointer-events:auto}
+.brand-summary h1{max-width:50%;margin-inline:auto}.capabilities{grid-template-columns:1fr 1fr;max-width:850px;gap:8px 22px}.process{margin-top:22px}
+@media(max-width:700px){.scene-wrap{width:calc(100% - 32px)}.hero-title{padding-bottom:24px}.cards{grid-template-columns:1fr 1fr .72fr;gap:5px}.card,.artist-card{padding:7px 4px;gap:4px;border-radius:9px}.card h2,.artist-card h2{font-size:clamp(.65rem,2.8vw,1rem)}.card-kicker,.artist-card .card-kicker{font-size:.58rem;line-height:1.2}.card .btn{font-size:0;min-height:36px;padding:5px}.card .btn:before,.artist-card .btn:before{content:"Explore";font-size:.59rem}.card-visual img,.artist-card .card-visual img{height:65px}.card-visual svg{height:65px}.tagline-frame{margin-bottom:15px}.brand-summary .cta-row{position:static;pointer-events:auto;margin:8px 0 12px;gap:6px}.cta{font-size:.66rem;padding:8px}.brand-summary h1{max-width:none}.capabilities{grid-template-columns:1fr}.cityscape{display:block;height:30%}.future-businesses{display:none}}
 </style>
 </head>
 <body>
@@ -287,7 +307,7 @@ footer{padding:17px 22px 22px;background:#080609;color:#b9abb5;font-size:.76rem}
     <div class="pillar left" aria-hidden="true"><span class="pillar-mark"><svg viewBox="0 0 64 100"><path d="M32 8 40 28 32 42 24 28 32 8Zm0 34v45M12 45h40M17 45l-8 20h16l-8-20Zm30 0-8 20h16l-8-20ZM12 88h40"/></svg></span></div>
     <div class="pillar right" aria-hidden="true"><span class="pillar-mark"><svg viewBox="0 0 64 100"><path d="M11 83h42M17 83V53h30v30M23 53V39h18v14M29 39V24h6v15M8 92h48M16 16h32M23 16V8h18v8M14 33h36"/></svg></span></div>
     <div class="scene-wrap">
-      <div class="showcase">
+      <div class="showcase"><div class="hero-title"><p>THE URBAN MATRIX LAB</p><div>UMX<sup>™</sup></div><p>HUMANITY ◆ UNITY ◆ EVOLUTION</p></div>
         <div class="cards" id="businesses" aria-label="Explore UMX businesses and featured artist">
           <article class="card">
             <div class="card-copy">
