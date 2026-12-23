@@ -332,6 +332,66 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   .umx-top .top-artist .top-prefix{font-size:clamp(7px,2.06cqw,11px);line-height:1.13}
   .umx-top .top-artist .top-details{font-size:clamp(8px,2.15cqw,12px);line-height:1.17;margin-top:3px;padding:4px 0 0}
 }
+
+/* Mobile-only adaptation of the owner-approved complete lower homepage.
+   Original artwork is reused as precisely cropped decorative details;
+   all copy, controls and layout are rendered as responsive HTML. */
+@media(max-width:767px){
+.mobile-home{min-height:0;--gold:#ffdc55;background:#09050c}
+.mobile-knowledge{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 auto;padding:9px 7px;border-block:1px solid #ab7834;background:radial-gradient(ellipse at center,#2c1726 0%,#100a16 55%,#09050c 95%);box-shadow:inset 0 1px 7px #d27c2833}
+.mobile-emblem{display:block;flex:none;width:clamp(25px,8.6vw,45px);aspect-ratio:69/64;background:var(--art) 16.17% 41.23%/1713.0435% 2078.125% no-repeat}
+.mobile-knowledge-text{text-align:center;min-width:0;color:#f9dfae;font:400 clamp(10px,2.75vw,17px)/1.5 Georgia,serif;letter-spacing:.14em}
+.mobile-knowledge-text i{font-size:.9em;color:#fff4e3;letter-spacing:.19em;display:block}
+.mobile-knowledge-text b{color:#f2b947;font-weight:400}
+.mobile-lower{position:relative;isolation:isolate;padding:0 6.4% 14px;background:radial-gradient(ellipse at 50% 6%,#33213b 0%,transparent 25%),radial-gradient(ellipse at 50% 82%,#2b1039,transparent 55%),#0a060e;overflow:hidden}
+.mobile-pillar{position:absolute;z-index:-1;top:0;bottom:0;width:5.7%;display:flex;flex-direction:column;pointer-events:none;overflow:hidden;background:linear-gradient(90deg,#17100f,#3c271c 36%,#241811 75%,#100b0d);mask-image:linear-gradient(180deg,#000 0%,#000 96%,transparent)}
+.mobile-pillar.left{left:0;mask-image:linear-gradient(90deg,#000 72%,transparent),linear-gradient(180deg,#000 96%,transparent);mask-composite:intersect}
+.mobile-pillar.right{right:0;mask-image:linear-gradient(270deg,#000 72%,transparent),linear-gradient(180deg,#000 96%,transparent);mask-composite:intersect}
+.mobile-pillar span{flex:1;min-height:0;display:block;background-image:var(--art);background-repeat:no-repeat;background-size:1231.25% 274.227%;background-position:left 78.1065%;margin-top:-3px;mask-image:linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent)}
+.mobile-pillar.right span{background-position:right 78.1065%}
+.mobile-pillar span:first-child{background-size:1231.25% 233.333%;background-position:left 77.1053%;margin-top:0;mask-image:linear-gradient(180deg,#000 96%,transparent)}
+.mobile-pillar.right span:first-child{background-position:right 77.1053%}
+.mobile-knowledge-sky{width:100%;aspect-ratio:1000/111;background:var(--art) center 48.1542%/118.2% 1198.198% no-repeat;mask-image:linear-gradient(180deg,#000 75%,transparent);margin:0 0 -2px}
+.mobile-overview{position:relative;padding:0 0 18px}
+.mobile-brand-actions{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,.85fr);align-items:center;gap:5px}
+.mobile-brand-lockup{text-align:center;min-width:0}
+.mobile-brand-lockup h2{margin:0;font:700 clamp(28px,9.2vw,55px)/.96 Georgia,'Times New Roman',serif;letter-spacing:-.06em;color:#ffdc65;background:linear-gradient(180deg,#fff6c5 5%,#ffdd6b 35%,#c38a24 63%,#ffdc55 95%);background-clip:text;-webkit-text-fill-color:transparent}
+.mobile-brand-lockup span{display:block;text-transform:uppercase;color:#f1dcbb;font:400 clamp(7px,1.82vw,11px)/1.18 Georgia,serif;letter-spacing:.08em;margin-top:3px}
+.mobile-home .mobile-brand-actions a{display:grid;place-items:center;min-height:44px;padding:5px 4px;text-align:center;border:1px solid #f2c45b;border-radius:6px;background:linear-gradient(#ffe47e,#f6ae22 76%,#c38016);box-shadow:0 1px 7px #f2b43840;color:#170d04;font:700 clamp(10px,2.75vw,15px)/1.15 Arial,sans-serif}
+.mobile-home .mobile-brand-actions a:last-child{background:#100a12;color:#fff6e8;box-shadow:inset 0 0 5px #e7b84527}
+.mobile-motto{margin:9px 0 13px;text-align:center;color:#efcc5c;font:italic 600 clamp(11px,3vw,18px)/1.3 Georgia,serif;letter-spacing:.025em;text-transform:uppercase}
+.mobile-summary{font:600 clamp(12px,3.25vw,18px)/1.42 Georgia,serif;text-transform:uppercase;letter-spacing:.04em;text-align:center;margin:0 0 14px;color:#fff3e5;text-shadow:0 1px 4px #000}
+.mobile-services{display:grid;grid-template-columns:1fr 1.12fr;gap:12px;margin:0;padding:0}
+.mobile-services ul{list-style:none;margin:0;padding:0;min-width:0}
+.mobile-services li{position:relative;padding-left:17px;margin:0 0 11px;color:#f5eee7;font-size:clamp(12px,3.15vw,16px);line-height:1.38;overflow-wrap:normal}
+.mobile-services li::before{content:"✓";display:grid;place-items:center;position:absolute;left:0;top:1px;width:12px;height:12px;border:1px solid #cfab4d;border-radius:50%;font:700 9px/1 Arial,sans-serif;color:#efcc5c}
+.mobile-services strong{color:#f3d472;display:block;font-weight:700}
+.mobile-process-frame{position:relative;margin:0 0 16px;border:1px solid #bf8c3c;border-radius:11px;padding:10px 4px 12px;background:radial-gradient(ellipse at 50% 0%,#2c1428,#0a070d 75%);box-shadow:inset 0 0 0 1px #ecaa2226,0 0 10px #ba4a3936}
+.mobile-process-frame::before,.mobile-process-frame::after{content:"";background:radial-gradient(ellipse,#ffe9a6,#ff9c53 17%,#96336b 42%,transparent 71%);width:42%;height:7px;position:absolute;left:29%;pointer-events:none}
+.mobile-process-frame::before{top:-4px}.mobile-process-frame::after{bottom:-4px}
+.mobile-process-frame h2{font:400 clamp(10px,2.8vw,16px)/1.25 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#f4dec3;margin:0 0 10px}
+.mobile-home .mobile-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
+.mobile-home .mobile-process article{min-width:0;border:0;border-radius:0;padding:1px 5px 3px;background:none;text-align:center}
+.mobile-home .mobile-process article+article{border-left:1px solid #926b3b}
+.mobile-process-icon{width:23px;height:19px;margin:0 auto 4px;display:block;fill:none;stroke:#e9c25c;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mobile-home .mobile-process h3{font:700 clamp(11px,2.9vw,17px)/1.15 Georgia,serif;text-transform:uppercase;color:#f0cc5a;text-align:center;margin:0 0 5px}
+.mobile-home .mobile-process p{font-size:clamp(11px,2.9vw,15px);line-height:1.35;color:#fff5ea;margin:0}
+.mobile-future-section h2{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;white-space:nowrap;color:#f7e2cd;font:400 clamp(11px,3vw,17px)/1.4 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+.mobile-future-section h2::before,.mobile-future-section h2::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d0a04b)}
+.mobile-future-section h2::after{transform:rotate(180deg)}
+.mobile-future-section .mobile-future{width:100%;aspect-ratio:840/115;background:var(--future-art) 51.6304% 86.9106%/121.9048% 1335.6522% no-repeat}
+.mobile-wave{aspect-ratio:1182/51;background:var(--art) center 90.3831%/100% 2607.8431% no-repeat}
+.mobile-home .mobile-footer{border-top:0;padding:8px 12px 12px;text-align:center;background:#09050c;color:#fff5e8}
+.mobile-footer-brand{display:flex;align-items:center;justify-content:center;gap:10px}
+.mobile-footer-brand .mobile-emblem{width:40px;aspect-ratio:92/93;background-size:1284.7826% 1430.1075%;background-position:7.156% 98.95%}
+.mobile-footer-purpose{font:400 clamp(10px,2.95vw,16px)/1.45 Georgia,serif;letter-spacing:.13em;color:#f8e2b9}
+.mobile-footer-purpose i{display:block;color:#f0ca4c;font-weight:700;letter-spacing:.15em}
+.mobile-home .mobile-footer p{margin:7px 0 2px;font-size:12px;line-height:1.5}
+.mobile-home .mobile-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 5px;padding:0}
+.mobile-home .mobile-footer nav a{font-size:12px;min-height:44px;padding:4px 6px;color:#f7e6ca}
+.mobile-home .mobile-footer nav a:last-child{color:#d6b96c}
+}
+
 </style>
 </head>
 <body>
@@ -440,12 +500,51 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 
 <div class="mobile-home">
 <main id="mobile-main">
-<div class="mobile-band">PEOPLE ◆ PLACES ◆ PURPOSE<br>KNOWLEDGE ENDURES.</div>
-<section class="mobile-section"><h2>UMX — The Urban Matrix Lab LLC</h2><p style="text-align:center;color:#ffdc55;font-style:italic">I answer to what my mind shows me.</p><div class="mobile-actions"><a href="#mobile-businesses">Explore UMX Technology</a><a href="/about.html">Our Story</a></div><p>Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
-<ul><li><strong>Website Creation</strong> — Custom, effective websites that fit your goals.</li><li><strong>Automation</strong> — Save time and keep key work moving in the background.</li><li><strong>Ongoing Maintenance</strong> — Keep your site secure, updated, and reliable.</li><li><strong>Search Visibility</strong> — Improve findability and reach the right audience.</li><li><strong>Clear Communication &amp; Support</strong> — Practical solutions and ongoing support you can count on.</li></ul></section>
-<section class="mobile-section"><h2>How the Work Moves Forward</h2><div class="mobile-process"><article><h3>Observe</h3><p>Understand the real need.</p></article><article><h3>Build</h3><p>Create a practical website, workflow, or visibility solution.</p></article><article><h3>Verify</h3><p>Test, refine, and follow through with care.</p></article></div></section>
-<section aria-label="Future Businesses"><div class="mobile-future" role="img" aria-label="Seven intentionally blurred future business previews"></div></section>
-</main><footer class="mobile-footer"><div class="mobile-band">PEOPLE · PLACES · PURPOSE<br>TRUTH LIVES ON.</div><p>© 2026 The Urban Matrix Lab LLC · Missoula, Montana</p><nav aria-label="Footer navigation"><a href="/about.html">About the Founder</a><a href="/mx-continuity/">MX Continuity</a><a href="/mx-visibility/">MX Visibility</a><a href="/JeremyEmmons/">Jeremy Emmons</a><a href="/login.html?reauth=1&amp;next=%2Fmaster.html">Owner Login</a></nav></footer>
+<div class="mobile-knowledge">
+  <span class="mobile-emblem" aria-hidden="true"></span>
+  <div class="mobile-knowledge-text">PEOPLE <b>◆</b> PLACES <b>◆</b> PURPOSE<i>KNOWLEDGE ENDURES.</i></div>
+  <span class="mobile-emblem" aria-hidden="true"></span>
+</div>
+<div class="mobile-lower">
+  <div class="mobile-pillar left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="mobile-pillar right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="mobile-knowledge-sky" aria-hidden="true"></div>
+  <section class="mobile-overview" aria-label="The Urban Matrix Lab company overview">
+    <div class="mobile-brand-actions">
+      <a href="#businesses">Explore UMX Technology</a>
+      <div class="mobile-brand-lockup"><h2>UMX</h2><span>The Urban Matrix Lab LLC</span></div>
+      <a href="/about.html">Our Story</a>
+    </div>
+    <p class="mobile-motto">I answer to what my mind shows me.</p>
+    <p class="mobile-summary">Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
+    <div class="mobile-services">
+      <ul><li><strong>Website Creation</strong>Custom, effective websites that fit your goals.</li><li><strong>Automation</strong>Save time and keep key work moving in the background.</li></ul>
+      <ul><li><strong>Ongoing Maintenance</strong>Keep your site secure, updated, and reliable.</li><li><strong>Search Visibility</strong>Improve findability and reach the right audience.</li><li><strong>Clear Communication &amp; Support</strong>Practical solutions and ongoing support you can count on.</li></ul>
+    </div>
+  </section>
+  <section class="mobile-process-frame" aria-labelledby="mobile-process-heading">
+    <h2 id="mobile-process-heading">How the Work Moves Forward</h2>
+    <div class="mobile-process">
+      <article><svg class="mobile-process-icon" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 10Q13-2 25 10Q13 22 1 10Z"/><ellipse cx="13" cy="10" rx="4" ry="5.5"/></svg><h3>Observe</h3><p>Understand the real need.</p></article>
+      <article><svg class="mobile-process-icon" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 5L13 1L25 5L13 9Z M1 10L13 6L25 10L13 14Z M1 15L13 11L25 15L13 19Z"/></svg><h3>Build</h3><p>Create a practical website, workflow, or visibility solution.</p></article>
+      <article><svg class="mobile-process-icon" viewBox="0 0 26 20" aria-hidden="true"><circle cx="13" cy="10" r="8"/><path d="M8 10l4 4l6-8"/></svg><h3>Verify</h3><p>Test, refine, and follow through with care.</p></article>
+    </div>
+  </section>
+  <section class="mobile-future-section" aria-labelledby="mobile-future-heading">
+    <h2 id="mobile-future-heading">Future Businesses</h2>
+    <div class="mobile-future" role="img" aria-label="Seven intentionally blurred future business previews"></div>
+  </section>
+</div>
+</main>
+<div class="mobile-wave" aria-hidden="true"></div>
+<footer class="mobile-footer">
+  <div class="mobile-footer-brand">
+    <span class="mobile-emblem" aria-hidden="true"></span>
+    <div class="mobile-footer-purpose">PEOPLE · PLACES · PURPOSE<i>TRUTH LIVES ON.</i></div>
+  </div>
+  <p>© 2026 The Urban Matrix Lab LLC · Missoula, Montana</p>
+  <nav aria-label="Footer navigation"><a href="/about.html">About the Founder</a><a href="/mx-continuity/">MX Continuity</a><a href="/mx-visibility/">MX Visibility</a><a href="/JeremyEmmons/">Jeremy Emmons</a><a href="/login.html?reauth=1&amp;next=%2Fmaster.html">Owner Login</a></nav>
+</footer>
 </div>
 <script>if(matchMedia('(max-width:767px)').matches)document.querySelector('.skip').setAttribute('href','#mobile-main');</script>
 </body>
