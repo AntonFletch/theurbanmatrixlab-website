@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#09050c">
+  <title>UMX — Mobile homepage review</title>
+  <style>
+  html,body{margin:0;background:#09050c;color:#fffaf0;width:100%;min-height:100%}
+  body{overflow-x:hidden}
+  #phone{margin:0 auto;width:min(100%,430px)}
+  iframe{display:block;width:100%;border:0;min-height:100vh;background:#09050c}
+  @media (min-width:768px){#phone{width:400px}}
+  </style>
+</head>
+<body>
+<div id="phone"><iframe id="preview" title="UMX complete mobile homepage" src="/" scrolling="no"></iframe></div>
+<script>
+const frame=document.getElementById("preview"),phone=document.getElementById("phone");
+let observer;
+function resize(){
+  try {
+    const doc=frame.contentDocument;
+    if(!doc || !doc.body)return;
+    const height=Math.ceil(doc.body.getBoundingClientRect().height);
+    if(height>0) frame.style.height=height+"px";
+  } catch {}
+}
+frame.addEventListener("load",()=>{
+  try {
+    if(observer)observer.disconnect();
+    observer=new ResizeObserver(resize);
+    observer.observe(frame.contentDocument.body);
+    resize();
+  } catch {}
+});
+window.addEventListener("resize",resize);
+</script>
+</body>
+</html>
