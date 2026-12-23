@@ -122,35 +122,255 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .mobile-panel.artist .panel-art{display:flex;justify-content:center;align-items:center;aspect-ratio:2.4/1;position:relative;background:radial-gradient(ellipse,#5d2715,#12080d 75%);padding:1px}
 .mobile-panel.artist .panel-art img{display:block;position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain}
 }
+
+/* Owner's new TOP SECTION only — manually constructed from existing scenery assets.
+   All labels, links, icons and border treatments are live HTML/CSS. */
+.umx-top{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:100%;max-width:1600px;margin:0 auto;aspect-ratio:16/9;
+  container-type:inline-size;
+  background:radial-gradient(ellipse at 49% 43%,#9b413a 0%,#492047 28%,#170d2b 51%,#08070f 79%);
+  color:#fff8e9;font-family:Arial,Helvetica,sans-serif;
+}
+.umx-top .top-city{
+  position:absolute;z-index:-2;inset:28% 8.4% 31%;
+  background-image:linear-gradient(180deg,#160b2c00 55%,#09060b 100%),var(--future-art);
+  background-repeat:no-repeat;
+  background-size:100% 100%,119.77% 1301.69%;
+  background-position:center,50.89% 11.52%;
+  filter:saturate(.74) brightness(.91);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 74%,transparent 100%);
+}
+.umx-top .top-sky{
+  position:absolute;z-index:-3;inset:0 0 18%;
+  background:radial-gradient(ellipse at 52% 46%,#fb9d633b 0%,transparent 45%),
+  radial-gradient(ellipse at 28% 29%,#7b2f9a48,transparent 44%),
+  radial-gradient(ellipse at 78% 30%,#8b3b7548,transparent 45%),
+  linear-gradient(180deg,#070610 0%,#130a23 17%,#2e153e 41%,#6a2352 58%,#dd7445 72%,#150e1c 100%);
+}
+.umx-top .top-pillar{
+  position:absolute;z-index:-1;top:0;height:100%;width:13%;
+  background-image:var(--future-art);background-repeat:no-repeat;
+  filter:saturate(.83) brightness(.92);
+  pointer-events:none;
+}
+.umx-top .top-pillar.left{
+  left:0;background-size:832.52% 318.67%;background-position:left top;
+  mask-image:linear-gradient(90deg,#000 0%,#000 80%,transparent 100%);
+}
+.umx-top .top-pillar.right{
+  right:0;background-size:898.25% 318.67%;background-position:right top;
+  mask-image:linear-gradient(270deg,#000 0%,#000 80%,transparent 100%);
+}
+.umx-top .top-floor{
+  position:absolute;z-index:-2;left:8.5%;right:8.5%;bottom:0;height:17%;
+  background-image:var(--future-art);background-repeat:no-repeat;
+  background-size:129.62% 3657.14%;
+  background-position:50% 29.59%;
+  filter:saturate(.82) brightness(.86);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 94%,transparent 100%);
+}
+.umx-top .top-nav{
+  position:absolute;right:9.3%;top:1.4%;z-index:5;
+  display:flex;gap:2.1cqw;align-items:center;white-space:nowrap;
+}
+.umx-top .top-nav a{
+  display:flex;align-items:center;min-height:44px;
+  font-size:clamp(12px,1.24cqw,20px);color:#fffdf6;
+  text-shadow:0 1px 5px #000,0 1px 2px #000;
+}
+.umx-top .top-nav a:hover{color:#ffd482}
+.umx-top .top-brand{position:absolute;top:3.4%;left:15%;right:15%;text-align:center;}
+.umx-top .top-company{
+  margin:0 0 .4cqw;letter-spacing:.36em;
+  font:400 1.82cqw/1.1 Georgia,'Times New Roman',serif;
+  color:#e9c66f;letter-spacing:.42em;
+  text-shadow:0 2px 3px #000,0 0 8px #e4aa3d44;
+}
+.umx-top .top-wordmark{
+  display:inline-block;position:relative;margin:0;
+  color:#efb951;font:400 11.8cqw/.88 Georgia,'Times New Roman',serif;
+  letter-spacing:-.075em;padding:0 .08em .06em 0;
+  background:linear-gradient(170deg,#fffbe0 2%,#fff0ae 12%,#b96a12 23%,#ffdb75 34%,#fff9d1 42%,#bc6e16 52%,#854309 67%,#f3bf50 84%,#fff0bd 92%,#9c5010 100%);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:.035cqw #e4b46d;
+  filter:drop-shadow(0 .19cqw .16cqw #120400) drop-shadow(0 0 .32cqw #e48c3a66);
+}
+.umx-top .top-tm{
+  position:absolute;color:#edc370;right:-.35em;top:9%;
+  -webkit-text-fill-color:#edc370;-webkit-text-stroke:0;
+  font:600 .95cqw/1 Georgia,serif;letter-spacing:0;
+}
+.umx-top .top-arc{
+  position:absolute;z-index:-1;pointer-events:none;left:20%;top:6.2%;width:57%;height:19%;
+  border-bottom:.15cqw solid #f1a2ff;border-radius:0 0 49% 45%;
+  transform:rotate(-5.4deg);
+  filter:drop-shadow(0 0 .25cqw #d900ff) drop-shadow(0 0 .8cqw #e000ff);
+}
+.umx-top .top-arc:after{
+  content:"";position:absolute;bottom:-.35cqw;left:51%;width:.65cqw;height:.65cqw;
+  background:#fff;border-radius:50%;box-shadow:0 0 .7cqw .35cqw #f4a3ff;
+}
+.umx-top .top-tagline{
+  position:absolute;top:28.6%;left:10%;right:10%;margin:0;text-align:center;
+  color:#fffaf0;font:400 1.43cqw/1.3 Georgia,'Times New Roman',serif;
+  letter-spacing:.29em;text-shadow:0 2px 4px #0c0415,0 0 10px #0b0517;
+}
+.umx-top .top-tagline span,.umx-top .top-details i{font-style:normal;color:#efc75d}
+.umx-top .top-portals{
+  position:absolute;left:13.7%;right:12.6%;top:54.9%;height:27.8%;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15cqw;
+}
+.umx-top .top-card{
+  position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(120deg,#9d5b16 0%,#ffd88c 15%,#8c4e18 28%,#d89b36 52%,#fff0af 68%,#a25b18 88%,#d49d48 100%);
+  padding:1.05cqw 1.1cqw .85cqw;color:#fff8e9;
+  clip-path:polygon(5% 0,95% 0,100% 9%,100% 91%,95% 100%,5% 100%,0 91%,0 9%);
+  filter:drop-shadow(0 0 .35cqw #c76c37);
+}
+.umx-top .top-card::before{
+  content:"";position:absolute;z-index:-1;inset:.19cqw;
+  background:radial-gradient(ellipse at 50% 0%,#65341455 0%,transparent 32%),
+    radial-gradient(ellipse at 55% 112%,#5d0879 0%,transparent 46%),
+    linear-gradient(160deg,#111015,#050508 70%,#15091c);
+  clip-path:polygon(4.7% 0,95.3% 0,100% 8%,100% 92%,95.3% 100%,4.7% 100%,0 92%,0 8%);
+  box-shadow:inset 0 0 0 .12cqw #ffcc714c;
+}
+.umx-top .top-card::after{
+  content:"";position:absolute;z-index:-1;left:6%;right:5%;bottom:5%;
+  height:14%;border-bottom:.10cqw solid #ec5cff;border-radius:0 0 50% 49%;
+  transform:rotate(-3deg);box-shadow:0 .35cqw .7cqw -.4cqw #ee16ff;
+  filter:drop-shadow(0 0 .32cqw #e82bff);
+}
+.umx-top .top-card:hover,.umx-top .top-card:focus-visible{
+  background:linear-gradient(125deg,#f2a839,#fff1b2,#c16c12,#fff4c7);
+  filter:brightness(1.15);outline:none;
+}
+.umx-top .top-card-icon{
+  display:block;position:relative;flex:none;height:3.3cqw;width:4.5cqw;
+  margin:0 auto .22cqw;
+  color:#f2be50;
+  filter:drop-shadow(0 .12cqw .11cqw #000);
+}
+.umx-top .top-infinity{
+  font:400 5.6cqw/.67 Georgia,serif;letter-spacing:-.04em;
+  background:linear-gradient(#fff1ab,#da8b19 45%,#ffdd79 53%,#9c4a08);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.umx-top .top-bars{display:flex;justify-content:center;align-items:end;gap:.24cqw;padding-bottom:.15cqw;border-bottom:.12cqw solid #dd9b26;width:4.1cqw;}
+.umx-top .top-bars i{display:block;width:.72cqw;background:linear-gradient(90deg,#a75311,#f8cd63 50%,#fff4c2 70%,#c38120);border-top:1px solid #ffdf8b;}
+.umx-top .top-bars i:nth-child(1){height:29%}.umx-top .top-bars i:nth-child(2){height:51%}.umx-top .top-bars i:nth-child(3){height:72%}.umx-top .top-bars i:nth-child(4){height:98%}
+.umx-top .top-palette{
+  width:3.7cqw;height:3.15cqw;border-radius:55% 55% 46% 61%;
+  transform:rotate(-22deg);
+  background:radial-gradient(circle at 28% 25%,#100b10 0 6%,transparent 7%),
+    radial-gradient(circle at 51% 17%,#100b10 0 6%,transparent 7%),
+    radial-gradient(circle at 75% 29%,#100b10 0 6%,transparent 7%),
+    radial-gradient(circle at 23% 53%,#100b10 0 6%,transparent 7%),
+    radial-gradient(circle at 62% 77%,#08060d 0 23%,transparent 24%),
+    linear-gradient(150deg,#fff1ab,#f3bd45 42%,#c07817 73%,#f9d27b);
+  box-shadow:inset .12cqw .12cqw .25cqw #fff5bf;
+}
+.umx-top .top-label{
+  display:block;text-transform:uppercase;
+  font:400 2.15cqw/1.03 Georgia,'Times New Roman',serif;letter-spacing:.02em;
+  text-shadow:0 2px 3px #000;
+}
+.umx-top .top-label .top-prefix{display:block;font-size:.85em;line-height:1.12;letter-spacing:.04em;}
+.umx-top .top-artist .top-label{font-size:2.0cqw;}
+.umx-top .top-artist .top-prefix{font-size:.7em;letter-spacing:.065em;padding:.2cqw 0;}
+.umx-top .top-details{
+  display:block;position:relative;margin:.52cqw 0 0;padding:.55cqw .8cqw 0;
+  width:100%;border-top:1px solid #9a703b70;
+  font:400 1.08cqw/1.4 Arial,Helvetica,sans-serif;letter-spacing:.025em;
+  text-transform:uppercase;
+}
+.umx-top .top-arrow{position:absolute;right:.55cqw;top:1.25cqw;width:.8cqw;height:.8cqw;border-top:.19cqw solid #f6cc6d;border-right:.19cqw solid #f6cc6d;transform:rotate(45deg)}
+/* Retain the exact original artwork and coordinate system beneath y=516. */
+.original-remainder{position:relative;overflow:hidden;aspect-ratio:1182/640;}
+.original-remainder>.original-page{margin-top:calc(-516*var(--u));}
+@media(max-width:767px){
+  .umx-top{max-width:600px;aspect-ratio:auto;height:clamp(325px,89vw,485px)}
+  .umx-top .top-nav{top:0;left:10%;right:10%;justify-content:center;gap:clamp(12px,4cqw,25px);}
+  .umx-top .top-nav a{font-size:13px;min-height:44px}
+  .umx-top .top-brand{top:15%;left:9%;right:9%;}
+  .umx-top .top-company{font-size:clamp(11px,3.2cqw,19px);letter-spacing:.26em;margin-bottom:1.8cqw}
+  .umx-top .top-wordmark{font-size:clamp(76px,21cqw,125px);line-height:.8}
+  .umx-top .top-tm{font-size:9px;right:-.45em}
+  .umx-top .top-arc{top:15%;left:12%;width:74%;height:18%;border-bottom:1.5px solid #f5aaff;}
+  .umx-top .top-tagline{top:40.5%;font-size:clamp(9px,2.6cqw,15px);letter-spacing:.13em;left:7%;right:7%}
+  .umx-top .top-city{inset:35% 5% 25%;background-size:100% 100%,119.77% 1301.69%;mask-image:linear-gradient(180deg,transparent,#000 24%,#000 74%,transparent)}
+  .umx-top .top-pillar{width:9%;opacity:.88}
+  .umx-top .top-floor{height:13%;left:5%;right:5%}
+  .umx-top .top-portals{top:58%;height:33%;left:4.5%;right:4.5%;gap:1.4cqw}
+  .umx-top .top-card{padding:5px 3px 7px;gap:0;justify-content:center;min-height:44px}
+  .umx-top .top-card::before{inset:1.25px}
+  .umx-top .top-card-icon{height:22px;width:32px;margin-bottom:4px}
+  .umx-top .top-infinity{font-size:40px;line-height:.56}
+  .umx-top .top-bars{width:26px;gap:2px;border-bottom:1px solid #dd9b26;padding-bottom:1px}
+  .umx-top .top-bars i{width:5px}
+  .umx-top .top-palette{width:25px;height:22px}
+  .umx-top .top-label{font-size:clamp(11px,3.35cqw,20px);line-height:1.06;letter-spacing:0}
+  .umx-top .top-artist .top-label{font-size:clamp(10px,3cqw,18px)}
+  .umx-top .top-artist .top-prefix{font-size:clamp(7px,2.05cqw,12px);letter-spacing:.015em}
+  .umx-top .top-details{font-size:clamp(8px,2.28cqw,13px);line-height:1.3;margin-top:5px;padding:5px 1px 0;letter-spacing:0}
+  .umx-top .top-arrow{display:none}
+  .umx-top .top-card::after{border-bottom:1px solid #dc4fff;bottom:4%;height:10%}
+}
+@media(max-width:350px){
+  .umx-top .top-company{letter-spacing:.2em}
+  .umx-top .top-portals{left:3%;right:3%;gap:4px}
+  .umx-top .top-label{font-size:10.5px}
+  .umx-top .top-details{font-size:7.5px}
+}
 </style>
 </head>
 <body>
 <div class="firmament-splash" aria-hidden="true"><img src="/assets/umx-firmament-intro.webp" alt="" width="1024" height="703"></div>
 <a class="skip" href="#main">Skip to content</a>
+
+<header class="umx-top" aria-label="The Urban Matrix Lab homepage top section">
+  <div class="top-sky" aria-hidden="true"></div>
+  <div class="top-city" aria-hidden="true"></div>
+  <div class="top-floor" aria-hidden="true"></div>
+  <div class="top-pillar left" aria-hidden="true"></div>
+  <div class="top-pillar right" aria-hidden="true"></div>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="/">Home</a><a href="/about.html">About UMX</a><a href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry">Contact</a>
+  </nav>
+  <div class="top-brand">
+    <p class="top-company">THE URBAN MATRIX LAB</p>
+    <h1 class="top-wordmark">UMX<span class="top-tm" aria-hidden="true">TM</span></h1>
+  </div>
+  <div class="top-arc" aria-hidden="true"></div>
+  <p class="top-tagline">CREATIVE <span>◆</span> DIGITAL <span>◆</span> DEVELOPMENT</p>
+  <div class="top-portals" id="mobile-businesses" role="navigation" aria-label="UMX businesses and featured artist">
+    <a class="top-card" id="businesses" href="/mx-continuity/">
+      <span class="top-card-icon top-infinity" aria-hidden="true">∞</span>
+      <span class="top-label"><span class="top-prefix">MX</span>CONTINUITY</span>
+      <span class="top-details">WEBSITES <i>◆</i> BRANDING<br>DIGITAL SUPPORT<span class="top-arrow" aria-hidden="true"></span></span>
+    </a>
+    <a class="top-card" href="/mx-visibility/">
+      <span class="top-card-icon top-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="top-label"><span class="top-prefix">MX</span>VISIBILITY</span>
+      <span class="top-details">SEO <i>◆</i> CONTENT<br>RANKING <i>◆</i> GROWTH<span class="top-arrow" aria-hidden="true"></span></span>
+    </a>
+    <a class="top-card top-artist" href="/JeremyEmmons/">
+      <span class="top-card-icon top-palette" aria-hidden="true"></span>
+      <span class="top-label"><span class="top-prefix">FEATURED ARTIST</span>JEREMY EMMONS</span>
+      <span class="top-details">ORIGINAL WORKS<br>GALLERY <i>◆</i> INQUIRIES<span class="top-arrow" aria-hidden="true"></span></span>
+    </a>
+  </div>
+</header>
 <div class="page">
 <main id="main">
-<section class="original-page" aria-label="The Urban Matrix Lab homepage">
-  <h1 class="visually-hidden">The Urban Matrix Lab — UMX</h1>
-  <p class="visually-hidden">HUMANITY ◆ UNITY ◆ EVOLUTION</p>
-  <nav aria-label="Main navigation">
-    <a class="at hotspot" style="--x:839;--y:4;--w:63;--h:33" href="/"><span class="visually-hidden">Home</span></a>
-    <a class="at hotspot" style="--x:904;--y:4;--w:98;--h:33" href="/about.html"><span class="visually-hidden">About UMX</span></a>
-    <a class="at hotspot" style="--x:1004;--y:4;--w:78;--h:33" href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry"><span class="visually-hidden">Contact</span></a>
-  </nav>
+<div class="original-remainder">
+<section class="original-page" aria-label="The Urban Matrix Lab company overview">
   <div aria-hidden="true">
-    <span class="at faded-mark" style="--x:39;--y:115;--w:55;--h:283"></span>
-    <span class="at faded-mark" style="--x:1090;--y:115;--w:55;--h:285"></span>
     <span class="at faded-mark shadow" style="--x:35;--y:657;--w:52;--h:470"></span>
     <span class="at faded-mark shadow" style="--x:1097;--y:657;--w:52;--h:470"></span>
   </div>
-  <nav id="businesses" aria-label="UMX businesses and featured artist">
-    <a class="at hotspot" style="--x:174;--y:305;--w:318;--h:190" href="/mx-continuity/"><span class="visually-hidden">MX Continuity — website design, maintenance, automation and digital support</span></a>
-    <a class="at hotspot" style="--x:502;--y:305;--w:319;--h:190" href="/mx-visibility/"><span class="visually-hidden">MX Visibility — SEO, content, ranking and growth</span></a>
-    <a class="at hotspot" style="--x:831;--y:325;--w:201;--h:170" href="/JeremyEmmons/"><span class="visually-hidden">Featured Artist Jeremy Emmons — original works and gallery</span></a>
-  </nav>
-  <span class="at copy artist-title" style="--x:859;--y:378;--w:168;--h:20">JEREMY EMMONS</span>
-  <span class="at copy artist-kicker" style="--x:849;--y:401;--w:169;--h:15">ORIGINAL WORKS ◆ GALLERY</span>
-  <span class="at artist-photo" style="--x:875;--y:419;--w:117;--h:63"><img src="/JeremyEmmons/assets/art-11-framed.jpg" alt="Crimson Bloom, framed original art by Jeremy Emmons"></span>
   <div class="at copy" aria-hidden="true" style="--x:414;--y:554;--w:354;--h:27;text-align:center;font:italic 400 calc(17.4*var(--u))/1.25 Georgia,serif;letter-spacing:calc(4.4*var(--u));white-space:nowrap">KNOWLEDGE ENDURES.</div>
   <div class="visually-hidden">
     <p>PEOPLE ◆ PLACES ◆ PURPOSE — KNOWLEDGE ENDURES.</p>
@@ -188,6 +408,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
     <div class="at copy process-copy" style="--x:807;--y:1090;--w:251;--h:46">Test, refine, and follow<br>through with care.</div>
   </div>
 </section>
+</div>
 <section class="future" aria-label="Future businesses, reserved previews"><h2 class="visually-hidden">Future Businesses</h2><p class="visually-hidden">Seven future business previews are intentionally blurred until announced.</p></section>
 </main>
 <footer class="footer-art" aria-label="The Urban Matrix Lab footer">
@@ -203,14 +424,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 </div>
 
 <div class="mobile-home">
-<nav aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About UMX</a><a href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry">Contact</a></nav>
-<header class="mobile-hero" role="img" aria-label="The Urban Matrix Lab — UMX — HUMANITY ◆ UNITY ◆ EVOLUTION"></header>
 <main id="mobile-main">
-<div role="navigation" class="mobile-panels" id="mobile-businesses" aria-label="UMX businesses and featured artist">
-<a class="mobile-panel continuity" href="/mx-continuity/"><span class="panel-logo" aria-hidden="true"></span><span class="panel-label"><span class="prefix">MX</span>CONTINUITY<small>Websites · Branding<br>Digital Support</small></span><span class="panel-art" aria-hidden="true"></span></a>
-<a class="mobile-panel visibility" href="/mx-visibility/"><span class="panel-logo" aria-hidden="true"></span><span class="panel-label"><span class="prefix">MX</span>VISIBILITY<small>SEO · Content<br>Ranking · Growth</small></span><span class="panel-art" aria-hidden="true"></span></a>
-<a class="mobile-panel artist" href="/JeremyEmmons/"><span class="panel-logo" aria-hidden="true"></span><span class="panel-label"><span class="prefix">FEATURED ARTIST</span>JEREMY<br>EMMONS<small>Original Works<br>Gallery</small></span><span class="panel-art" aria-hidden="true"><img src="/JeremyEmmons/assets/art-11-framed.jpg" alt=""></span></a>
-</div>
 <div class="mobile-band">PEOPLE ◆ PLACES ◆ PURPOSE<br>KNOWLEDGE ENDURES.</div>
 <section class="mobile-section"><h2>UMX — The Urban Matrix Lab LLC</h2><p style="text-align:center;color:#ffdc55;font-style:italic">I answer to what my mind shows me.</p><div class="mobile-actions"><a href="#mobile-businesses">Explore UMX Technology</a><a href="/about.html">Our Story</a></div><p>Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
 <ul><li><strong>Website Creation</strong> — Custom, effective websites that fit your goals.</li><li><strong>Automation</strong> — Save time and keep key work moving in the background.</li><li><strong>Ongoing Maintenance</strong> — Keep your site secure, updated, and reliable.</li><li><strong>Search Visibility</strong> — Improve findability and reach the right audience.</li><li><strong>Clear Communication &amp; Support</strong> — Practical solutions and ongoing support you can count on.</li></ul></section>
@@ -221,4 +435,3 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 <script>if(matchMedia('(max-width:767px)').matches)document.querySelector('.skip').setAttribute('href','#mobile-main');</script>
 </body>
 </html>
-
