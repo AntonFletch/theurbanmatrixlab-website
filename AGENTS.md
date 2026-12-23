@@ -2,12 +2,13 @@
 
 **Status: OWNER APPROVED AND FROZEN — December 22, 2026.**
 
-The sole approved visual master is the exact current homepage implementation from commit `cbb7ccb2c047af367c7559b055db555db84998bb`, preserved at branch `owner-approved-homepage-master-2026-12-22`. The public site is https://theurbanmatrixlab.com/. The current implementation, including its desktop and mobile rendering, is authoritative. No previous concept, mockup, image, alternate layout, or earlier design is an approved reference.
+The sole approved visual master is the exact current homepage implementation from commit `f1b02ea383d47634482b1388c1c5735dc33f5049`, preserved at branch `owner-approved-homepage-marked-2026-12-22`. The public site is https://theurbanmatrixlab.com/. The current implementation, including its desktop and mobile rendering, is authoritative. No previous concept, mockup, image, alternate layout, or earlier design is an approved reference.
 
 ## Binding owner instructions
 
 - Do not change the homepage design, layout, artwork, words, typography, symbols, colors, spacing, or dimensions without Anthony William Fletcher's explicit and specific authorization for that change. General development, maintenance, audit, or a request concerning another page is not permission to redesign the homepage.
 - All three business/artist portals must remain in one horizontal row at mobile and desktop widths, in their approved order and proportions. Do not stack, rearrange, or enlarge the artist portal. Keep the entire approved page and all current link destinations.
+- The approved UMX wordmark has no TM. Preserve the smaller Jeremy Emmons portal, the exact middle section (including the eye, Roman numerals and spacing), and the continuous engraved lower pillars. These marked corrections were expressly approved by Anthony on December 22, 2026.
 - Make authorized changes manually and narrowly in the existing source. Do not use image generation, autonomous design agents, template substitution, or uncontrolled automatic redesign tools to change the design. Do not change unaffected sections.
 - Before an authorized homepage revision, compare the current source and linked assets against the approved baseline below. Test the precise requested change across mobile and desktop; obtain specific owner acceptance before replacing this lock's baseline. Never silently overwrite or move the preserved master branch.
 - Do not modify MX Continuity, MX Visibility, featured artist, login, or other site pages as a side effect of homepage work. Continue their separate authorized maintenance without touching the homepage or its locked assets.
@@ -19,7 +20,7 @@ The following Git blob IDs identify the complete, approved source and each direc
 
 | File | Approved Git blob ID |
 | --- | --- |
-| `index.html` | `5ef5c730840fc98ed0691feb0ed19c5e21e246f0` |
+| `index.html` | `e8999afb1de8a24e5b94e32ceb52a270a3aefe10` |
 | `favicon.svg` | `244a405da3af1e0922d8b28a4eee0515ab5074f3` |
 | `assets/umx-locked-full-art.webp` | `eed20d96556b7b116be52e91ca1a585611072b4b` |
 | `assets/umx-approved-home-art.webp` | `afd97eccdc248882bd92c337de8ad422dfebc837` |
