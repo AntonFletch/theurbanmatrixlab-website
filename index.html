@@ -266,38 +266,17 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 /* Retain the exact original artwork and coordinate system beneath y=516. */
 .original-remainder{position:relative;overflow:hidden;aspect-ratio:1182/640;}
 .original-remainder>.original-page{margin-top:calc(-516*var(--u));}
+/* Mobile only: use the identical desktop hero composition, proportions,
+   original high-resolution crops, wordmark, and SVG icons. Scale the
+   few fixed-pixel desktop type and shadow details with the canvas. */
 @media(max-width:767px){
-  .umx-top{max-width:600px;aspect-ratio:auto;height:clamp(345px,97vw,520px)}
-  .umx-top .top-nav{top:0;left:10%;right:10%;justify-content:center;gap:clamp(13px,4cqw,25px)}
-  .umx-top .top-nav a{font-size:13px;min-height:44px}
-  .umx-top .top-brand{top:14%;left:9%;right:9%}
-  .umx-top .top-company{font-size:clamp(11px,3.2cqw,19px);letter-spacing:.25em;margin-bottom:1.8cqw}
-  .umx-top .top-wordmark{font-size:clamp(76px,21.5cqw,129px);line-height:.82;transform:scaleX(1.14)}
-  .umx-top .top-arc{top:17%;left:12%;width:76%;height:17%;border-bottom:1.5px solid #f5b6ff}
-  .umx-top .top-tagline{top:38%;font-size:clamp(9px,2.75cqw,16px);letter-spacing:.13em;left:7%;right:7%}
-  .umx-top .top-sky{bottom:38%}
-  .umx-top .top-city{top:40%;bottom:auto;height:22%;left:0;right:0;background-size:auto 100%;background-position:center}
-  .umx-top .top-pillar{height:82%;background-size:auto 100%;opacity:.94}
-  .umx-top .top-pillar.left{width:11%;background-position:left center;mask-image:linear-gradient(90deg,#000 68%,transparent)}
-  .umx-top .top-pillar.right{width:10%;background-position:right center;mask-image:linear-gradient(270deg,#000 68%,transparent)}
-  .umx-top .top-floor{height:14%;left:0;right:0;background-size:auto 100%;background-position:center}
-  .umx-top .top-portals{top:58.5%;height:35.2%;left:3%;right:3%;gap:1.25cqw}
-  .umx-top .top-card{padding:8px 3px 10px;min-height:44px;justify-content:flex-start}
-  .umx-top .top-card::before{inset:1.4px}
-  .umx-top .top-card-icon{height:25px;width:40px;margin-bottom:4px}
-  .umx-top .top-bars,.umx-top .top-palette{width:29px}
-  .umx-top .top-label{font-size:clamp(11px,3.4cqw,20px);line-height:1.055;letter-spacing:0}
-  .umx-top .top-artist .top-label{font-size:clamp(10px,3.02cqw,18px)}
-  .umx-top .top-artist .top-prefix{font-size:clamp(7px,2.08cqw,12px);letter-spacing:.012em}
-  .umx-top .top-details{font-size:clamp(9px,2.45cqw,13px);line-height:1.25;margin-top:5px;padding:5px 0 0;letter-spacing:0}
-  .umx-top .top-arrow{display:none}
-  .umx-top .top-card::after{border-bottom:1px solid #e07bff;bottom:4%;height:11%}
-}
-@media(max-width:350px){
-  .umx-top .top-company{letter-spacing:.2em}
-  .umx-top .top-portals{left:2%;right:2%;gap:4px}
-  .umx-top .top-label{font-size:10.5px}
-  .umx-top .top-details{font-size:9px}
+  .umx-top{max-width:600px;aspect-ratio:16/9;height:auto}
+  .umx-top .top-nav a{font-size:max(6px,1.35cqw);min-height:2.86cqw;text-shadow:0 .065cqw .26cqw #000}
+  .umx-top .top-company{text-shadow:0 .065cqw .20cqw #120703}
+  .umx-top .top-tagline{text-shadow:0 .13cqw .26cqw #0c0415,0 0 .39cqw #0b0517}
+  .umx-top .top-label{text-shadow:0 .13cqw .13cqw #000}
+  .umx-top .top-details{border-top-width:max(.5px,.065cqw)}
+  .umx-top .top-arrow{filter:drop-shadow(0 .065cqw .065cqw #92430a)}
 }
 
 /* Owner-marked corrections only: artist portal smaller in its existing slot;
@@ -325,13 +304,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   right:0;background-position:right calc(-915*var(--u));
   mask-image:linear-gradient(180deg,transparent,#000 calc(48*var(--u)),#000 95%,transparent),linear-gradient(270deg,#000 77%,transparent);
 }
-@media(max-width:767px){
-  .umx-top .top-artist{width:90%;height:93%;padding:6px 2px 6px}
-  .umx-top .top-artist .top-card-icon{width:26px;height:22px;margin-bottom:3px}
-  .umx-top .top-artist .top-label{font-size:clamp(9px,2.7cqw,16px);line-height:1.05}
-  .umx-top .top-artist .top-prefix{font-size:clamp(7px,2.06cqw,11px);line-height:1.13}
-  .umx-top .top-artist .top-details{font-size:clamp(8px,2.15cqw,12px);line-height:1.17;margin-top:3px;padding:4px 0 0}
-}
+
 
 /* Mobile-only adaptation of the owner-approved complete lower homepage.
    Original artwork is reused as precisely cropped decorative details;
