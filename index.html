@@ -197,11 +197,6 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   -webkit-text-stroke:.035cqw #f3cd80;
   filter:drop-shadow(0 .19cqw .14cqw #160800);
 }
-.umx-top .top-tm{
-  position:absolute;color:#ebc86c;right:-.38em;top:9%;letter-spacing:0;
-  -webkit-text-fill-color:#ebc86c;-webkit-text-stroke:0;
-  font:600 .91cqw/1 Georgia,serif;
-}
 .umx-top .top-arc{
   position:absolute;z-index:0;pointer-events:none;left:24%;top:8%;
   width:53%;height:17.1%;border-bottom:.14cqw solid #ffd2ff;
@@ -278,7 +273,6 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   .umx-top .top-brand{top:14%;left:9%;right:9%}
   .umx-top .top-company{font-size:clamp(11px,3.2cqw,19px);letter-spacing:.25em;margin-bottom:1.8cqw}
   .umx-top .top-wordmark{font-size:clamp(76px,21.5cqw,129px);line-height:.82;transform:scaleX(1.14)}
-  .umx-top .top-tm{font-size:9px;right:-.45em}
   .umx-top .top-arc{top:17%;left:12%;width:76%;height:17%;border-bottom:1.5px solid #f5b6ff}
   .umx-top .top-tagline{top:38%;font-size:clamp(9px,2.75cqw,16px);letter-spacing:.13em;left:7%;right:7%}
   .umx-top .top-sky{bottom:38%}
@@ -305,6 +299,39 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   .umx-top .top-label{font-size:10.5px}
   .umx-top .top-details{font-size:9px}
 }
+
+/* Owner-marked corrections only: artist portal smaller in its existing slot;
+   approved engraved stone continues across the future-business seam. */
+.umx-top .top-artist{
+  width:82%;height:88%;align-self:end;justify-self:center;
+  padding:.68cqw .55cqw 1.45cqw;
+}
+.umx-top .top-artist .top-card-icon{width:3.9cqw;height:3.05cqw;margin-bottom:.22cqw}
+.umx-top .top-artist .top-label{font-size:1.76cqw;white-space:normal}
+.umx-top .top-artist .top-prefix{font-size:.72em}
+.umx-top .top-artist .top-details{font-size:.98cqw;line-height:1.28;padding-inline:.25cqw}
+.umx-top .top-artist .top-arrow{right:.1cqw}
+.future::before,.future::after{
+  content:"";position:absolute;z-index:2;pointer-events:none;
+  top:calc(-48*var(--u));bottom:0;width:calc(96*var(--u));
+  background-image:var(--art);background-size:calc(1182*var(--u)) calc(1330*var(--u));background-repeat:no-repeat;
+  mask-composite:intersect;
+}
+.future::before{
+  left:0;background-position:left calc(-915*var(--u));
+  mask-image:linear-gradient(180deg,transparent,#000 calc(48*var(--u)),#000 95%,transparent),linear-gradient(90deg,#000 77%,transparent);
+}
+.future::after{
+  right:0;background-position:right calc(-915*var(--u));
+  mask-image:linear-gradient(180deg,transparent,#000 calc(48*var(--u)),#000 95%,transparent),linear-gradient(270deg,#000 77%,transparent);
+}
+@media(max-width:767px){
+  .umx-top .top-artist{width:90%;height:93%;padding:6px 2px 6px}
+  .umx-top .top-artist .top-card-icon{width:26px;height:22px;margin-bottom:3px}
+  .umx-top .top-artist .top-label{font-size:clamp(9px,2.7cqw,16px);line-height:1.05}
+  .umx-top .top-artist .top-prefix{font-size:clamp(7px,2.06cqw,11px);line-height:1.13}
+  .umx-top .top-artist .top-details{font-size:clamp(8px,2.15cqw,12px);line-height:1.17;margin-top:3px;padding:4px 0 0}
+}
 </style>
 </head>
 <body>
@@ -322,7 +349,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   </nav>
   <div class="top-brand">
     <p class="top-company">THE URBAN MATRIX LAB</p>
-    <h1 class="top-wordmark">UMX<span class="top-tm" aria-hidden="true">TM</span></h1>
+    <h1 class="top-wordmark">UMX</h1>
   </div>
   <div class="top-arc" aria-hidden="true"></div>
   <p class="top-tagline">CREATIVE <span>◆</span> DIGITAL <span>◆</span> DEVELOPMENT</p>
@@ -359,10 +386,6 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 <main id="main">
 <div class="original-remainder">
 <section class="original-page" aria-label="The Urban Matrix Lab company overview">
-  <div aria-hidden="true">
-    <span class="at faded-mark shadow" style="--x:35;--y:657;--w:52;--h:470"></span>
-    <span class="at faded-mark shadow" style="--x:1097;--y:657;--w:52;--h:470"></span>
-  </div>
   <div class="at copy" aria-hidden="true" style="--x:414;--y:554;--w:354;--h:27;text-align:center;font:italic 400 calc(17.4*var(--u))/1.25 Georgia,serif;letter-spacing:calc(4.4*var(--u));white-space:nowrap">KNOWLEDGE ENDURES.</div>
   <div class="visually-hidden">
     <p>PEOPLE ◆ PLACES ◆ PURPOSE — KNOWLEDGE ENDURES.</p>
