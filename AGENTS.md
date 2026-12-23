@@ -2,9 +2,11 @@
 
 **Status: OWNER APPROVED AND FROZEN — December 22, 2026.**
 
-The sole approved visual master is the exact current homepage implementation from commit `f1b02ea383d47634482b1388c1c5735dc33f5049`, preserved at branch `owner-approved-homepage-marked-2026-12-22`. The public site is https://theurbanmatrixlab.com/. The current implementation, including its desktop and mobile rendering, is authoritative. No previous concept, mockup, image, alternate layout, or earlier design is an approved reference.
+The sole approved visual master is the exact homepage implementation approved by Anthony William Fletcher on December 22, 2026: desktop remains identical to its locked original, and the mobile version is the final corrected mockup approved with “Beautiful my friend. Thank you. Lock it in.” The exact source is preserved at commit `af99e7cb26a96f9ccb09835e69908537a7b0b6d0` on branch `owner-approved-homepage-mobile-2026-12-22`. The public site is https://theurbanmatrixlab.com/. No previous concept, alternate mockup, image, or layout is authorized for use.
 
 ## Binding owner instructions
+
+- Desktop is frozen and may not be touched. Mobile is now also frozen: the marked hero uses exactly the desktop 16:9 composition with original assets, full engraved pillars, full compass floor, the same live UMX wordmark and gold icons, the same horizontal cards in the same desktop proportions, and the smaller artist portal. The complete mobile lower section and footer are retained. Do not stretch, crop, stack, replace artwork, or independently redesign either layout. Only make specific adjustments expressly authorized by Anthony.
 
 - Do not change the homepage design, layout, artwork, words, typography, symbols, colors, spacing, or dimensions without Anthony William Fletcher's explicit and specific authorization for that change. General development, maintenance, audit, or a request concerning another page is not permission to redesign the homepage.
 - All three business/artist portals must remain in one horizontal row at mobile and desktop widths, in their approved order and proportions. Do not stack, rearrange, or enlarge the artist portal. Keep the entire approved page and all current link destinations.
@@ -20,7 +22,7 @@ The following Git blob IDs identify the complete, approved source and each direc
 
 | File | Approved Git blob ID |
 | --- | --- |
-| `index.html` | `e8999afb1de8a24e5b94e32ceb52a270a3aefe10` |
+| `index.html` | `7b635c752336e91ecb7baa0b40653333919d3f78` |
 | `favicon.svg` | `244a405da3af1e0922d8b28a4eee0515ab5074f3` |
 | `assets/umx-locked-full-art.webp` | `eed20d96556b7b116be52e91ca1a585611072b4b` |
 | `assets/umx-approved-home-art.webp` | `afd97eccdc248882bd92c337de8ad422dfebc837` |
@@ -32,4 +34,4 @@ The following Git blob IDs identify the complete, approved source and each direc
 | `assets/umx-pillar-right.webp` | `ea3f19f201c4466f8920f92f7484985fdf975d1d` |
 | `assets/umx-firmament-intro.webp` | `7de958060f1732f26b82a308f093a79193c3d2e5` |
 
-This lock records owner approval and the exact recoverable source; it does not change the homepage or any production setting. Do not use obsolete designs during future work.
+This lock records owner approval and the exact recoverable source; it does not itself authorize any further design changes. Do not use obsolete designs during future work.
