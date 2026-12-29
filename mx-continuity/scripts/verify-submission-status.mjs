@@ -17,4 +17,13 @@ assert.equal(support.reference.textContent,"Tracking reference: TKT-ABC1234567")
 assert.equal(support.return.href,"app/");
 const inquiry=run({kind:"inquiry",ref:"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",at:now});
 assert.equal(inquiry.heading.textContent,"Project inquiry successfully sent");
+for(const [kind,ref] of [["support","TKT-ABC1234567"],["inquiry","bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"]]){
+  const test=run({kind,ref,at:now,qa:true});
+  assert.match(test.heading.textContent,/^Test /);
+  assert.match(test.detail.textContent,/Sandbox test only/);
+  assert.ok(test.reference.textContent.includes(ref));
+  for(const bad of [{ref:[ref]},{qa:"true"},{at:now+60000}]){
+    assert.equal(run({kind,ref,at:now,...bad}).heading.textContent,"No confirmed submission");
+  }
+}
 console.log("Full-page confirmation: PASS");

@@ -4,13 +4,6 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-# The independent Jeremy Emmons gallery is public; all other private UMX pages stay blocked.
-/jeremy-emmons/*
-  ! X-Robots-Tag
-  X-Robots-Tag: index, follow, max-image-preview:large
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-
 # Apply on the canonical root deployment; do not change approved markup.
 /login.html
   X-Frame-Options: DENY

@@ -1,4 +1,7 @@
 import fs from "node:fs";
+const manifest=fs.readFileSync(new URL("../../.github/scripts/build-public-site.mjs",import.meta.url),"utf8");
+const mark="assets/mx-add-ons-approved-mark.svg";
+if(!manifest.includes('"mx-continuity/'+mark+'"')||!fs.existsSync(new URL("../"+mark,import.meta.url)))throw Error("Missing add-ons mark in public build");
 const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
 function verify(page,js,home,css){
  const check=(ok,msg)=>{if(!ok)throw new Error(msg)};
