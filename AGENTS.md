@@ -1,19 +1,23 @@
 # UMX — owner-approved homepage design lock
 
-**Status: OWNER APPROVED AND FROZEN — December 22, 2026.**
+**December 28, 2026 owner amendment**
+
+Only MX Continuity and MX Visibility remain in the homepage row and business navigation. Preserve all unrelated features. The December 22 references below remain historical recovery copies. This amendment supersedes their portal count and related links.
+
+**Original status: OWNER APPROVED AND FROZEN — December 22, 2026.**
 
 The sole approved visual master is the exact homepage implementation approved by Anthony William Fletcher on December 22, 2026: desktop remains identical to its locked original, and the mobile version is the final corrected mockup approved with “Beautiful my friend. Thank you. Lock it in.” The exact source is preserved at commit `af99e7cb26a96f9ccb09835e69908537a7b0b6d0` on branch `owner-approved-homepage-mobile-2026-12-22`. The public site is https://theurbanmatrixlab.com/. No previous concept, alternate mockup, image, or layout is authorized for use.
 
 ## Binding owner instructions
 
-- Desktop is frozen and may not be touched. Mobile is now also frozen: the marked hero uses exactly the desktop 16:9 composition with original assets, full engraved pillars, full compass floor, the same live UMX wordmark and gold icons, the same horizontal cards in the same desktop proportions, and the smaller artist portal. The complete mobile lower section and footer are retained. Do not stretch, crop, stack, replace artwork, or independently redesign either layout. Only make specific adjustments expressly authorized by Anthony.
+- Desktop is frozen and may not be touched. Mobile is now also frozen: the marked hero uses exactly the desktop 16:9 composition with original assets, full engraved pillars, full compass floor, the same live UMX wordmark and gold icons, the same horizontal cards in the same desktop proportions. The complete mobile lower section and footer are retained. Do not stretch, crop, stack, replace artwork, or independently redesign either layout. Only make specific adjustments expressly authorized by Anthony.
 
 - Do not change the homepage design, layout, artwork, words, typography, symbols, colors, spacing, or dimensions without Anthony William Fletcher's explicit and specific authorization for that change. General development, maintenance, audit, or a request concerning another page is not permission to redesign the homepage.
-- All three business/artist portals must remain in one horizontal row at mobile and desktop widths, in their approved order and proportions. Do not stack, rearrange, or enlarge the artist portal. Keep the entire approved page and all current link destinations.
-- The approved UMX wordmark has no TM. Preserve the smaller Jeremy Emmons portal, the exact middle section (including the eye, Roman numerals and spacing), and the continuous engraved lower pillars. These marked corrections were expressly approved by Anthony on December 22, 2026.
+- Keep both business portals together in one horizontal row, in order and at the approved size.
+- The approved UMX wordmark has no TM. Preserve the exact middle section (including the eye, Roman numerals and spacing), and the continuous engraved lower pillars. These marked corrections were expressly approved by Anthony on December 22, 2026.
 - Make authorized changes manually and narrowly in the existing source. Do not use image generation, autonomous design agents, template substitution, or uncontrolled automatic redesign tools to change the design. Do not change unaffected sections.
 - Before an authorized homepage revision, compare the current source and linked assets against the approved baseline below. Test the precise requested change across mobile and desktop; obtain specific owner acceptance before replacing this lock's baseline. Never silently overwrite or move the preserved master branch.
-- Do not modify MX Continuity, MX Visibility, featured artist, login, or other site pages as a side effect of homepage work. Continue their separate authorized maintenance without touching the homepage or its locked assets.
+- Do not modify MX Continuity, MX Visibility, login, or other site pages as a side effect of homepage work. Continue their separate authorized maintenance without touching the homepage or its locked assets.
 - Preserve the clean company domain and all existing routes. No AI branding, third-party preview links, or unsolicited URL tracking parameters in the public experience.
 
 ## Exact approved source and dependencies

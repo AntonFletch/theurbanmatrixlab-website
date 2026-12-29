@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09060d">
-<meta name="description" content="The Urban Matrix Lab LLC. Explore MX Continuity, MX Visibility, and featured artist Jeremy Emmons.">
+<meta name="description" content="The Urban Matrix Lab LLC. Explore MX Continuity and MX Visibility.">
 <link rel="canonical" href="https://theurbanmatrixlab.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" as="image" href="/assets/umx-locked-full-art.webp">
@@ -13,7 +13,7 @@
 <style>
 /* Exact existing artwork: Faded Pillars and Hidden Eye.png, 1182x1330.
    Preserve all artwork and positions. Only the explicitly marked fades and CTA
-   positions, accurate text and actual framed artist work are overlaid. */
+   positions and accurate text are overlaid. */
 :root{color-scheme:dark;--gold:#ffdc55;--art:url('/assets/umx-locked-full-art.webp');--future-art:url('/assets/umx-approved-home-art.webp')}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -33,10 +33,6 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
    proportions, colors, bands, and section boundaries in their original locations. */
 .copy{z-index:2;isolation:isolate;background:none;font-size:calc(15.1*var(--u));line-height:1.12;letter-spacing:0;color:#fffaf3;overflow:visible}.copy::before{content:"";position:absolute;inset:calc(-5*var(--u));z-index:-1;background:linear-gradient(90deg,#0c080e,#0b070e);mask-image:linear-gradient(90deg,transparent,#000 calc(5*var(--u)),#000 calc(100% - 5*var(--u)),transparent),linear-gradient(180deg,transparent,#000 calc(5*var(--u)),#000 calc(100% - 5*var(--u)),transparent);mask-composite:intersect;pointer-events:none}
 .copy strong{color:var(--gold);font-weight:bold}
-.copy.artist-title{font-family:Georgia,'Times New Roman',serif;text-align:center;font-size:calc(17.5*var(--u));line-height:1.06;background:none;}
-.copy.artist-kicker{text-align:center;font-size:calc(10.2*var(--u));line-height:1.1;background:none;}
-.artist-photo{z-index:2;display:grid;place-items:center;background:radial-gradient(ellipse at center,#4b1019,#170808 75%);overflow:hidden;border:calc(1*var(--u)) solid #c89235;border-radius:calc(2*var(--u))}
-.artist-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 calc(4*var(--u)) #ef861b)}
 .old-ctas{z-index:1;background:linear-gradient(180deg,#0e080f,#150c1b 42%,#190e24 88%,#100810);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
 .cta{z-index:3;display:grid;place-items:center;text-align:center;border:calc(1.5*var(--u)) solid #f5ca46;border-radius:calc(9*var(--u));background:linear-gradient(#ffe15e,#ffaa0b);color:#140b04;font:700 calc(15.5*var(--u))/1.15 Arial,sans-serif;padding:0 calc(6*var(--u));box-shadow:0 0 calc(5*var(--u)) #ffcd353e}
 .cta.secondary{background:#0b080e;color:#fff9ef}
@@ -45,7 +41,8 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .process-name{text-align:left;font:700 calc(22*var(--u))/1 Georgia,'Times New Roman',serif;color:#ffe030;background:none}
 .future{aspect-ratio:1024/167;background:var(--future-art) center 87.22%/100% auto no-repeat;position:relative}
 .footer-art{position:relative;aspect-ratio:1182/174;background:var(--art) bottom center/100% auto no-repeat}
-.footer-art .at{z-index:3}
+.footer-links{position:absolute;inset:47% 2% 19% 71%;display:flex;align-content:center;justify-content:center;flex-wrap:wrap;column-gap:1.5cqw;background:#030104;color:white;font:400 1.25cqw/1.7 Arial,sans-serif}
+.footer-links a:hover{text-decoration:underline}
 .owner-link{position:absolute;right:8.2%;bottom:7%;font-size:calc(10.5*var(--u));color:#fff5df;z-index:3}
 .owner-link:hover{text-decoration:underline}
 .firmament-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#08060d;opacity:1;animation:firmament-to-home 1.2s ease 1.6s forwards;pointer-events:none}
@@ -98,9 +95,9 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .mobile-footer nav{gap:0;padding:0}
 .mobile-footer nav a{font-size:12px;padding:8px}
 
-/* Mobile-only: the three original business links always share one row.
+/* Mobile-only: both business links always share one row.
    Real, approved artwork cropped at its native aspect ratio; live readable text. */
-.mobile-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.70fr);align-items:end;gap:clamp(4px,1.4vw,9px);padding:8px clamp(6px,2vw,12px) 12px;background:radial-gradient(ellipse at top,#29112e,#09060d 90%)}
+.mobile-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:clamp(4px,1.4vw,9px);padding:8px clamp(6px,2vw,12px) 12px;background:radial-gradient(ellipse at top,#29112e,#09060d 90%)}
 .mobile-panel{position:relative;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:clamp(5px,1.4vw,9px) 3px 4px;border:1px solid #d3a64e;border-radius:clamp(6px,1.8vw,13px);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#35200f 0,#100c14 35%,#0b080e 82%);box-shadow:inset 0 0 0 1px #ad74312e,0 3px 10px #0009;text-align:center}
 .mobile-panel.continuity,.mobile-panel.visibility{min-height:clamp(115px,36vw,196px)}
 .mobile-panel:focus-visible{outline-offset:1px}
@@ -108,19 +105,12 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .mobile-panel .panel-logo{width:clamp(28px,10vw,54px)}
 .mobile-panel.continuity .panel-logo{aspect-ratio:84/32;background-size:1407.14286% auto;background-position:25.95628% 23.88290%}
 .mobile-panel.visibility .panel-logo{aspect-ratio:81/34;background-size:1459.25926% auto;background-position:56.58492% 23.84259%}
-.mobile-panel.artist .panel-logo{aspect-ratio:57/29;background-size:2073.68421% auto;background-position:80.88889% 25.36510%;width:clamp(22px,7vw,40px)}
 .mobile-panel .panel-label{display:block;min-width:0;width:100%;color:#fff5db;font:600 clamp(10px,3.1vw,18px)/1.13 Georgia,serif;letter-spacing:.015em;padding:0}
 .mobile-panel .panel-label .prefix{display:block;font-size:.8em;letter-spacing:.12em}
 .mobile-panel .panel-label small{display:block;color:#f0d7a0;font:500 clamp(8px,2.35vw,13px)/1.2 Arial,sans-serif;letter-spacing:0;margin:5px 0 2px}
 .mobile-panel .panel-art{width:100%;border-radius:3px;overflow:hidden}
 .mobile-panel.continuity .panel-art{aspect-ratio:270/72;background-size:437.77778% auto;background-position:21.60088% 32.59141%}
 .mobile-panel.visibility .panel-art{aspect-ratio:282/72;background-size:419.14894% auto;background-position:57.66667% 32.59141%}
-.mobile-panel.artist{justify-self:stretch;background:radial-gradient(ellipse at 50% 0%,#49200e,#0c080e 67%);padding-inline:3px}
-.mobile-panel.artist .panel-label{font-size:clamp(9px,2.75vw,16px);line-height:1.1}
-.mobile-panel.artist .panel-label .prefix{font:600 clamp(7px,2.1vw,11px)/1.15 Arial,sans-serif;letter-spacing:0;color:#f2cb72;margin-bottom:3px}
-.mobile-panel.artist .panel-label small{font-size:clamp(7px,2vw,11px)}
-.mobile-panel.artist .panel-art{display:flex;justify-content:center;align-items:center;aspect-ratio:2.4/1;position:relative;background:radial-gradient(ellipse,#5d2715,#12080d 75%);padding:1px}
-.mobile-panel.artist .panel-art img{display:block;position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain}
 }
 
 /* UMX homepage hero only. Individually cropped scenery; editable live type,
@@ -215,7 +205,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .umx-top .top-tagline span,.umx-top .top-details i{font-style:normal;color:#e5bd53}
 .umx-top .top-portals{
   position:absolute;left:13.8%;right:12.8%;top:54.7%;height:27.6%;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25cqw;
+  display:grid;grid-template-columns:repeat(2,calc((100% - 2.5cqw)/3));justify-content:center;gap:1.25cqw;
 }
 .umx-top .top-card{
   position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;align-items:center;
@@ -244,15 +234,12 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   filter:drop-shadow(0 .13cqw .09cqw #000);
 }
 .umx-top .top-bars{width:4.4cqw}
-.umx-top .top-palette{width:4.35cqw}
 .umx-top .top-label{
   display:block;white-space:nowrap;text-transform:uppercase;
   font:400 2.16cqw/1.01 'Times New Roman',Georgia,serif;letter-spacing:.007em;
   text-shadow:0 2px 2px #000;
 }
 .umx-top .top-label .top-prefix{display:block;font-size:.84em;line-height:1.17;letter-spacing:.025em}
-.umx-top .top-artist .top-label{font-size:2.03cqw}
-.umx-top .top-artist .top-prefix{font-size:.70em;letter-spacing:.045em;line-height:1.42}
 .umx-top .top-details{
   display:block;width:100%;position:relative;margin:.45cqw 0 0;padding:.52cqw .9cqw 0;
   border-top:1px solid #96794760;font:400 1.09cqw/1.36 Arial,Helvetica,sans-serif;
@@ -279,17 +266,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   .umx-top .top-arrow{filter:drop-shadow(0 .065cqw .065cqw #92430a)}
 }
 
-/* Owner-marked corrections only: artist portal smaller in its existing slot;
-   approved engraved stone continues across the future-business seam. */
-.umx-top .top-artist{
-  width:82%;height:88%;align-self:end;justify-self:center;
-  padding:.68cqw .55cqw 1.45cqw;
-}
-.umx-top .top-artist .top-card-icon{width:3.9cqw;height:3.05cqw;margin-bottom:.22cqw}
-.umx-top .top-artist .top-label{font-size:1.76cqw;white-space:normal}
-.umx-top .top-artist .top-prefix{font-size:.72em}
-.umx-top .top-artist .top-details{font-size:.98cqw;line-height:1.28;padding-inline:.25cqw}
-.umx-top .top-artist .top-arrow{right:.1cqw}
+/* Engraved stone continues across the future-business seam. */
 .future::before,.future::after{
   content:"";position:absolute;z-index:2;pointer-events:none;
   top:calc(-48*var(--u));bottom:0;width:calc(96*var(--u));
@@ -386,7 +363,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
   </div>
   <div class="top-arc" aria-hidden="true"></div>
   <p class="top-tagline">CREATIVE <span>◆</span> DIGITAL <span>◆</span> DEVELOPMENT</p>
-  <div class="top-portals" id="mobile-businesses" role="navigation" aria-label="UMX businesses and featured artist">
+  <div class="top-portals" id="mobile-businesses" role="navigation" aria-label="UMX businesses">
     <a class="top-card" id="businesses" href="/mx-continuity/">
       <svg class="top-card-icon top-infinity" aria-hidden="true" viewBox="0 0 108 60" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="icon-infinity-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff2ae"/><stop offset=".27" stop-color="#eab343"/><stop offset=".57" stop-color="#a75c12"/><stop offset=".78" stop-color="#ffda6d"/><stop offset="1" stop-color="#ca7a17"/></linearGradient></defs>
@@ -404,14 +381,6 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
       </svg>
       <span class="top-label"><span class="top-prefix">MX</span>VISIBILITY</span>
       <span class="top-details">SEO <i>◆</i> CONTENT<br>RANKING <i>◆</i> GROWTH<span class="top-arrow" aria-hidden="true"></span></span>
-    </a>
-    <a class="top-card top-artist" href="/JeremyEmmons/">
-      <svg class="top-card-icon top-palette" aria-hidden="true" viewBox="0 0 76 66" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="icon-palette-gold" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#fff3b4"/><stop offset=".30" stop-color="#f3be4f"/><stop offset=".68" stop-color="#d18b1f"/><stop offset="1" stop-color="#eeb44c"/></linearGradient></defs>
-        <path d="M66 12C58 3 46 1 33 4C13 9 4 23 5 39C6 54 17 63 30 63C42 63 48 55 45 47C43 42 47 37 54 36C69 34 76 22 66 12ZM21 16a5.3 5.3 0 1 0 0 10.6a5.3 5.3 0 1 0 0-10.6ZM38 10a5.1 5.1 0 1 0 0 10.2a5.1 5.1 0 1 0 0-10.2ZM56 15a5.2 5.2 0 1 0 0 10.4a5.2 5.2 0 1 0 0-10.4ZM15 32a5 5 0 1 0 0 10a5 5 0 1 0 0-10ZM27 47a5.2 5.2 0 1 0 0 10.4a5.2 5.2 0 1 0 0-10.4Z" fill-rule="evenodd" fill="url(#icon-palette-gold)" stroke="#f7cc74" stroke-width=".8"/>
-      </svg>
-      <span class="top-label"><span class="top-prefix">FEATURED ARTIST</span>JEREMY EMMONS</span>
-      <span class="top-details">ORIGINAL WORKS<br>GALLERY <i>◆</i> INQUIRIES<span class="top-arrow" aria-hidden="true"></span></span>
     </a>
   </div>
 </header>
@@ -462,10 +431,11 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 <footer class="footer-art" aria-label="The Urban Matrix Lab footer">
   <div class="visually-hidden">PEOPLE · PLACES · PURPOSE — TRUTH LIVES ON. © 2026 The Urban Matrix Lab LLC · Missoula, Montana</div>
   <nav aria-label="Footer navigation">
-    <a class="at hotspot" style="--x:848;--y:91;--w:150;--h:21" href="/about.html"><span class="visually-hidden">About the Founder</span></a>
-    <a class="at hotspot" style="--x:1028;--y:91;--w:95;--h:21" href="/mx-continuity/"><span class="visually-hidden">MX Continuity</span></a>
-    <a class="at hotspot" style="--x:876;--y:116;--w:114;--h:21" href="/mx-visibility/"><span class="visually-hidden">MX Visibility</span></a>
-    <a class="at hotspot" style="--x:1015;--y:116;--w:105;--h:21" href="/JeremyEmmons/"><span class="visually-hidden">Jeremy Emmons</span></a>
+    <div class="footer-links">
+      <a href="/about.html">About the Founder</a>
+      <a href="/mx-continuity/">MX Continuity</a>
+      <a href="/mx-visibility/">MX Visibility</a>
+    </div>
     <a class="owner-link" href="/login.html?reauth=1&amp;next=%2Fmaster.html">Owner Login</a>
   </nav>
 </footer>
@@ -516,7 +486,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
     <div class="mobile-footer-purpose">PEOPLE · PLACES · PURPOSE<i>TRUTH LIVES ON.</i></div>
   </div>
   <p>© 2026 The Urban Matrix Lab LLC · Missoula, Montana</p>
-  <nav aria-label="Footer navigation"><a href="/about.html">About the Founder</a><a href="/mx-continuity/">MX Continuity</a><a href="/mx-visibility/">MX Visibility</a><a href="/JeremyEmmons/">Jeremy Emmons</a><a href="/login.html?reauth=1&amp;next=%2Fmaster.html">Owner Login</a></nav>
+  <nav aria-label="Footer navigation"><a href="/about.html">About the Founder</a><a href="/mx-continuity/">MX Continuity</a><a href="/mx-visibility/">MX Visibility</a><a href="/login.html?reauth=1&amp;next=%2Fmaster.html">Owner Login</a></nav>
 </footer>
 </div>
 <script>if(matchMedia('(max-width:767px)').matches)document.querySelector('.skip').setAttribute('href','#mobile-main');</script>
