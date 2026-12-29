@@ -1,12 +1,10 @@
 # UMX — owner-approved homepage design lock
 
-**December 28, 2026 owner amendment**
+**Approved and locked by Anthony William Fletcher on December 28, 2026**
 
-Only MX Continuity and MX Visibility remain in the homepage row and business navigation. Preserve all unrelated features. The December 22 references below remain historical recovery copies. This amendment supersedes their portal count and related links.
+The sole desktop and mobile baseline for https://theurbanmatrixlab.com/ is commit `7113cfcb43925cbbf4bf01e182eeadfcfa85a301`, preserved on `owner-approved-homepage-2026-12-28`. Owner approval was “Approved lock it in”.
 
-**Original status: OWNER APPROVED AND FROZEN — December 22, 2026.**
-
-The sole approved visual master is the exact homepage implementation approved by Anthony William Fletcher on December 22, 2026: desktop remains identical to its locked original, and the mobile version is the final corrected mockup approved with “Beautiful my friend. Thank you. Lock it in.” The exact source is preserved at commit `af99e7cb26a96f9ccb09835e69908537a7b0b6d0` on branch `owner-approved-homepage-mobile-2026-12-22`. The public site is https://theurbanmatrixlab.com/. No previous concept, alternate mockup, image, or layout is authorized for use.
+Keep exactly two centered cards in one row, MX Continuity on the left and MX Visibility on the right. Keep the retired gallery, third card, redirects and related links removed. Preserve the approved footer and all other design details. December 22 copies are historical recovery references only.
 
 ## Binding owner instructions
 
@@ -26,7 +24,7 @@ The following Git blob IDs identify the complete, approved source and each direc
 
 | File | Approved Git blob ID |
 | --- | --- |
-| `index.html` | `7b635c752336e91ecb7baa0b40653333919d3f78` |
+| `index.html` | `5ac8e8a1664e0f22278eb96ab1def1e188ff26b3` |
 | `favicon.svg` | `244a405da3af1e0922d8b28a4eee0515ab5074f3` |
 | `assets/umx-locked-full-art.webp` | `eed20d96556b7b116be52e91ca1a585611072b4b` |
 | `assets/umx-approved-home-art.webp` | `afd97eccdc248882bd92c337de8ad422dfebc837` |
