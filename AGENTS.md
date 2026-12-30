@@ -2,7 +2,7 @@
 
 **Homepage top section approved by Anthony William Fletcher on December 30, 2026**
 
-The approved desktop and mobile top section is Inside the Violet Planetarium Dome, including the People / Places / Purpose divider. Keep the December 28 lower section and footer. The earlier recovery baseline is commit `7113cfcb43925cbbf4bf01e182eeadfcfa85a301` on `owner-approved-homepage-2026-12-28`.
+The approved desktop and mobile top section is UMX Founder Overlook (founder in cap with shoulder bag overlooking the real Missoula photograph under the violet dome), including the People / Places / Purpose divider. Keep the December 28 lower section and footer. The earlier recovery baseline is commit `7113cfcb43925cbbf4bf01e182eeadfcfa85a301` on `owner-approved-homepage-2026-12-28`.
 
 Keep exactly two centered cards in one row, MX Continuity on the left and MX Visibility on the right. Keep the retired gallery, third card, redirects and related links removed. Preserve the approved footer and all other design details. December 22 copies are historical recovery references only.
 
@@ -24,11 +24,11 @@ The following Git blob IDs identify the complete, approved source and each direc
 
 | File | Approved Git blob ID |
 | --- | --- |
-| `index.html` | `3db1084621e73a246e3ec2bf7d6b9a97eaff46b7` |
+| `index.html` | `92fe931859062f9870a112e18b23b16cc207d071` |
 | `favicon.svg` | `244a405da3af1e0922d8b28a4eee0515ab5074f3` |
 | `assets/umx-locked-full-art.webp` | `eed20d96556b7b116be52e91ca1a585611072b4b` |
 | `assets/umx-approved-home-art.webp` | `afd97eccdc248882bd92c337de8ad422dfebc837` |
-| `assets/umx-dome.webp` | `63f3f23bdcb327e566448404db9460bf7cc16422` |
+| `assets/umx-founder-overlook.webp` | `f6c90e6a5aad6503a7b0fd19e9ca759479147827` |
 | `assets/umx-firmament-intro.webp` | `7de958060f1732f26b82a308f093a79193c3d2e5` |
 
 This lock records owner approval and the exact recoverable source; it does not itself authorize any further design changes. Do not use obsolete designs during future work.
