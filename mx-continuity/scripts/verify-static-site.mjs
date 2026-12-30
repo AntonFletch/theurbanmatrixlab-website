@@ -97,7 +97,8 @@ for(const file of ["project-order.html","monthly-care-authorization.html"]){
 const legalPages=["terms.html","ownership.html","refunds.html","cancellation.html","privacy.html"];
 for(const file of legalPages){
  const html=read(file);
- check(html.includes("December 7, 2026"),"policy lacks synchronized effective/update date: "+file);
+ const expectedDate=file==="privacy.html"?"Last updated December 30, 2026":"Effective December 7, 2026";
+ check(html.includes(expectedDate),"policy lacks expected effective/update date: "+file);
  check(!/Version 1\.0|Version 2\.0|Before publishing this notice|temporary business contact|draft for review|must be verified before this agreement/i.test(html),
    "policy has draft instructions or temporary information: "+file);
 }
