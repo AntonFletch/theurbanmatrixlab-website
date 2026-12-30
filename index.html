@@ -7,7 +7,7 @@
 <meta name="description" content="The Urban Matrix Lab LLC. Explore MX Continuity and MX Visibility.">
 <link rel="canonical" href="https://theurbanmatrixlab.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preload" as="image" href="/assets/umx-locked-full-art.webp">
+<link rel="preload" as="image" href="/assets/umx-dome.webp">
 <title>UMX Technology | The Urban Matrix Lab</title>
 <script>(()=>{if(location.search)history.replaceState(history.state,"",location.pathname+location.hash);})();</script>
 <style>
@@ -113,158 +113,25 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 .mobile-panel.visibility .panel-art{aspect-ratio:282/72;background-size:419.14894% auto;background-position:57.66667% 32.59141%}
 }
 
-/* UMX homepage hero only. Individually cropped scenery; editable live type,
-   original links, and hand-drawn metallic icon paths. No flattened UI. */
-.umx-top{
-  position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:1600px;
-  margin:0 auto;aspect-ratio:16/9;container-type:inline-size;
-  background:linear-gradient(180deg,#0b0812 0%,#150c26 20%,#4b2255 29%,#b34d48 35%,#1c1020 48%,#100b0a 71%,#110b07 87%,#080507 100%);
-  color:#fff9eb;font-family:Arial,Helvetica,sans-serif;
-}
-.umx-top .top-sky{
-  position:absolute;inset:0 0 46%;z-index:-3;
-  background:radial-gradient(ellipse at 50% 60%,#db715751 0,transparent 38%),
-  radial-gradient(ellipse at 50% 43%,#651b7d60 0,transparent 54%),
-  linear-gradient(180deg,#080710 3%,#101020 28%,#291139 45%,#713160 61%,#de7548 69%,#281527 77%,#0a0810 93%);
-}
-.umx-top .top-sky::before,.umx-top .top-sky::after{
-  content:"";position:absolute;top:10%;height:48%;background-repeat:no-repeat;
-  background-size:100% 100%;pointer-events:none;
-}
-.umx-top .top-sky::before{
-  left:11%;width:35%;background-image:url('/assets/umx-sky-left.webp');
-  mask-image:linear-gradient(90deg,#000 10%,#000 50%,transparent),linear-gradient(180deg,transparent,#000 13%,#000 82%,transparent);
-  mask-composite:intersect;
-}
-.umx-top .top-sky::after{
-  right:8%;width:32%;background-image:url('/assets/umx-sky-right.webp');
-  mask-image:linear-gradient(270deg,#000 10%,#000 50%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent);
-  mask-composite:intersect;
-}
-.umx-top .top-city{
-  position:absolute;z-index:-2;left:9.375%;right:8.46%;top:29.85%;height:25.5%;
-  background:url('/assets/umx-city-panorama.webp') center/100% 100% no-repeat;
-  mask-image:linear-gradient(180deg,transparent 0%,#000 4%,#000 94%,transparent 100%);
-}
-.umx-top .top-floor{
-  position:absolute;z-index:-2;left:0;right:0;bottom:0;height:15.7%;
-  background:url('/assets/umx-compass-floor.webp') center/100% 100% no-repeat;
-  mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 100%);
-}
-.umx-top .top-pillar{
-  position:absolute;z-index:-1;top:0;height:97%;pointer-events:none;
-  background-repeat:no-repeat;background-size:100% 100%;
-}
-.umx-top .top-pillar.left{
-  left:0;width:11.85%;background-image:url('/assets/umx-pillar-left.webp');
-  mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%);
-}
-.umx-top .top-pillar.right{
-  right:0;width:9.9%;background-image:url('/assets/umx-pillar-right.webp');
-  mask-image:linear-gradient(270deg,#000 0%,#000 90%,transparent 100%);
-}
-.umx-top .top-nav{
-  position:absolute;right:10.1%;top:1.15%;z-index:5;display:flex;
-  gap:2.25cqw;align-items:center;white-space:nowrap;
-}
-.umx-top .top-nav a{
-  display:flex;align-items:center;min-height:44px;color:#fffdf6;
-  font-size:clamp(12px,1.2cqw,20px);text-shadow:0 1px 4px #000;
-}
-.umx-top .top-nav a:hover{color:#ffd482}
-.umx-top .top-brand{position:absolute;top:3.65%;left:15%;right:15%;text-align:center;z-index:2;}
-.umx-top .top-company{
-  margin:0 0 .38cqw;letter-spacing:.43em;
-  font:400 1.72cqw/1.15 'Times New Roman',Georgia,serif;letter-spacing:.43em;
-  color:#eccb6c;text-shadow:0 1px 3px #120703;
-}
-.umx-top .top-wordmark{
-  display:inline-block;position:relative;margin:0;color:#f2c25c;
-  font:400 12.15cqw/.88 'Times New Roman',Georgia,serif;
-  letter-spacing:-.075em;padding:0 .08em .06em 0;transform:scaleX(1.185);
-  background:linear-gradient(166deg,#fffce5 0%,#ffefb6 11%,#b57323 17%,#ffe4a2 24%,#fffbd5 34%,#cc8b33 41%,#81440a 54%,#f6c453 72%,#fff3ba 88%,#ad6115 95%,#f8ce6c 100%);
-  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  -webkit-text-stroke:.035cqw #f3cd80;
-  filter:drop-shadow(0 .19cqw .14cqw #160800);
-}
-.umx-top .top-arc{
-  position:absolute;z-index:0;pointer-events:none;left:24%;top:8%;
-  width:53%;height:17.1%;border-bottom:.14cqw solid #ffd2ff;
-  border-radius:0 0 65% 34%;transform:rotate(-4.4deg);
-  filter:drop-shadow(0 0 .16cqw #ff4cff) drop-shadow(0 0 .54cqw #cf00ff) drop-shadow(0 0 .30cqw #cf00ff);
-}
-.umx-top .top-arc::after{
-  content:"";position:absolute;bottom:-.25cqw;left:49%;width:.44cqw;height:.44cqw;
-  background:white;border-radius:50%;box-shadow:0 0 .6cqw .19cqw #fbd0ff;
-}
-.umx-top .top-tagline{
-  position:absolute;top:27.9%;left:10%;right:10%;margin:0;text-align:center;
-  color:#fffaf0;font:400 1.52cqw/1.3 'Times New Roman',Georgia,serif;
-  letter-spacing:.24em;text-shadow:0 2px 4px #0c0415,0 0 6px #0b0517;
-}
-.umx-top .top-tagline span,.umx-top .top-details i{font-style:normal;color:#e5bd53}
-.umx-top .top-portals{
-  position:absolute;left:13.8%;right:12.8%;top:54.7%;height:27.6%;
-  display:grid;grid-template-columns:repeat(2,calc((100% - 2.5cqw)/3));justify-content:center;gap:1.25cqw;
-}
-.umx-top .top-card{
-  position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;align-items:center;
-  text-align:center;justify-content:flex-start;color:#fff9ee;padding:.9cqw 1cqw 2cqw;
-  background:radial-gradient(ellipse at 48% 0%,#fff9d5 0,#ffcf6f 3%,transparent 19%),radial-gradient(ellipse at 48% 100%,#fff6ce 0,#ffb33a 3%,transparent 17%),linear-gradient(125deg,#6f3a0c,#e4a84c 7%,#fff1aa 15%,#b67526 27%,#d9af58 45%,#fff2c5 52%,#a25812 68%,#e9b84f 87%,#7a3d0d 98%);
-  clip-path:polygon(5% 0,95% 0,100% 8%,100% 92%,95% 100%,5% 100%,0 92%,0 8%);
-}
-.umx-top .top-card::before{
-  content:"";position:absolute;z-index:-2;inset:.25cqw;
-  background:radial-gradient(ellipse at 48% -3%,#fff0a699 0%,#be6a2544 8%,transparent 30%),radial-gradient(ellipse at 48% 105%,#ffb33a91 0%,#d475161e 7%,transparent 28%),
-  radial-gradient(ellipse at 52% 102%,#b31edc75,transparent 25%),
-  radial-gradient(ellipse at 50% 47%,#151216,transparent 82%),#08080a;
-  clip-path:polygon(4.7% 0,95.3% 0,100% 8%,100% 92%,95.3% 100%,4.7% 100%,0 92%,0 8%);
-  box-shadow:inset 0 0 0 .1cqw #fff0aa9c,inset 0 0 .35cqw #bc7a24;
-}
-.umx-top .top-card::after{
-  content:"";position:absolute;z-index:-1;left:7%;right:6%;bottom:5.5%;height:14%;
-  border-bottom:.15cqw solid #ffa9ff;border-radius:0 0 68% 41%;
-  transform:rotate(-4deg);filter:drop-shadow(0 0 .20cqw #f64fff) drop-shadow(0 0 .45cqw #ee0dff);
-}
-.umx-top .top-card:hover,.umx-top .top-card:focus-visible{
-  background:linear-gradient(125deg,#f2a839,#fff1b2,#c16c12,#fff4c7);filter:brightness(1.14);
-}
-.umx-top .top-card-icon{
-  display:block;flex:none;width:6.5cqw;height:3.5cqw;margin:0 auto .26cqw;
-  filter:drop-shadow(0 .13cqw .09cqw #000);
-}
-.umx-top .top-bars{width:4.4cqw}
-.umx-top .top-label{
-  display:block;white-space:nowrap;text-transform:uppercase;
-  font:400 2.16cqw/1.01 'Times New Roman',Georgia,serif;letter-spacing:.007em;
-  text-shadow:0 2px 2px #000;
-}
-.umx-top .top-label .top-prefix{display:block;font-size:.84em;line-height:1.17;letter-spacing:.025em}
-.umx-top .top-details{
-  display:block;width:100%;position:relative;margin:.45cqw 0 0;padding:.52cqw .9cqw 0;
-  border-top:1px solid #96794760;font:400 1.09cqw/1.36 Arial,Helvetica,sans-serif;
-  text-transform:uppercase;letter-spacing:.025em;
-}
-.umx-top .top-arrow{
-  position:absolute;right:.55cqw;top:1.15cqw;width:.95cqw;height:.95cqw;
-  border-top:.20cqw solid #eac56e;border-right:.20cqw solid #eac56e;transform:rotate(45deg);
-  filter:drop-shadow(0 1px 1px #92430a);
-}
-/* Retain the exact original artwork and coordinate system beneath y=516. */
-.original-remainder{position:relative;overflow:hidden;aspect-ratio:1182/640;}
-.original-remainder>.original-page{margin-top:calc(-516*var(--u));}
-/* Mobile only: use the identical desktop hero composition, proportions,
-   original high-resolution crops, wordmark, and SVG icons. Scale the
-   few fixed-pixel desktop type and shadow details with the canvas. */
+/* Approved 1585 x 992 composition. Relative hit areas follow the artwork. */
+.umx-top{position:relative;width:100%;max-width:1600px;margin:auto}
+.umx-top img{display:block;width:100%;height:auto}
+.dome-nav,.dome-links{display:grid;position:absolute}
+.dome-nav{left:69.3%;width:18.2%;top:11.4%;height:5%;min-height:32px;grid-template-columns:26fr 40fr 34fr}
+.dome-links{left:24.8%;right:24.8%;top:48%;bottom:27%;grid-template-columns:1fr 1fr;gap:3%}
+.umx-top a{display:grid;place-items:center;border-radius:6px}
+.dome-links a{border-radius:50% 50% 6% 6% / 25% 25% 6% 6%}
+.umx-top a:hover,.umx-top a:focus-visible{box-shadow:0 0 16px #e8acff,inset 0 0 12px #ffd98188}
 @media(max-width:767px){
-  .umx-top{max-width:600px;aspect-ratio:16/9;height:auto}
-  .umx-top .top-nav a{font-size:max(6px,1.35cqw);min-height:2.86cqw;text-shadow:0 .065cqw .26cqw #000}
-  .umx-top .top-company{text-shadow:0 .065cqw .20cqw #120703}
-  .umx-top .top-tagline{text-shadow:0 .13cqw .26cqw #0c0415,0 0 .39cqw #0b0517}
-  .umx-top .top-label{text-shadow:0 .13cqw .13cqw #000}
-  .umx-top .top-details{border-top-width:max(.5px,.065cqw)}
-  .umx-top .top-arrow{filter:drop-shadow(0 .065cqw .065cqw #92430a)}
+  .umx-top{max-width:600px}
+  .dome-nav{left:67%;width:24%;top:7%;min-height:36px;height:13%}
 }
+@media(forced-colors:active){
+  .umx-top a span.visually-hidden{clip-path:none!important;width:auto!important;height:auto!important;background:Canvas;color:LinkText}
+}
+/* The new artwork includes the divider. Resume below it, above the numerals. */
+.original-remainder{position:relative;overflow:hidden;aspect-ratio:1182/566}
+.original-remainder>.original-page{margin-top:calc(-590*var(--u))}
 
 /* Engraved stone continues across the future-business seam. */
 .future::before,.future::after{
@@ -288,11 +155,7 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
    all copy, controls and layout are rendered as responsive HTML. */
 @media(max-width:767px){
 .mobile-home{min-height:0;--gold:#ffdc55;background:#09050c}
-.mobile-knowledge{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 auto;padding:9px 7px;border-block:1px solid #ab7834;background:radial-gradient(ellipse at center,#2c1726 0%,#100a16 55%,#09050c 95%);box-shadow:inset 0 1px 7px #d27c2833}
 .mobile-emblem{display:block;flex:none;width:clamp(25px,8.6vw,45px);aspect-ratio:69/64;background:var(--art) 16.17% 41.23%/1713.0435% 2078.125% no-repeat}
-.mobile-knowledge-text{text-align:center;min-width:0;color:#f9dfae;font:400 clamp(10px,2.75vw,17px)/1.5 Georgia,serif;letter-spacing:.14em}
-.mobile-knowledge-text i{font-size:.9em;color:#fff4e3;letter-spacing:.19em;display:block}
-.mobile-knowledge-text b{color:#f2b947;font-weight:400}
 .mobile-lower{position:relative;isolation:isolate;padding:0 6.4% 14px;background:radial-gradient(ellipse at 50% 6%,#33213b 0%,transparent 25%),radial-gradient(ellipse at 50% 82%,#2b1039,transparent 55%),#0a060e;overflow:hidden}
 .mobile-pillar{position:absolute;z-index:-1;top:0;bottom:0;width:5.7%;display:flex;flex-direction:column;pointer-events:none;overflow:hidden;background:linear-gradient(90deg,#17100f,#3c271c 36%,#241811 75%,#100b0d);mask-image:linear-gradient(180deg,#000 0%,#000 96%,transparent)}
 .mobile-pillar.left{left:0;mask-image:linear-gradient(90deg,#000 72%,transparent),linear-gradient(180deg,#000 96%,transparent);mask-composite:intersect}
@@ -349,48 +212,27 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="umx-top" aria-label="The Urban Matrix Lab homepage top section">
-  <div class="top-sky" aria-hidden="true"></div>
-  <div class="top-city" aria-hidden="true"></div>
-  <div class="top-floor" aria-hidden="true"></div>
-  <div class="top-pillar left" aria-hidden="true"></div>
-  <div class="top-pillar right" aria-hidden="true"></div>
-  <nav class="top-nav" aria-label="Main navigation">
-    <a href="/">Home</a><a href="/about.html">About UMX</a><a href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry">Contact</a>
+  <img src="/assets/umx-dome.webp" width="1585" height="992" fetchpriority="high" alt="A violet glass dome spans Missoula beyond carved stone pillars and a bronze compass.">
+  <nav class="dome-nav" aria-label="Main navigation">
+    <a href="/"><span class="visually-hidden">Home</span></a>
+    <a href="/about.html"><span class="visually-hidden">About UMX</span></a>
+    <a href="mailto:TheUrbanMatrixLab@outlook.com?subject=UMX%20Technology%20Inquiry"><span class="visually-hidden">Contact</span></a>
   </nav>
-  <div class="top-brand">
-    <p class="top-company">THE URBAN MATRIX LAB</p>
-    <h1 class="top-wordmark">UMX</h1>
+  <div class="visually-hidden">
+    <p>THE URBAN MATRIX LAB</p><h1>UMX</h1>
+    <p>HUMANITY ◆ UNITY ◆ EVOLUTION</p>
   </div>
-  <div class="top-arc" aria-hidden="true"></div>
-  <p class="top-tagline">CREATIVE <span>◆</span> DIGITAL <span>◆</span> DEVELOPMENT</p>
-  <div class="top-portals" id="mobile-businesses" role="navigation" aria-label="UMX businesses">
-    <a class="top-card" id="businesses" href="/mx-continuity/">
-      <svg class="top-card-icon top-infinity" aria-hidden="true" viewBox="0 0 108 60" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="icon-infinity-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff2ae"/><stop offset=".27" stop-color="#eab343"/><stop offset=".57" stop-color="#a75c12"/><stop offset=".78" stop-color="#ffda6d"/><stop offset="1" stop-color="#ca7a17"/></linearGradient></defs>
-        <path d="M53 30C40 12 31 8 23 8C10 8 5 18 5 30S13 52 25 52C37 52 44 42 53 30C64 15 72 8 84 8C96 8 103 18 103 30S95 52 83 52C70 52 61 41 53 30Z" fill="none" stroke="#74390a" stroke-width="9.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M53 30C40 12 31 8 23 8C10 8 5 18 5 30S13 52 25 52C37 52 44 42 53 30C64 15 72 8 84 8C96 8 103 18 103 30S95 52 83 52C70 52 61 41 53 30Z" fill="none" stroke="url(#icon-infinity-gold)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M8 22C11 11 23 7 34 14M71 14C83 6 97 11 100 21" fill="none" stroke="#fff6c9" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
-      </svg>
-      <span class="top-label"><span class="top-prefix">MX</span>CONTINUITY</span>
-      <span class="top-details">WEBSITES <i>◆</i> BRANDING<br>DIGITAL SUPPORT<span class="top-arrow" aria-hidden="true"></span></span>
-    </a>
-    <a class="top-card" href="/mx-visibility/">
-      <svg class="top-card-icon top-bars" aria-hidden="true" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="icon-bars-gold" x1="0" x2="1" y1="0" y2=".3"><stop stop-color="#9b4f0b"/><stop offset=".4" stop-color="#f3be4f"/><stop offset=".66" stop-color="#fff4b4"/><stop offset="1" stop-color="#c28328"/></linearGradient></defs>
-        <g fill="url(#icon-bars-gold)" stroke="#f2c870" stroke-width=".65"><rect x="4" y="42" width="12" height="15"/><rect x="21" y="32" width="12" height="25"/><rect x="38" y="19" width="12" height="38"/><rect x="55" y="4" width="12" height="53"/></g><path d="M1 58H73" stroke="#f7ce66" stroke-width="2"/>
-      </svg>
-      <span class="top-label"><span class="top-prefix">MX</span>VISIBILITY</span>
-      <span class="top-details">SEO <i>◆</i> CONTENT<br>RANKING <i>◆</i> GROWTH<span class="top-arrow" aria-hidden="true"></span></span>
-    </a>
-  </div>
+  <nav class="dome-links" id="mobile-businesses" aria-label="UMX businesses">
+    <a id="businesses" href="/mx-continuity/"><span class="visually-hidden">MX Continuity — Websites, branding and digital support</span></a>
+    <a href="/mx-visibility/"><span class="visually-hidden">MX Visibility — SEO, content, ranking and growth</span></a>
+  </nav>
+  <p class="visually-hidden">PEOPLE ◆ PLACES ◆ PURPOSE — KNOWLEDGE ENDURES.</p>
 </header>
 <div class="page">
 <main id="main">
 <div class="original-remainder">
 <section class="original-page" aria-label="The Urban Matrix Lab company overview">
-  <div class="at copy" aria-hidden="true" style="--x:414;--y:554;--w:354;--h:27;text-align:center;font:italic 400 calc(17.4*var(--u))/1.25 Georgia,serif;letter-spacing:calc(4.4*var(--u));white-space:nowrap">KNOWLEDGE ENDURES.</div>
   <div class="visually-hidden">
-    <p>PEOPLE ◆ PLACES ◆ PURPOSE — KNOWLEDGE ENDURES.</p>
     <h2>UMX — The Urban Matrix Lab LLC</h2>
     <p>I answer to what my mind shows me.</p>
     <p>Websites, maintenance, automation, and search visibility that build a stronger presence and support real, steady growth.</p>
@@ -443,11 +285,6 @@ a:focus-visible{outline:3px solid #ffde55;outline-offset:2px}
 
 <div class="mobile-home">
 <main id="mobile-main">
-<div class="mobile-knowledge">
-  <span class="mobile-emblem" aria-hidden="true"></span>
-  <div class="mobile-knowledge-text">PEOPLE <b>◆</b> PLACES <b>◆</b> PURPOSE<i>KNOWLEDGE ENDURES.</i></div>
-  <span class="mobile-emblem" aria-hidden="true"></span>
-</div>
 <div class="mobile-lower">
   <div class="mobile-pillar left" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="mobile-pillar right" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
