@@ -1,0 +1,28 @@
+/* Review-only mobile company overview adjustments. */
+@media(max-width:767px){
+  .mobile-home .mobile-brand-actions{
+    position:relative;
+    display:block;
+    padding-top:clamp(74px,23vw,126px);
+  }
+  .mobile-home .mobile-brand-lockup{
+    width:54%;
+    margin-inline:auto;
+  }
+  .mobile-home .mobile-brand-actions a:first-child,
+  .mobile-home .mobile-brand-actions a:last-child{
+    position:absolute;
+    top:clamp(27px,8.5vw,46px);
+    transform-origin:center;
+  }
+  .mobile-home .mobile-brand-actions a:first-child{
+    left:1.5%;
+    width:34%;
+    transform:rotate(-39deg);
+  }
+  .mobile-home .mobile-brand-actions a:last-child{
+    right:1.5%;
+    width:27%;
+    transform:rotate(50deg);
+  }
+}
