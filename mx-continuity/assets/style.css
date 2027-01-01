@@ -39,3 +39,13 @@
 .mx-parent-home:hover span{text-decoration:underline}
 @media(max-width:790px){.mx-parent-home-header .header-inner{height:96px}.mx-parent-home-header .main-nav{top:96px}.mx-brand-stack{flex-basis:275px}}
 @media(max-width:430px){.mx-brand-stack{flex-basis:210px}.mx-parent-home{font-size:.75rem}}
+/* Compact live chat entry. Leave room for mobile safe areas. */
+.mx-chat-launcher{
+  position:fixed;right:calc(14px + env(safe-area-inset-right,0px));
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;
+  display:grid;place-items:center;min-width:46px;height:46px;padding:0 10px;
+  border:1px solid var(--gold);border-radius:24px;background:#28163e;
+  color:var(--gold2);box-shadow:0 3px 14px #0006;cursor:pointer;font-size:14px
+}
+.mx-chat-launcher:hover{background:#492461}
+.mx-chat-launcher:disabled{opacity:.65;cursor:progress}
