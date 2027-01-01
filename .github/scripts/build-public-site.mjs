@@ -32,6 +32,7 @@ const manifest=[
   "mx-continuity/assets/add-ons.js",
   "mx-continuity/assets/contact-email.js",
   "mx-continuity/assets/intake-config.js",
+  "mx-continuity/assets/mx-add-ons-approved-mark.svg",
   "mx-continuity/assets/mx-favicon.svg",
   "mx-continuity/assets/mx-hero-laptop.webp",
   "mx-continuity/assets/mx-logo-horizontal.svg",

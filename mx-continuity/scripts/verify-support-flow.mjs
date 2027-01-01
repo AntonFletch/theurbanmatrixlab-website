@@ -14,7 +14,9 @@ function harness({enabled=true,qa=false,failFirst=false,siteKey="1x0000000000000
     URLSearchParams,sessionStorage:{setItem:(k,v)=>stored[k]=v},location:{search:qa?"?qa=1":"",origin:"https://theurbanmatrixlab.com",set href(v){href=v},get href(){return href}},crypto:{randomUUID:()=>`aaaaaaaa-aaaa-4aaa-8aaa-${String(++ids).padStart(12,"0")}`},
     fetch:async(url,opts)=>{requests.push({url,body:JSON.parse(opts.body)});if(failFirst&&requests.length===1)return{ok:false,status:503,json:async()=>({error:"support_failed"})};return{ok:true,status:201,json:async()=>({ok:true,ticket_code:"TKT-ABC1234567"})};}};
   mock.window.location=mock.location;
-  vm.runInNewContext(source,mock,{filename:"assets/support-email.js"});
+  // Stub the external auth module in the VM only.
+  mock.testAuth={createClient:()=>({auth:{getSession:async()=>({data:{session:{access_token:"test-only"}}})}})};
+  vm.runInNewContext(source.replace(/await import\("[^"]+"\)/,"testAuth"),mock,{filename:"assets/support-email.js"});
   return {button,status,requests,scriptOptions,stored,get resets(){return resets},get href(){return href},click:()=>buttonListeners.click?.()};
 }
 const paused=harness({enabled:false});
@@ -27,6 +29,10 @@ assert.equal(paused.stored["mx.confirmed-submission"],undefined);
 const qa=harness({enabled:false,qa:true});
 assert.equal(qa.scriptOptions[0]?.action,"matrix_support");
 assert.equal(qa.requests.length,0);
+await qa.click();
+assert.match(qa.requests[0].url,/veil-qa-support$/);
+assert.equal(JSON.parse(qa.stored["mx.confirmed-submission"]).qa,true);
+assert.equal(qa.href,"submission-status.html");
 const success=harness();
 assert.equal(success.scriptOptions[0]?.action,"matrix_support");
 await success.click();
