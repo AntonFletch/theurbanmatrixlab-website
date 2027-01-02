@@ -185,14 +185,14 @@
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.ok !== true ||
-          !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result.inquiry_id || "")) {
+          typeof result.inquiry_id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result.inquiry_id || "")) {
         throw new Error(response.status === 429 ? "Too many requests; try again later." : qaMode && /^[a-z_]{1,64}$/.test(result.error||"") ? "QA inquiry not confirmed ("+result.error+")." :
           "The system could not confirm saving your inquiry. Nothing has been marked as received.");
       }
       completed = true;
       button.textContent = "Inquiry received";
-      notify("Inquiry received and saved securely. Reference: " +
-        result.inquiry_id.slice(0, 8) + ". No email app or second send is needed. " +
+      notify(qaMode ? "QA inquiry recorded. Test only. Reference: " + result.inquiry_id : "Inquiry received and saved securely. Reference: " +
+        result.inquiry_id + ". No email app or second send is needed. " +
         "The MX Continuity team will reply to the email you provided.");
       try {
         sessionStorage.setItem("mx.confirmed-submission",JSON.stringify({kind:"inquiry",ref:result.inquiry_id,at:Date.now(),...(qaMode?{qa:true}:{})}));

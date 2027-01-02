@@ -18,9 +18,10 @@
     return data.session.access_token;
   }
   function confirmTicket(code){
-    try { sessionStorage.setItem("mx.confirmed-submission",JSON.stringify({kind:"support",ref:code,at:Date.now()})); }
-    catch { say("Support ticket recorded: "+code+". Save this reference; the confirmation page could not open.");return; }
-    location.href="submission-status.html";
+    try { sessionStorage.setItem("mx.confirmed-submission",JSON.stringify({kind:"support",ref:code,at:Date.now(),...(qaMode?{qa:true}:{})}));
+      location.href="submission-status.html";
+    }
+    catch { say((qaMode?"QA support ticket recorded: ":"Support ticket recorded: ")+code+". Save this reference; the confirmation page could not open.");return; }
   }
   let requestId=null, busy=false, savedCode=null;
   function preparedEmail(){
@@ -48,7 +49,7 @@
     button.textContent="Prepare support email";
     button.disabled=false;
     button.addEventListener("click",()=>{if(valid())window.location.href=preparedEmail();});
-    say("Online ticketing is paused. Review and send the draft in your email app. No ticket is created here.");
+    say("Online ticketing is paused. This form opens a draft in your email app. Send it there and keep a copy. No ticket or tracking number is created.");
     return;
   }
   button.textContent="Submit support request";
@@ -89,11 +90,11 @@
                  "Authorization":"Bearer "+token},
         body:JSON.stringify(payload)});
       const result=await response.json().catch(()=>({}));
-      if(!response.ok||result.ok!==true||!/^TKT-[A-Z0-9]{10}$/.test(result.ticket_code||""))
+      if(!response.ok||result.ok!==true||typeof result.ticket_code!=="string"||!/^TKT-[A-Z0-9]{10}$/.test(result.ticket_code||""))
         throw new Error(response.status===429?"Too many requests. Try again later.":result.error==="prelaunch"?"Online support is not yet open.":result.error==="bot_check_failed"?"Security verification failed. Please try again.":qaMode&&/^[a-z_]{1,64}$/.test(result.error||"")?"QA submission not confirmed ("+result.error+").":"The ticket could not be confirmed.");
       savedCode=result.ticket_code;
       button.textContent="Ticket recorded";
-      say("Support ticket recorded: "+savedCode+". Keep this reference. The MX Continuity team can view it in the secure owner dashboard.");
+      say(qaMode?"QA support ticket recorded: "+savedCode+". Test only.":"Support ticket recorded: "+savedCode+". Keep this reference. The MX Continuity team can view it in the secure owner dashboard.");
       confirmTicket(savedCode);
     }catch(err){
       if(widgetId!==null)window.turnstile?.reset?.(widgetId);

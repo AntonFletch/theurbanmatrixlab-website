@@ -25,7 +25,7 @@ jobs:
           const pathUtil=require('node:path');
           const axe=require.resolve('axe-core/axe.min.js');
           const base='https://theurbanmatrixlab.com/mx-continuity/';
-          const paths=['','about.html','contact.html','support.html','terms.html','privacy.html','ownership.html','refunds.html','cancellation.html','app/','live/','calendar/','project-order.html','monthly-care-authorization.html','change-order.html'];
+          const paths=['','add-ons.html','about.html','contact.html','support.html','terms.html','privacy.html','ownership.html','refunds.html','cancellation.html','app/','live/','calendar/','project-order.html','monthly-care-authorization.html','change-order.html'];
           (async()=>{
             const browser=await chromium.launch({headless:true});
             const context=await browser.newContext({reducedMotion:'reduce'});
@@ -45,12 +45,12 @@ jobs:
                 const res=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:18000});
                 if(!res?.ok()){console.log('FAIL HTTP',path,res?.status());issues++;continue}
                 if(!page.url().startsWith(base)){console.log('FAIL redirect',path,page.url());issues++;continue}
-                if(await page.locator('.menu-toggle').count()){
+                if(path!=='add-ons.html'&&await page.locator('.menu-toggle').count()){
                   const supportLink=page.locator('.main-nav a[href="support.html"]');
                   if(await supportLink.count()!==1){issues++;console.log('FAIL support route missing',path);}
                 }
                 if(path==='support.html'&&await page.locator('#support-form').count()!==1){issues++;console.log('FAIL support form missing');}
-                for(const width of [320,375,390,768,1280]){
+                for(const width of [320,375,390,768,1280,1440]){
                   await page.setViewportSize({width,height:900});
                   await page.waitForTimeout(150);
                   const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,heading:!!document.querySelector('h1'),title:document.title}));
@@ -63,11 +63,46 @@ jobs:
                     await page.keyboard.press('Escape');
                     if(expanded!=='true'||!nav||await menu.getAttribute('aria-expanded')!=='false'){issues++;console.log('FAIL menu keyboard',path,width)}else console.log('PASS menu keyboard',path||'home',width);
                   }
+                  if(path==='add-ons.html'){
+                    const help=page.locator('[data-help]');
+                    if(await help.count()!==19||await page.locator('.addon-card .addon-preview').count()!==17||await page.locator('form').count()!==0){issues++;console.log('FAIL locked add-on layout or active form',width);}
+                    for(const b of await help.all()){
+                      const id=await b.getAttribute('data-help');
+                      await b.focus();await page.keyboard.press('Enter');
+                      const dialog=page.locator('#addon-dialog');
+                      const title=await dialog.locator('h2').textContent();
+                      const body=await dialog.locator('p').textContent();
+                      const card=b.locator('xpath=ancestor::article[1]');
+                      if(await card.count()){
+                        const price=(await card.locator('.addon-price').evaluate(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()));
+                        if(!title?.endsWith('— '+price)){issues++;console.log('FAIL help price',id,width,title,price);}
+                      }
+                      if(!await dialog.locator('[data-close]').evaluate(e=>document.activeElement===e)){issues++;console.log('FAIL modal initial focus',id,width);}
+                      const box=await dialog.boundingBox();
+                      if(!box||box.x<0||box.x+box.width>width+1){issues++;console.log('FAIL modal viewport',id,width,box);}
+                      if(!await dialog.isVisible()||!title?.trim()||!body?.trim()){issues++;console.log('FAIL help dialog',id,width);}
+                      if(id==='brand-visual-kit'){
+                        fs.mkdirSync('qa-add-ons',{recursive:true});
+                        await page.screenshot({path:'qa-add-ons/help-dialog-'+width+'.png'});
+                        await dialog.locator('[data-close]').click();
+                      }else await page.keyboard.press('Escape');
+                      try{await dialog.waitFor({state:'hidden',timeout:1500});await page.waitForFunction(id=>document.activeElement?.getAttribute('data-help')===id,id,{timeout:1500});}catch{issues++;console.log('FAIL dialog close/focus',id,width);}
+                    }
+                    const quote=page.locator('.addon-custom a[href="#request"]');
+                    await quote.click();
+                    const request=page.locator('#request');
+                    if(!await request.isVisible()||!(await request.textContent()).includes('Online requests and checkout are currently unavailable')){issues++;console.log('FAIL informational quote dialog',width);}
+                    await request.locator('[data-close]').click();
+                    await request.waitFor({state:'hidden',timeout:1500});
+                    fs.mkdirSync('qa-add-ons',{recursive:true});
+                    await page.screenshot({path:'qa-add-ons/add-ons-'+width+'.png',fullPage:true});
+                  }
                   if(width===375||width===1280){
                     await page.addScriptTag({path:axe});
                     const result=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
                     for(const v of result.violations){issues++;console.log('FAIL axe',path||'home',width,v.id,v.impact,JSON.stringify(v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))))}
                     console.log('AXE summary',path||'home',width,'violations',result.violations.length,'incomplete',result.incomplete.map(x=>x.id).join(','));
+                    if(path==='add-ons.html'||path==='')console.log('AXE manual review details',path||'home',width,JSON.stringify(result.incomplete.map(x=>({id:x.id,nodes:x.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
                   }
                 }
                 await page.setViewportSize({width:375,height:812});
@@ -81,3 +116,10 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node audit.cjs
+      - name: Upload add-ons layout evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mx-continuity-add-ons-layout
+          path: qa-add-ons/
+          if-no-files-found: warn

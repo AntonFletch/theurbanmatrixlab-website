@@ -8,11 +8,11 @@
   ],
   "brand-starter-kit": [
     "Brand Starter Kit — $349",
-    "A primary and simple alternate logo, brand colors, font names, favicon and web/social exports. Includes two revision rounds. Licensed assets are subject to their license terms."
+    "A primary and simple alternate logo, brand colors, font names, favicon and web/social exports. Includes two revision rounds. Paid font licenses, trademark searches and separately licensed assets are not included."
   ],
   "motion-logo": [
     "Motion Logo — $109",
-    "A short logo animation using your approved logo, in one agreed format, with one revision."
+    "A short logo animation using your approved logo, in one agreed format, with one revision. Music and separately licensed assets are excluded."
   ],
   "short-promo-video": [
     "Short Promo Video — $149",
@@ -24,11 +24,11 @@
   ],
   "domain-connection": [
     "Domain Connection — $39 setup",
-    "Connect your customer-owned domain to your website. Registration and renewal are paid separately by you. The displayed registration example is illustrative; confirm the current registrar fee before approval."
+    "Connect one customer-owned domain to your website, configure DNS and HTTPS and check the main and www addresses. Registration and renewal are paid separately by you. The displayed registration example is illustrative; confirm the current registrar fee before approval."
   ],
   "business-email-setup": [
     "Business Email Setup — $59 setup",
-    "Set up one customer-owned business mailbox and connect the domain. Provider licensing and renewals are paid separately; example prices are not guaranteed."
+    "Set up one customer-owned business mailbox and connect the domain. Provider licensing and renewals are paid separately; example prices are not guaranteed. Delivery to every recipient cannot be guaranteed."
   ],
   "booking-integration": [
     "Booking Integration — $99",
@@ -36,7 +36,7 @@
   ],
   "secure-intake-form": [
     "Secure Intake Form — From $99",
-    "One structured inquiry form with agreed fields, spam protection and owner alert. Confirm the fixed scope, privacy instructions and acceptance tests before work."
+    "One structured inquiry form with agreed fields, spam protection and owner alert. Confirm the fixed scope, privacy instructions and acceptance tests before work. Required hosting and provider fees are separate; activation requires written approval. No legal-compliance or complete-security guarantee is included."
   ],
   "payment-integration": [
     "Payment Integration — From $149",
@@ -44,7 +44,7 @@
   ],
   "analytics-setup": [
     "Analytics Setup — $99",
-    "Connect customer-owned Analytics and Search Console accounts. Confirm access, tracking scope and applicable privacy or consent requirements before activation."
+    "Connect customer-owned Analytics and Search Console accounts. Confirm access, tracking scope and applicable privacy or consent requirements before activation. No marketing campaign or guarantee of traffic, leads, ranking or indexing is included."
   ],
   "business-launch-setup": [
     "Business Launch Setup — $179",
@@ -60,7 +60,7 @@
   ],
   "promo-content-kit": [
     "Promo Content Kit — $429",
-    "One 20–30 second promotional video plus three social clips up to 30 seconds each, edited from footage or images you provide. Captions, basic trimming, one social format. One revision for the promo and one per clip. Filming and voiceover are not included; available on request and quoted separately."
+    "One 20–30 second promotional video plus three social clips up to 30 seconds each, edited from footage or images you provide. Captions, basic trimming, one social format. One revision for the promo and one per clip. Save $19 versus $448 individually. Filming and voiceover are not included; available on request and quoted separately."
   ],
   "lead-capture-booking": [
     "Lead Capture & Booking — $179",
@@ -72,11 +72,11 @@
   ],
   "monthly-add-on-check-in": [
     "Monthly Add-on Check-In — $15/month per website",
-    "Optional and separately authorized for each website. One check at the start of each month, up to 15 minutes of minor fixes when a supported update affects the original setup. Not 24/7 monitoring; larger changes quoted first."
+    "Optional and separately authorized for each website. One check at the start of each month, up to 15 minutes of minor fixes when a supported update affects the original setup. Not 24/7 monitoring; larger changes quoted first. Unused time does not roll over; this is separate from website care."
   ],
   "custom-add-on": [
     "Custom Add-On — Quoted",
-    "Tell us the desired scope. We confirm deliverables, rights, timelines, service fees and provider costs before written approval. No external purchase or live feature is authorized by browsing this page."
+    "Tell us the desired scope. We confirm deliverables, rights, timelines, service fees and provider costs before written approval. Filming, voiceover, online stores, customer portals, logins, database-backed work and custom automation require written scope and quote. No external purchase or live feature is authorized by browsing this page."
   ]
 };
   const dialog = document.querySelector("#addon-dialog");
@@ -90,13 +90,25 @@
     d.showModal();
     d.querySelector("[data-close]").focus();
   }
+  function restoreFocus(d) {
+    const trigger = previous.get(d);
+    previous.delete(d);
+    trigger?.focus();
+  }
+  function closeDialog(d) {
+    if (!d.open) return;
+    d.close();
+    restoreFocus(d);
+  }
   for (const d of [dialog, request]) {
-    d.querySelector("[data-close]").addEventListener("click", () => d.close());
-    d.addEventListener("close", () => { previous.get(d)?.focus(); previous.delete(d); });
+    d.querySelector("[data-close]").addEventListener("click", () => closeDialog(d));
+    d.addEventListener("cancel", e => { e.preventDefault(); closeDialog(d); });
+    // A queued native close event must never clear a newly opened dialog's trigger.
+    d.addEventListener("close", () => { if (!d.open) restoreFocus(d); });
     d.addEventListener("click", e => {
       if (e.target !== d) return;
       const r = d.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(d);
     });
   }
   document.querySelectorAll("[data-help]").forEach(button => button.addEventListener("click", () => {
@@ -109,7 +121,7 @@
   function setMenu(open) { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); }
   menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
   nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !dialog.open && !request.open && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
   matchMedia("(min-width:801px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
   document.querySelectorAll('a[href="#request"]').forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
